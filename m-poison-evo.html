@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>毒蘑菇躲避·进化版 · AoXuan</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  #gc{background:#1a1a2e;display:block;width:min(460px,100%);height:auto;border:3px solid #000;border-radius:8px;image-rendering:pixelated;touch-action:none;}
+  .fx{display:inline-block;padding:2px 8px;border:2px solid #000;border-radius:5px;font-size:13px;margin:2px;background:#333;color:#fff;}
+  .fx.on{background:#43a047;}
+  .fx.star.on{background:#ffd700;color:#000;}.fx.mag.on{background:#e91e63;}.fx.umb.on{background:#4dd0e1;}
+  .fx.fev.on{background:#ff5722;animation:blink .4s infinite alternate;}
+  @keyframes blink{to{filter:brightness(1.5);}}
+  .dpad{display:none;grid-template-columns:repeat(3,56px);gap:6px;justify-content:center;margin-top:10px;}
+  .dpad button{height:50px;font-size:22px;background:#2b3a55;color:#fff;border:3px solid #4a6080;border-radius:8px;}
+  @media (hover:none) and (pointer:coarse){.dpad{display:grid;}}
+</style>
+</head>
+<body>
+<div class="floating-blocks"></div>
+<div class="topbar"><a href="games.html" class="logo">⛏ AoXuan.World</a><nav><a href="games.html">首页</a><a href="m-poison.html">原版毒蘑菇</a><a href="m-parachute.html">降落伞</a><a href="m-coins.html">金币射击</a></nav></div>
+<div class="container center">
+  <h1 class="title-3d" style="font-size:30px;">🍄 毒蘑菇躲避 · 进化版</h1>
+  <p class="subtitle">8种掉落物 + 连击狂热 + 磁铁/无敌/护盾 + 库巴空袭波</p>
+  <div class="hud" style="margin-top:12px;flex-wrap:wrap;">
+    <div class="hud-item"><span class="label">得分</span><span id="score">0</span></div>
+    <div class="hud-item"><span class="label">等级</span><span id="level">1</span></div>
+    <div class="hud-item"><span class="label">连击</span><span id="combo">x1</span></div>
+    <div class="hud-item"><span class="label">生命</span><span id="lives">♥♥♥</span></div>
+    <div class="hud-item"><span class="label">最佳</span><span id="best">0</span></div>
+  </div>
+  <div style="margin:6px 0;">
+    <span class="fx star" id="fxStar">⭐无敌</span>
+    <span class="fx mag" id="fxMag">🧲磁铁</span>
+    <span class="fx umb" id="fxUmb">☂️护盾</span>
+    <span class="fx fev" id="fxFev">🔥狂热</span>
+  </div>
+  <div class="game-stage" style="margin-top:6px;"><canvas id="gc" width="460" height="480"></canvas></div>
+  <div class="dpad"><span></span><span></span><span></span><button data-d="-1">◀</button><span></span><button data-d="1">▶</button></div>
+  <div style="margin-top:12px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
+    <button class="mc-btn green" id="startBtn">▶ 开始</button>
+    <a href="games.html" class="mc-btn">← 返回</a>
+  </div>
+  <p style="color:#fff;text-shadow:2px 2px 0 #000;font-size:13px;margin-top:8px;">
+    🍄+10 · 🍄金+50 · 🍄绿+1命 · ☠️-1命 · 💀-2命 · ⭐无敌8s(撞毒也得分) · 🧲磁吸好菇 · ☂️挡一次毒 · 连击x10触发🔥狂热(全场慢速+双倍) · 每3级库巴空袭 · 每级加速+风摆
+  </p>
+</div>
+<div class="ground" style="position:fixed;bottom:0;left:0;right:0;z-index:0;"></div>
+<script src="sound.js"></script><script src="mobile.js"></script><script src="shared.js"></script>
+<script>
+(function(){
+var c=document.getElementById('gc'),x=c.getContext('2d'),W=460,H=480;
+var best=parseInt(localStorage.getItem('mpoisonEvoBest')||'0',10);
+document.getElementById('best').textContent=best;
+var s,p,items,pts,floats,tick,keys,level,combo,comboT,fever,fx,bowser,spawnT,over,started;
+var DEF={
+ mush:{e:'🍄',pts:10,good:1},
+ gold:{e:'🍄',pts:50,good:1,gold:1},
+ oneup:{e:'🍄',pts:20,good:1,life:1,green:1},
+ poison:{e:'☠️',bad:1},
+ mega:{e:'💀',bad:2},
+ star:{e:'⭐',pts:15,fx:'star'},
+ magnet:{e:'🧲',pts:15,fx:'mag'},
+ umbrella:{e:'☂️',pts:15,fx:'umb'}
+};
+function init(){
+ s={score:0,lives:3};p={x:W/2,y:H-46,blink:0};items=[];pts=[];floats=[];tick=0;keys={};
+ level=1;combo=1;comboT=0;fever=0;fx={star:0,mag:0,umb:0};bowser=null;spawnT=0;over=false;started=true;
+ updHud();
+}
+function updHud(){
+ document.getElementById('score').textContent=s.score;
+ document.getElementById('level').textContent=level;
+ document.getElementById('combo').textContent='x'+combo;
+ document.getElementById('lives').textContent='♥'.repeat(Math.max(0,s.lives))||'—';
+ document.getElementById('fxStar').classList.toggle('on',fx.star>0);
+ document.getElementById('fxMag').classList.toggle('on',fx.mag>0);
+ document.getElementById('fxUmb').classList.toggle('on',fx.umb>0);
+ document.getElementById('fxFev').classList.toggle('on',fever>0);
+}
+function pickType(){
+ var t=[['mush',.44],['poison',.30]];
+ if(level>=2)t.push(['gold',.07],['star',.05]);
+ if(level>=3)t.push(['mega',.06],['magnet',.05]);
+ if(level>=4)t.push(['umbrella',.05]);
+ t.push(['oneup',s.lives<5?.02:0]);
+ if(fever>0)t.forEach(function(e){if(e[0]==='gold')e[1]=.2;if(e[0]==='poison')e[1]=.18;});
+ var tot=0;t.forEach(function(e){tot+=e[1];});
+ var r=Math.random()*tot;
+ for(var i=0;i<t.length;i++){r-=t[i][1];if(r<=0)return t[i][0];}
+ return 'mush';
+}
+function spawn(type){
+ type=type||pickType();
+ items.push({x:24+Math.random()*(W-48),y:-24,type:type,d:DEF[type],t:Math.random()*6,seed:Math.random()*7,
+  vy:(2.2+level*.3)*(Math.random()*.5+.9)*(fever>0?.62:1)*(type==='gold'?1.6:1)});
+}
+function ex(px,py,col,n){for(var i=0;i<(n||8);i++){var a=Math.random()*7,sp=1+Math.random()*3;pts.push({x:px,y:py,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp-2,life:20,c:col,size:2+Math.random()*3});}}
+function flo(px,py,txt,col){floats.push({x:px,y:py,txt:txt,c:col,life:40});}
+function mult(){return Math.min(1+Math.floor(combo/3),5)*(fever>0?2:1);}
+function catchGood(it){
+ var d=it.d;
+ combo=Math.min(12,combo+1);comboT=110;
+ var gain=d.pts*mult();s.score+=gain;
+ flo(it.x,it.y-14,'+'+gain,d.gold?'#ffd700':d.green?'#7fff6a':'#fff');
+ if(d.life){s.lives=Math.min(5,s.lives+1);flo(it.x,it.y-30,'1UP!','#7fff6a');SFX.unlock();}
+ if(d.fx==='star'){fx.star=480;flo(it.x,it.y-30,'无敌!','#ffd700');SFX.gem();}
+ if(d.fx==='mag'){fx.mag=600;flo(it.x,it.y-30,'磁铁!','#e91e63');SFX.unlock();}
+ if(d.fx==='umb'){fx.umb=1;flo(it.x,it.y-30,'护盾!','#4dd0e1');SFX.unlock();}
+ ex(it.x,it.y,d.gold?'#ffd700':d.green?'#7fff6a':'#e53935');
+ SFX.combo(combo);
+ if(combo>=10&&fever<=0){fever=360;toast('🔥 狂热时间！双倍得分！');SFX.levelUp();}
+ checkLevel();
+}
+function hitBad(it){
+ if(fx.star>0){var gain=5*mult();s.score+=gain;flo(it.x,it.y-14,'+'+gain,'#ffd700');ex(it.x,it.y,'#ffd700');SFX.coin();checkLevel();return;}
+ if(fx.umb>0){fx.umb=0;flo(p.x,p.y-40,'盾挡!','#4dd0e1');ex(it.x,it.y,'#4dd0e1');SFX.place();updHud();return;}
+ if(p.blink>0)return;
+ s.lives-=it.d.bad||1;combo=1;p.blink=55;
+ flo(p.x,p.y-40,it.d.bad===2?'-2命!!':'-1命','#ff5252');
+ ex(p.x,p.y,'#9c27b0',14);SFX.hurt();
+ if(s.lives<=0)gameOver();
+}
+function checkLevel(){
+ var nl=Math.floor(s.score/200)+1;
+ if(nl>level){
+  level=nl;SFX.levelUp();
+  var msg='⬆ Lv.'+level+'！';
+  if(level===2)msg+='解锁⭐金菇';
+  else if(level===3)msg+='解锁💀🧲';
+  else if(level===4)msg+='解锁☂️+风摆';
+  else msg+='加速';
+  toast(msg);
+  if(level%3===0&&!bowser){bowser={x:-70,y:44,vx:1.35,drops:8+level/3|0,cd:40};toast('🐲 库巴空袭！躲开毒雨！');SFX.roar();}
+ }
+}
+function update(){
+ if(!started||over)return;
+ tick++;
+ var spd=5.2;
+ if(keys['arrowleft']||keys['a'])p.x-=spd;
+ if(keys['arrowright']||keys['d'])p.x+=spd;
+ p.x=Math.max(18,Math.min(W-18,p.x));
+ if(p.blink>0)p.blink--;
+ ['star','mag'].forEach(function(k){if(fx[k]>0){fx[k]--;if(fx[k]===0)updHud();}});
+ if(fever>0){fever--;if(fever===0){combo=1;updHud();}}
+ if(comboT>0){comboT--;if(comboT===0&&combo>1){combo=1;updHud();}}
+ spawnT--;
+ if(spawnT<=0){spawn();spawnT=Math.max(15,50-level*3);}
+ var wind=level>=4?Math.sin(tick*.012)*.55*Math.min(1,level/8):0;
+ items.forEach(function(it){
+  it.t+=.13;it.y+=it.vy;
+  if(wind)it.x+=wind+Math.sin(it.seed+tick*.02)*.3;
+  if(fx.mag>0&&it.d.good&&Math.abs(it.x-p.x)<120&&Math.abs(it.y-p.y)<160)it.x+=(p.x-it.x)*.085;
+  if(fx.star>0&&Math.abs(it.x-p.x)<130&&it.d.bad)it.x+=(Math.sin(it.seed)*2);
+ });
+ items=items.filter(function(it){
+  if(it.y>H+24)return false;
+  if(Math.abs(it.x-p.x)<21&&Math.abs(it.y-p.y)<23){
+   if(it.d.good)catchGood(it);else hitBad(it);
+   updHud();return false;
+  }
+  return true;
+ });
+ if(bowser){
+  bowser.x+=bowser.vx;
+  bowser.cd--;
+  if(bowser.cd<=0&&bowser.drops>0){
+   bowser.cd=26;
+   items.push({x:bowser.x,y:bowser.y+16,type:'poison',d:DEF.poison,t:0,seed:Math.random()*7,vy:(2.2+level*.3)*1.15});
+   var dx=(p.x-bowser.x)*.012;items[items.length-1].x+=Math.max(-14,Math.min(14,dx))*2;
+   bowser.drops--;SFX.drop();
+  }
+  if(bowser.x>W+80){bowser=null;toast('✅ 空袭结束！奖励+50');s.score+=50;checkLevel();updHud();}
+ }
+ pts=pts.filter(function(q){q.x+=q.vx;q.y+=q.vy;q.vy+=.2;return --q.life>0;});
+ floats=floats.filter(function(f){f.y-=.7;return --f.life>0;});
+ if(s.score>best){best=s.score;localStorage.setItem('mpoisonEvoBest',best);document.getElementById('best').textContent=best;}
+}
+function gameOver(){
+ over=true;started=false;SFX.lose();
+ if(s.score>best){best=s.score;localStorage.setItem('mpoisonEvoBest',best);document.getElementById('best').textContent=best;}
+ toast('💀 中毒倒下！得分 '+s.score+' · Lv.'+level);
+}
+function drawMush(it){
+ var b=Math.sin(it.t)*2.5;
+ if(it.d.gold){x.fillStyle='rgba(255,215,0,.25)';x.beginPath();x.arc(it.x,it.y+b,17,0,7);x.fill();}
+ if(it.d.green){x.fillStyle='rgba(120,255,110,.22)';x.beginPath();x.arc(it.x,it.y+b,17,0,7);x.fill();}
+ if(it.d.bad){x.fillStyle=it.d.bad===2?'rgba(160,20,20,.3)':'rgba(156,39,176,.22)';x.beginPath();x.arc(it.x,it.y+b,it.d.bad===2?18:15,0,7);x.fill();}
+ x.font=(it.d.bad===2?'22px':'19px')+' serif';x.textAlign='center';x.textBaseline='middle';
+ x.fillText(it.d.e,it.x,it.y+b+(it.d.bad?1:2));
+}
+function draw(){
+ var hue=fever>0?(tick*3)%360:0;
+ x.fillStyle=fever>0?'hsl('+hue+',45%,14%)':'#1a1a2e';x.fillRect(0,0,W,H);
+ if(fever>0){x.fillStyle='hsla('+hue+',80%,55%,.08)';for(var i=0;i<5;i++)x.fillRect(0,(tick*3+i*96)%H,W,34);}
+ x.fillStyle='#2a2a4e';x.fillRect(0,H-34,W,34);
+ x.fillStyle='#232347';for(var g=0;g<W;g+=46)x.fillRect(g,H-34,23,6);
+ if(level>=4){x.fillStyle='rgba(255,255,255,.06)';x.font='10px monospace';x.textAlign='left';
+  var wv=Math.sin(tick*.012);x.fillText('风 '+(wv>0?'→':'←')+' '+Math.abs(wv).toFixed(1),8,H-42);}
+ items.forEach(drawMush);
+ if(bowser){var bx=bowser.x,by=bowser.y;
+  x.fillStyle='#7b1f1f';x.fillRect(bx-24,by-16,48,26);x.fillStyle='#e55300';x.fillRect(bx-24,by-16,48,7);
+  x.fillStyle='#fff';x.fillRect(bx-12,by-6,8,6);x.fillRect(bx+5,by-6,8,6);
+  x.fillStyle='#000';x.fillRect(bx-9,by-4,3,3);x.fillRect(bx+8,by-4,3,3);
+  x.fillStyle='#ffd700';x.beginPath();x.moveTo(bx-8,by+6);x.lineTo(bx+8,by+6);x.lineTo(bx,by+14);x.fill();
+  x.fillStyle='#fff';x.font='9px monospace';x.textAlign='center';x.fillText('残弹x'+bowser.drops,bx,by-22);}
+ var px=p.x,py=p.y;
+ if(fx.star>0){x.strokeStyle='hsl('+((tick*6)%360)+',90%,60%)';x.lineWidth=3;x.strokeRect(px-17,py-19,34,38);x.lineWidth=1;}
+ if(fx.umb>0){x.fillStyle='#4dd0e1';x.font='13px serif';x.fillText('☂️',px,py-30);}
+ if(fx.mag>0){x.strokeStyle='rgba(233,30,99,.35)';x.beginPath();x.arc(px,py,110,0,7);x.stroke();}
+ var blink=p.blink>0&&Math.floor(tick/4)%2===0;
+ if(!blink){
+  x.fillStyle='#e53935';x.fillRect(px-10,py-6,20,16);x.fillStyle='#ff9800';x.fillRect(px-8,py-14,16,10);
+  x.fillStyle='#e53935';x.fillRect(px-10,py-14,20,4);x.fillStyle='#fff';x.fillRect(px-5,py-10,3,3);x.fillRect(px+2,py-10,3,3);
+  x.fillStyle='#000';x.fillRect(px-4,py-9,1,2);x.fillRect(px+3,py-9,1,2);
+  x.fillStyle='#1565c0';x.fillRect(px-8,py+10,6,6);x.fillRect(px+2,py+10,6,6);
+ }
+ pts.forEach(function(q){x.globalAlpha=q.life/20;x.fillStyle=q.c;x.fillRect(q.x,q.y,q.size,q.size);x.globalAlpha=1;});
+ x.font='11px "Press Start 2P",monospace';x.textAlign='center';
+ floats.forEach(function(f){x.globalAlpha=Math.min(1,f.life/18);x.fillStyle=f.c;x.fillText(f.txt,f.x,f.y);x.globalAlpha=1;});
+ if(fever>0){x.fillStyle='#ff5722';x.font='13px "Press Start 2P",monospace';x.fillText('🔥FEVER '+Math.ceil(fever/60),W/2,24);}
+ if(!started){
+  x.fillStyle='rgba(0,0,0,.66)';x.fillRect(0,H/2-56,W,112);x.textAlign='center';
+  if(over){x.fillStyle='#e53935';x.font='20px "Press Start 2P",monospace';x.fillText('中毒倒下！',W/2,H/2-18);
+   x.fillStyle='#ffd700';x.font='12px "Press Start 2P",monospace';x.fillText('得分'+s.score+' Lv.'+level+' 最佳'+best,W/2,H/2+10);
+   x.fillStyle='#fff';x.font='10px "Press Start 2P",monospace';x.fillText('按R或点▶重玩',W/2,H/2+34);}
+  else{x.fillStyle='#ffd700';x.font='18px "Press Start 2P",monospace';x.fillText('🍄 进化版',W/2,H/2-16);
+   x.fillStyle='#fff';x.font='11px monospace';x.fillText('←→移动 · 连击x10触发狂热',W/2,H/2+12);}
+ }
+}
+function loop(){update();draw();requestAnimationFrame(loop);}
+requestAnimationFrame(loop);
+document.addEventListener('keydown',function(e){
+ var k=e.key.toLowerCase();keys[k]=true;
+ if(k==='arrowleft'||k==='arrowright')e.preventDefault();
+ if(k==='r'&&!started)init();
+});
+document.addEventListener('keyup',function(e){keys[e.key.toLowerCase()]=false;});
+c.addEventListener('mousemove',function(e){var r=c.getBoundingClientRect();p.x=Math.max(18,Math.min(W-18,(e.clientX-r.left)*(W/r.width)));});
+c.addEventListener('touchmove',function(e){e.preventDefault();var r=c.getBoundingClientRect();p.x=Math.max(18,Math.min(W-18,(e.touches[0].clientX-r.left)*(W/r.width)));},{passive:false});
+document.querySelectorAll('.dpad button').forEach(function(b){
+ b.addEventListener('pointerdown',function(e){e.preventDefault();keys[b.dataset.d==='-1'?'arrowleft':'arrowright']=true;});
+ b.addEventListener('pointerup',function(){keys[b.dataset.d==='-1'?'arrowleft':'arrowright']=false;});
+ b.addEventListener('pointerleave',function(){keys[b.dataset.d==='-1'?'arrowleft':'arrowright']=false;});
+});
+document.getElementById('startBtn').addEventListener('click',function(){init();AOXSound.ensure();AOXSound.startBGM('game');SFX.select();toast('接好菇躲毒菇！');});
+s={score:0,lives:3};p={x:W/2,y:H-46,blink:0};items=[];pts=[];floats=[];tick=0;keys={};level=1;combo=1;comboT=0;fever=0;fx={star:0,mag:0,umb:0};bowser=null;spawnT=0;over=false;started=false;
+})();
+</script>
+</body>
+</html>

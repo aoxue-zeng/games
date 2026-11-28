@@ -263,7 +263,7 @@ function showEnd(iWin){
  p.innerHTML='<h1 style="color:'+(iWin?'#4caf50':'#e53935')+';">'+(iWin?'🏆 胜利！':'💀 战败')+'</h1>'+
   '<p style="font-size:19px;">'+(iWin?'敌方主城崩塌！':'我方主城失守…')+'</p>'+
   '<p style="font-size:17px;">等级 Lv.'+(isHost?myLv:S.mylv||1)+' · 击杀 '+(isHost?myKills:S.kills||0)+'</p>'+
-  '<button class="pbtn" id="againBtn">🔄 再来一局</button>&nbsp;<a class="pbtn red" href="index.html">← 返回</a>';
+  '<button class="pbtn" id="againBtn">🔄 再来一局</button>&nbsp;<a class="pbtn red" href="games.html">← 返回</a>';
  e.style.display='flex';
  document.getElementById('againBtn').onclick=function(){location.reload();};
 }
@@ -549,7 +549,7 @@ function menu(){
   '<br><input id="roomIn" placeholder="输入房号" maxlength="16"> <button class="pbtn" id="jnBtn">➡ 加入</button>'+
   '<div id="connStatus">选择英雄和颜色，然后搜索或创建房间</div>'+
   '<p style="font-size:16px;color:#9ab;margin-top:8px;">对手加入后自动开始 · 随时可点下方断开</p>'+
-  '<button class="pbtn red" id="dcBtn">📴 关闭联机/断开</button>&nbsp;<a class="pbtn red" href="index.html">← 返回</a>'+
+  '<button class="pbtn red" id="dcBtn">📴 关闭联机/断开</button>&nbsp;<a class="pbtn red" href="games.html">← 返回</a>'+
   '<p style="font-size:15px;color:#9ab;margin-top:6px;">单机版请玩 <a href="legion3.html" style="color:#4dd0e1;">军团攻城战3</a></p>';
  ov.style.display='flex';
  document.querySelectorAll('[data-h]').forEach(function(e){e.onclick=function(){document.querySelectorAll('[data-h]').forEach(function(z){z.classList.remove('sel');});e.classList.add('sel');myHero=+e.dataset.h;SFX.click();};});

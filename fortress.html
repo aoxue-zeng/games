@@ -88,7 +88,7 @@
     <p class="small" style="color:#39ff14;">🌗 昼夜循环每3分钟 · 黑夜按 Q 键(手机夜视按钮)开夜视 · 数字1-6换枪</p>
     <p class="small">电脑：方向键移动·按住A瞄准·左键开火·Q夜视·1-6换枪</p>
     <button class="btn" id="playBtn">▶ 开始战斗</button>
-    <a href="index.html" class="btn red" style="text-decoration:none;">← 返回</a>
+    <a href="games.html" class="btn red" style="text-decoration:none;">← 返回</a>
   </div>
 </div>
 <script src="sound.js"></script>
@@ -849,7 +849,7 @@
       '<p style="color:'+(win?'#4caf50':'#e53935')+';">'+(winner==='orange'?'橙队':'紫队')+' 夺得奖杯！</p>'+
       '<p>你的击杀：'+myPlayer.kills+' · 死亡：'+myPlayer.deaths+'</p>'+
       '<button class="btn" id="againBtn">▶ 再来一局</button>'+
-      '<a href="index.html" class="btn red" style="text-decoration:none;">← 返回</a>';
+      '<a href="games.html" class="btn red" style="text-decoration:none;">← 返回</a>';
     document.getElementById('againBtn').addEventListener('click',function(){
       el.style.display='none';reset();
     });

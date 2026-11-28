@@ -1,0 +1,1562 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AoXuan · 像素世界</title>
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
+<link rel="stylesheet" href="style.css?v=20260906d">
+</head>
+<body data-theme="全部">
+<div class="floating-blocks"></div>
+
+<div class="topbar">
+  <a href="games.html" class="logo">⛏ AoXuan.World</a>
+  <nav>
+    <a href="games.html">首页</a>
+    <a href="m-poison.html">毒蘑菇</a>
+    <a href="m-parachute.html">降落伞</a>
+    <a href="m-coins.html">金币射击</a>
+    <a href="m-escape.html">城堡逃脱</a>
+    <a href="m-rocket.html">火箭马里奥</a>
+    <a href="m-1up.html">1-Up</a>
+    <a href="m-circus.html">马戏</a>
+    <a href="m-puzzle.html">拼图</a>
+    <a href="m-mega.html">超级蘑菇</a>
+    <a href="m-rhythm.html">节奏</a>
+    <a href="m-dig.html">挖洞</a>
+    <a href="m-brawl.html">大乱斗</a>
+    <a href="snake.html">贪吃蛇</a>
+    <a href="pvz.html">植物僵尸</a>
+    <a href="achievements.html">🏆 成就</a>
+    <a href="music.html">🎵 音乐</a>
+    <a href="music-vault.html">📦 仓库</a>
+    <a href="pf-jungle.html">联机闯关</a>
+    <a href="pf-extreme.html">极限挑战</a>
+    <a href="story1.html">📜剧本</a>
+    <a href="story4.html">海盗</a>
+    <a href="story5.html">机甲</a>
+    <a href="story6.html">牛仔</a>
+    <a href="story7.html">僵尸</a>
+    <a href="story8.html">童话</a>
+    <a href="story9.html">赛博</a>
+    <a href="story10.html">古墓</a>
+    <a href="story11.html">深海</a>
+    <a href="story12.html">拓荒</a>
+    <a href="epic.html">🌟史诗</a>
+    <a href="epic2.html">暗黑</a>
+    <a href="epic5.html">龙族</a>
+    <a href="mc3d.html">3D我的世界</a>
+    <a href="sandbox3d.html">3D沙盒</a>
+  </nav>
+</div>
+
+<div class="container">
+
+  <section class="hero-scene">
+
+    <div class="hero-stars"></div>
+    <div class="hero-sun"></div>
+    <div class="hero-cloud c1"></div>
+    <div class="hero-cloud c2"></div>
+    <div class="hero-cloud c3"></div>
+
+    <div class="hero-mountain far">
+      <div class="hero-mtn m1"><div class="snow"></div></div>
+      <div class="hero-mtn m4"><div class="snow"></div></div>
+    </div>
+    <div class="hero-mountain">
+      <div class="hero-mtn m2"></div>
+      <div class="hero-mtn m3"><div class="snow"></div></div>
+    </div>
+
+    <div class="hero-content">
+      <div class="hero-badge">⛏️ 189 个游戏 · 11 大分类</div>
+      <h1 class="title-3d">AoXuan</h1>
+      <p class="hero-tagline">欢迎来到我的像素世界 ⛏🌲💎</p>
+      <p class="hero-desc">玩家 · 创造者 · 游戏爱好者</p>
+      <a href="#games" class="hero-cta">开始探索 ▼</a>
+
+      <div class="hero-pals">
+        <canvas id="palCat" class="pal pal-cat" width="44" height="32"></canvas>
+        <div class="hero-char-wrap">
+          <canvas id="heroChar" width="24" height="34" title="像素冒险主角"></canvas>
+        </div>
+        <canvas id="palDog" class="pal pal-dog" width="44" height="32"></canvas>
+      </div>
+    </div>
+  </section>
+
+  <section class="mc-panel" style="margin-top:30px;">
+    <h2 style="color:var(--mc-redstone); font-size:18px; margin-bottom:16px;">📜 关于我</h2>
+    <p style="font-size:20px; line-height:1.6;">
+      嗨！我是 <strong style="color:var(--mc-grass-dark);">AoXuan</strong>。这是一个用像素方块搭建的个人网站，
+      灵感来自 <strong style="color:var(--mc-diamond);">Minecraft</strong>。
+      在这里你可以玩到我亲手做的 <strong style="color:var(--mc-gold);">189 个小游戏</strong> ——
+      涵盖马里奥、我的世界、动作射击、益智逻辑、经典街机、博弈竞猜、策略对战、体育运动、赛车竞速等 11 大分类，
+      电脑手机平板都能玩。拿上你的键盘，开始挖掘吧！⛏️
+    </p>
+    <div style="margin-top:18px; display:flex; gap:12px; flex-wrap:wrap;">
+      <span class="hud-item" style="padding:8px 14px;">🏆 游戏创造者</span>
+      <span class="hud-item" style="padding:8px 14px;">🎮 硬核玩家</span>
+      <span class="hud-item" style="padding:8px 14px;">💻 代码工匠</span>
+      <span class="hud-item" style="padding:8px 14px;">🌟 梦想家</span>
+    </div>
+  </section>
+
+  <section class="mc-panel" style="margin-top:30px;">
+    <h2 style="color:var(--mc-gold); font-size:18px; margin-bottom:6px;">🐾 宠物乐园</h2>
+    <p style="font-size:14px;color:#666;margin-bottom:14px;">点点它们会有惊喜！陪伴度存在你的浏览器里～</p>
+    <div class="pet-land">
+      <div class="pet-box">
+        <canvas id="petLandCat" width="44" height="32" title="点我撸猫！"></canvas>
+        <div class="pet-name">橘猫·咪咪</div>
+        <div class="pet-love" id="loveCat">💕 0</div>
+      </div>
+      <div class="pet-box">
+        <canvas id="petLandDog" width="44" height="32" title="点我撸狗！"></canvas>
+        <div class="pet-name">柴犬·旺财</div>
+        <div class="pet-love" id="loveDog">💕 0</div>
+      </div>
+      <div class="pet-box pet-box-more">
+        <div style="font-size:40px;">🎮</div>
+        <a href="petgame.html" class="mc-btn green" style="text-decoration:none;">▶ 玩「猫狗喂食记」</a>
+      </div>
+      <div class="pet-box lucky-box" id="luckyBox" title="点我开箱！">
+        <span class="chest">🎁</span>
+        <div class="pet-name">神秘宝箱</div>
+        <div class="cd" id="luckyInfo">已开 0 次 · 随时能开</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="games" style="margin-top:50px;">
+    <h2 class="center" style="font-size:24px; color:var(--mc-gold); text-shadow:3px 3px 0 #000; margin-bottom:10px;">
+      🎮 游戏大厅
+    </h2>
+    <p class="subtitle">选择一款游戏开始你的冒险</p>
+
+    <div class="daily-board" id="dailyBoard">
+      <div class="daily-panel">
+        <h3>🎁 今日推荐 <span style="font-size:9px;color:#888;font-weight:normal;">每日更新</span></h3>
+        <a class="daily-pick" id="dailyPick" href="#">
+          <div class="dp-thumb" id="dpThumb" style="background:#ddd">🎮</div>
+          <div class="dp-info">
+            <div class="dp-name" id="dpName">加载中…</div>
+            <div class="dp-cat" id="dpCat"></div>
+            <div class="dp-desc" id="dpDesc"></div>
+          </div>
+          <div class="dp-go">▶ 玩</div>
+        </a>
+        <div style="margin-top:16px;">
+          <h3 style="font-size:11px;margin-bottom:8px;">🕒 最近玩过</h3>
+          <div class="recent-bar" id="recentBar"><span class="recent-empty">还没有记录，快去玩一个吧！</span></div>
+        </div>
+      </div>
+      <div class="daily-panel" style="display:flex;flex-direction:column;justify-content:space-between;">
+        <div>
+          <h3>🎲 随机一个</h3>
+          <p style="font-family:'VT323',monospace;font-size:18px;color:#333;margin-bottom:12px;">不知道玩什么？让命运决定！</p>
+        </div>
+        <button class="rand-btn" id="randBtn">🎲 给我来一个！</button>
+        <div style="margin-top:14px;">
+          <h3 style="font-size:11px;margin-bottom:8px;">📢 最近更新</h3>
+          <ul class="update-list" id="updateList"></ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="filter-bar">
+      <input type="text" id="gameSearch" class="search-box" placeholder="🔍 搜索游戏名..." autocomplete="off">
+      <div class="cat-bar" id="catBar">
+        <button class="cat-btn active" data-cat="全部">全部 <span class="cat-cnt" id="cnt-全部">189</span></button>
+        <button class="cat-btn" data-cat="马里奥">🍄 马里奥 <span class="cat-cnt" id="cnt-马里奥">17</span></button>
+        <button class="cat-btn" data-cat="我的世界">⛏ 我的世界 <span class="cat-cnt" id="cnt-我的世界">20</span></button>
+        <button class="cat-btn" data-cat="动作射击">🎮 动作射击 <span class="cat-cnt" id="cnt-动作射击">58</span></button>
+        <button class="cat-btn" data-cat="益智逻辑">🧠 益智逻辑 <span class="cat-cnt" id="cnt-益智逻辑">25</span></button>
+        <button class="cat-btn" data-cat="经典街机">🕹️ 经典街机 <span class="cat-cnt" id="cnt-经典街机">24</span></button>
+        <button class="cat-btn" data-cat="博弈竞猜">🎲 博弈竞猜 <span class="cat-cnt" id="cnt-博弈竞猜">8</span></button>
+        <button class="cat-btn" data-cat="策略对战">♟️ 策略对战 <span class="cat-cnt" id="cnt-策略对战">11</span></button>
+        <button class="cat-btn" data-cat="创造休闲">🎨 创造休闲 <span class="cat-cnt" id="cnt-创造休闲">11</span></button>
+        <button class="cat-btn" data-cat="文字">⌨️ 文字 <span class="cat-cnt" id="cnt-文字">5</span></button>
+        <button class="cat-btn" data-cat="体育运动">⚽ 体育运动 <span class="cat-cnt" id="cnt-体育运动">3</span></button>
+        <button class="cat-btn" data-cat="赛车竞速">🏁 赛车竞速 <span class="cat-cnt" id="cnt-赛车竞速">3</span></button>
+      </div>
+    </div>
+    <p class="center" id="filterInfo" style="color:#fff;text-shadow:2px 2px 0 #000;font-size:14px;margin:8px 0 0;">显示全部 189 个游戏</p>
+
+    <div class="game-grid" id="gameGrid">
+      <a href="practice.html" class="game-card" data-cat="文字">
+        <span class="play-tag" style="background:var(--mc-grass);">入门</span>
+        <div class="thumb typing">⌨️</div>
+        <div class="info">
+          <h3>打字练习</h3>
+          <p>新手友好！虚拟键盘高亮提示下一个键，指法颜色分区，无时间压力。从主键位慢慢练到单词和句子。</p>
+        </div>
+      </a>
+
+      <a href="typing.html" class="game-card" data-cat="文字">
+        <span class="play-tag">PLAY</span>
+        <div class="thumb typing">⌨️</div>
+        <div class="info">
+          <h3>打字大作战</h3>
+          <p>单词从天而降！快速输入消灭它们，别让它们砸到地面。速度越来越快，挑战你的手速。</p>
+        </div>
+      </a>
+
+      <a href="mario.html" class="game-card" data-cat="马里奥">
+        <span class="play-tag">PLAY</span>
+        <div class="thumb mario">🍄</div>
+        <div class="info">
+          <h3>像素冒险</h3>
+          <p>操控像素小人跳跃闯关，踩扁怪物，收集金币和钻石，到达终点旗帜。类超级玛丽玩法。</p>
+        </div>
+      </a>
+
+      <a href="tetris.html" class="game-card" data-cat="经典街机">
+        <span class="play-tag">PLAY</span>
+        <div class="thumb tetris">🟦</div>
+        <div class="info">
+          <h3>方块俄罗斯</h3>
+          <p>经典俄罗斯方块，方块换上了 Minecraft 皮肤。消除整行得分，挑战极限。</p>
+        </div>
+      </a>
+
+      <a href="mining.html" class="game-card" data-cat="我的世界">
+        <span class="play-tag" style="background:var(--mc-diamond);">NEW</span>
+        <div class="thumb" style="background:linear-gradient(135deg,#8b5a2b,#3d2817);">⛏️</div>
+        <div class="info">
+          <h3>挖矿大冒险</h3>
+          <p>往地底深处挖掘，收集煤、铁、金、钻石和绿宝石。小心熔岩和水下缺氧！</p>
+        </div>
+      </a>
+
+      <a href="hsr.html" class="game-card" data-cat="策略对战" data-hidden style="display:none;">
+        <span class="play-tag" style="background:linear-gradient(90deg,#7c4dff,#e040fb);">🌌</span>
+        <div class="thumb" style="background:linear-gradient(135deg,#0a0620,#241457);">🌌</div>
+        <div class="info">
+          <h3>？？？</h3>
+          <p>……</p>
+        </div>
+      </a>
+
+      <a href="genshin.html" class="game-card" data-cat="策略对战" data-hidden style="display:none;">
+        <span class="play-tag" style="background:linear-gradient(90deg,#4fc3f7,#1d5a7a);">💧</span>
+        <div class="thumb" style="background:linear-gradient(135deg,#0c1a2e,#1d5a7a);">🌪️</div>
+        <div class="info">
+          <h3>？？？</h3>
+          <p>……</p>
+        </div>
+      </a>
+
+      <a href="sheep.html" class="game-card" data-cat="益智逻辑" data-hidden style="display:none;">
+        <span class="play-tag" style="background:linear-gradient(90deg,#5da845,#c5e8a0);">🐑</span>
+        <div class="thumb" style="background:linear-gradient(135deg,#7db956,#3f8c3a);">🐑</div>
+        <div class="info">
+          <h3>？？？</h3>
+          <p>……</p>
+        </div>
+      </a>
+
+      <a href="troll.html" class="game-card" data-cat="经典街机">
+        <span class="play-tag" style="background:linear-gradient(90deg,#e53935,#ff9800);">NEW</span>
+        <div class="thumb" style="background:linear-gradient(135deg,#1c1c2e,#444);">😤</div>
+        <div class="info">
+          <h3>永远差一点</h3>
+          <p>一款专门气人的整蛊游戏！会跑的开始按钮、永远差0.1°的转盘、假蓝屏…通关授「心态大师」！</p>
+        </div>
+      </a>
+
+      <a href="suika.html" class="game-card" data-cat="益智逻辑">
+        <span class="play-tag" style="background:linear-gradient(90deg,#43a047,#ffd700);">NEW</span>
+        <div class="thumb" style="background:linear-gradient(135deg,#81c784,#ffb74d);">🍉</div>
+        <div class="info">
+          <h3>合成大西瓜</h3>
+          <p>两个一样的水果碰一起合成更大的！葡萄一路合到西瓜，小心警戒线，支持双人轮流！</p>
+        </div>
+      </a>
+
+      <a href="dino.html" class="game-card" data-cat="经典街机">
+        <span class="play-tag" style="background:#535353;">NEW</span>
+        <div class="thumb" style="background:linear-gradient(135deg,#f7f7f7,#bdbdbd);">🦖</div>
+        <div class="info">
+          <h3>断网恐龙</h3>
+          <p>致敬Chrome断网页！跳仙人掌、蹲躲翼龙，日夜交替加速狂奔，还能双人同屏赛跑！</p>
+        </div>
+      </a>
+      <a href="sniper.html" class="game-card" data-cat="动作射击">
+        <span class="play-tag" style="background:#535353;">NEW</span>
+        <div class="thumb" style="background:linear-gradient(135deg,#3b6fd4,#0a1428);">🎯</div>
+        <div class="info">
+          <h3>狙击对决</h3>
+          <p>两军对峙！中间岩浆海+中央大桥互通，长城围栏+蹲伏掩体·技能树·床重生·夜袭·AI队友并肩！双枪位+买子弹，一枪一个！</p>
+        </div>
+      </a>
+      <a href="faker-mart.html" class="game-card" data-cat="动作射击">
+        <span class="play-tag" style="background:#535353;">NEW</span>
+        <div class="thumb" style="background:linear-gradient(135deg,#2f7a3f,#0e1622);">🛒</div>
+        <div class="info">
+          <h3>伪人超市</h3>
+          <p>检查顾客揪出伪人！实体围攻·耐心值·蜘蛛网·精神值·帝君驾临门口陷阱擒王·伟人三军坦克战·巴士日循环·巧克力升级枪械！</p>
+        </div>
+      </a>
+      <a href="weiren/index.html" class="game-card" data-cat="益智逻辑">
+        <span class="play-tag" style="background:#7a3fa0;">NEW</span>
+        <div class="thumb" style="background:linear-gradient(135deg,#14351c,#050706);">🏪</div>
+        <div class="info">
+          <h3>伟人商店</h3>
+          <p>雾山小镇伪人甄别！查证件·盘问·镜·紫外灯·测谎仪，夜市111件商品每晚换20件，十天生存·7 大结局·9 成就！</p>
+        </div>
+      </a>
+      <a href="scope-paint.html" class="game-card" data-cat="创造休闲">
+        <span class="play-tag" style="background:#535353;">NEW</span>
+        <div class="thumb" style="background:linear-gradient(135deg,#3ddc6a,#08130a);">🎨</div>
+        <div class="info">
+          <h3>瞄准镜画板</h3>
+          <p>亲手画狙击镜/手枪镜准星，保存后在《狙击对决》里直接装备你画的瞄准镜！</p>
+        </div>
+      </a>
+
+      <a href="starfall.html" class="game-card" data-cat="动作射击">
+        <span class="play-tag" style="background:linear-gradient(90deg,#1a237e,#3949ab);">NEW</span>
+        <div class="thumb" style="background:linear-gradient(135deg,#020108,#1a237e);">🌌</div>
+        <div class="info">
+          <h3>星穹弹幕</h3>
+          <p>三层视差星空+粒子爆炸的纵版弹幕射击！自动开火专注走位，Boss战、僚机AI队友、双人同屏。</p>
+        </div>
+      </a>
+
+      <a href="fisheat.html" class="game-card" data-cat="动作射击">
+        <span class="play-tag" style="background:linear-gradient(90deg,#0d47a1,#02606f);">NEW</span>
+        <div class="thumb" style="background:linear-gradient(135deg,#0d47a1,#4dd0e1);">🐟</div>
+        <div class="info">
+          <h3>大鱼吃小鱼</h3>
+          <p>吃小鱼长大、躲大鱼求生！敌AI鱼会跟你抢食物，长大后还会追杀你，长到Lv.8称霸海域！</p>
+        </div>
+      </a>
+
+      <a href="neonsnake.html" class="game-card" data-cat="经典街机">
+        <span class="play-tag" style="background:linear-gradient(90deg,#7c4dff,#e040fb);">NEW</span>
+        <div class="thumb" style="background:linear-gradient(135deg,#08031a,#2a0a5e);">🌈</div>
+        <div class="info">
+          <h3>霓虹双蛇</h3>
+          <p>赛博朋克发光蛇！彩虹拖尾+粒子烟花，支持双蛇同屏对战，还有AI蛇抢光球！</p>
+        </div>
+      </a>
+
+      <a href="ludo.html" class="game-card" data-cat="博弈竞猜">
+        <span class="play-tag" style="background:linear-gradient(90deg,#e53935,#1e88e5);">NEW</span>
+        <div class="thumb" style="background:linear-gradient(135deg,#f5e9d0,#ffb74d);">✈️</div>
+        <div class="info">
+          <h3>飞行棋</h3>
+          <p>经典四色飞行棋！掷6起飞、同色跳4格、撞机送回机场、⭐安全格，你 vs 3个AI。</p>
+        </div>
+      </a>
+
+      <a href="snakes.html" class="game-card" data-cat="博弈竞猜">
+        <span class="play-tag" style="background:linear-gradient(90deg,#2e7d32,#66bb6a);">NEW</span>
+        <div class="thumb" style="background:linear-gradient(135deg,#43a047,#2e7d32);">🐍</div>
+        <div class="info">
+          <h3>蛇梯棋</h3>
+          <p>梯子爬上天、撞蛇滑到底！踩中对手直接送回起点，到100要精确点数，你 vs AI。</p>
+        </div>
+      </a>
+
+      <a href="sweeper.html" class="game-card" data-cat="我的世界">
+        <span class="play-tag" style="background:var(--mc-diamond);">NEW</span>
+        <div class="thumb" style="background:linear-gradient(135deg,#6a6a6a,#2a2a2a);">💣</div>
+        <div class="info">
+          <h3>苦力怕扫雷</h3>
+          <p>扫雷换上 Minecraft 皮肤！挖开方块寻找钻石矿物，用火把标记苦力怕，三种难度。</p>
+        </div>
+      </a>
+
+      <a href="match3.html" class="game-card" data-cat="我的世界">
+        <span class="play-tag" style="background:var(--mc-diamond);">NEW</span>
+        <div class="thumb" style="background:linear-gradient(135deg,#e91e63,#ad1457);">🧱</div>
+        <div class="info">
+          <h3>方块三消</h3>
+          <p>交换相邻的草、泥、石、煤、金、钻石、红石方块，连成 3+ 消除，连锁得高分。</p>
+        </div>
+      </a>
+
+      <a href="dragon.html" class="game-card" data-cat="我的世界">
+        <span class="play-tag" style="background:var(--mc-diamond);">NEW</span>
+        <div class="thumb" style="background:linear-gradient(135deg,#1a1a2e,#000);">🐲</div>
+        <div class="info">
+          <h3>末影龙 Boss 战</h3>
+          <p>末地终极对决！移动瞄准射箭攻击末影龙，躲避火球和末影珍珠，三阶段越打越狂暴。</p>
+        </div>
+      </a>
+
+      <a href="potion.html" class="game-card" data-cat="我的世界">
+        <span class="play-tag" style="background:var(--mc-diamond);">NEW</span>
+        <div class="thumb" style="background:linear-gradient(135deg,#4a148c,#1a0033);">🧪</div>
+        <div class="info">
+          <h3>合成台炼药</h3>
+          <p>记忆类炼药游戏：记住材料闪烁的顺序，再按相同顺序投入坩埚，关卡越高序列越长。</p>
+        </div>
+      </a>
+
+      <a href="tnt.html" class="game-card" data-cat="我的世界">
+        <span class="play-tag" style="background:var(--mc-diamond);">NEW</span>
+        <div class="thumb" style="background:linear-gradient(135deg,#c62828,#5d0000);">🧨</div>
+        <div class="info">
+          <h3>TNT 打靶</h3>
+          <p>30 秒节奏打靶！点击下落的 TNT 引爆，连击倍率加分，还能链式引爆附近方块。</p>
+        </div>
+      </a>
+
+      <a href="pvz.html" class="game-card" data-cat="策略对战">
+        <span class="play-tag" style="background:var(--mc-diamond);">NEW</span>
+        <div class="thumb" style="background:linear-gradient(135deg,#4caf50,#1b5e20);">🌻</div>
+        <div class="info">
+          <h3>植物大战僵尸</h3>
+          <p>塔防经典！种向日葵产阳光，豌豆射手射击，坚果墙阻挡，樱桃炸弹清场。6 波僵尸大军来袭。</p>
+        </div>
+      </a>
+
+      <a href="snake.html" class="game-card" data-cat="经典街机">
+        <span class="play-tag" style="background:var(--mc-diamond);">NEW</span>
+        <div class="thumb" style="background:linear-gradient(135deg,#3d8b2a,#1b5e20);">🐍</div>
+        <div class="info">
+          <h3>经典贪吃蛇</h3>
+          <p>吃苹果变长，可开关穿墙和加速。方向键控制，越吃越长越快，挑战最高分。</p>
+        </div>
+      </a>
+
+      <a href="snake-neon.html" class="game-card" data-cat="经典街机">
+        <span class="play-tag" style="background:var(--mc-diamond);">NEW</span>
+        <div class="thumb" style="background:linear-gradient(135deg,#000,#4dd0e1);">🌟</div>
+        <div class="info">
+          <h3>霓虹贪吃蛇</h3>
+          <p>赛博朋克发光蛇！吃金星提升倍率，红方块减速，发光拖尾特效，最高 4 倍连击。</p>
+        </div>
+      </a>
+
+      <a href="snake-maze.html" class="game-card" data-cat="经典街机">
+        <span class="play-tag" style="background:var(--mc-diamond);">NEW</span>
+        <div class="thumb" style="background:linear-gradient(135deg,#8b5a2b,#3d2817);">🧱</div>
+        <div class="info">
+          <h3>障碍贪吃蛇</h3>
+          <p>5 个关卡迷宫！在石墙间穿梭吃钻石，每关墙体不同，越来越难。通关解锁下一关。</p>
+        </div>
+      </a>
+
+      <a href="2048.html" class="game-card" data-cat="益智逻辑">
+        <span class="play-tag" style="background:var(--mc-diamond);">NEW</span>
+        <div class="thumb" style="background:linear-gradient(135deg,#ffd700,#ff9800);">🔢</div>
+        <div class="info">
+          <h3>2048</h3>
+          <p>经典数字合并！滑动方块让相同数字相加，凑出 2048。Minecraft 配色，手机可滑动。</p>
+        </div>
+      </a>
+
+      <a href="memory.html" class="game-card" data-cat="益智逻辑">
+        <span class="play-tag" style="background:var(--mc-diamond);">NEW</span>
+        <div class="thumb" style="background:linear-gradient(135deg,#9c27b0,#4a148c);">🃏</div>
+        <div class="info">
+          <h3>记忆翻牌</h3>
+          <p>翻开方块找出相同图案配对。三档难度（4×3/4×4/6×4），3D 翻转动画，记录最少步数。</p>
+        </div>
+      </a>
+
+      <a href="shooter.html" class="game-card" data-cat="动作射击">
+        <span class="play-tag" style="background:var(--mc-diamond);">NEW</span>
+        <div class="thumb" style="background:linear-gradient(135deg,#0a0e27,#1565c0);">🛩️</div>
+        <div class="info">
+          <h3>飞机大战</h3>
+          <p>纵向卷轴射击！鼠标控制战机自动开火，击落三种敌机，等级越高敌机越多越快。</p>
+        </div>
+      </a>
+
+      <a href="sokoban.html" class="game-card" data-cat="益智逻辑">
+        <span class="play-tag" style="background:var(--mc-diamond);">NEW</span>
+        <div class="thumb" style="background:linear-gradient(135deg,#8b5a2b,#3d2817);">🚜</div>
+        <div class="info">
+          <h3>推箱子</h3>
+          <p>经典 Sokoban！把所有箱子推到目标点，6 个关卡，支持撤销。手机可滑动操作。</p>
+        </div>
+      </a>
+
+      <a href="whack.html" class="game-card" data-cat="经典街机">
+        <span class="play-tag" style="background:var(--mc-diamond);">NEW</span>
+        <div class="thumb" style="background:linear-gradient(135deg,#3d2817,#1a0e05);">🐹</div>
+        <div class="info">
+          <h3>打地鼠</h3>
+          <p>30 秒反应挑战！敲打冒出的地鼠，金色地鼠得高分，连击倍率加成。</p>
+        </div>
+      </a>
+
+      <a href="sudoku.html" class="game-card" data-cat="益智逻辑">
+        <span class="play-tag" style="background:var(--mc-diamond);">NEW</span>
+        <div class="thumb" style="background:linear-gradient(135deg,#37474f,#263238);">🧩</div>
+        <div class="info">
+          <h3>数独</h3>
+          <p>经典 9×9 数独！程序生成三档难度，错误提示，同行同列同宫高亮，自动校验。</p>
+        </div>
+      </a>
+
+      <a href="tank.html" class="game-card" data-cat="动作射击">
+        <span class="play-tag" style="background:var(--mc-diamond);">NEW</span>
+        <div class="thumb" style="background:linear-gradient(135deg,#1a1a1a,#424242);">⚔️</div>
+        <div class="info">
+          <h3>坦克大战</h3>
+          <p>保护基地！WASD 移动空格开炮，消灭敌方坦克，砖墙可打碎，钢墙打不穿。</p>
+        </div>
+      </a>
+
+      <a href="pong.html" class="game-card" data-cat="经典街机">
+        <span class="play-tag" style="background:var(--mc-diamond);">NEW</span>
+        <div class="thumb" style="background:linear-gradient(135deg,#0d1b2a,#4dd0e1);">🏓</div>
+        <div class="info">
+          <h3>乒乓</h3>
+          <p>对战 AI 的经典 Pong！鼠标控制球板，球速随回合加快，先到 7 分获胜。</p>
+        </div>
+      </a>
+
+      <a href="linkup.html" class="game-card" data-cat="文字">
+        <span class="play-tag" style="background:var(--mc-diamond);">NEW</span>
+        <div class="thumb" style="background:linear-gradient(135deg,#6a1b9a,#4a148c);">🀄</div>
+        <div class="info">
+          <h3>连连看</h3>
+          <p>连接相同图案消除，路径最多 2 个拐弯。提示、洗牌道具，卡住可自救。</p>
+        </div>
+      </a>
+
+      <a href="guess.html" class="game-card" data-cat="益智逻辑">
+        <span class="play-tag" style="background:var(--mc-diamond);">NEW</span>
+        <div class="thumb" style="background:linear-gradient(135deg,#00838f,#004d40);">⚓</div>
+        <div class="info">
+          <h3>猜数字</h3>
+          <p>猜 1-100 的数字，提示大了/小了，自动缩小范围。挑战最少次数猜中！</p>
+        </div>
+      </a>
+
+      <a href="pixel.html" class="game-card" data-cat="创造休闲">
+        <span class="play-tag" style="background:var(--mc-diamond);">NEW</span>
+        <div class="thumb" style="background:linear-gradient(135deg,#e91e63,#ad1457);">🎨</div>
+        <div class="info">
+          <h3>像素画板</h3>
+          <p>16×16 像素创作画板！16 色调色盘 + 橡皮 + 填充工具，可保存为 PNG 图片。</p>
+        </div>
+      </a>
+
+      <a href="breakout.html" class="game-card" data-cat="动作射击">
+        <span class="play-tag" style="background:var(--mc-diamond);">NEW</span>
+        <div class="thumb" style="background:linear-gradient(135deg,#1565c0,#0d47a1);">🧱</div>
+        <div class="info">
+          <h3>打砖块</h3>
+          <p>经典 Breakout！移动挡板弹球消砖，多关卡，砖块有血量，球越打越快。</p>
+        </div>
+      </a>
+
+      <a href="invaders.html" class="game-card" data-cat="动作射击">
+        <span class="play-tag" style="background:var(--mc-diamond);">NEW</span>
+        <div class="thumb" style="background:linear-gradient(135deg,#000,#1b5e20);">👾</div>
+        <div class="info">
+          <h3>太空侵略者</h3>
+          <p>消灭外星人编队！左右移动射击，外星人下移并反击，波次递增难度。</p>
+        </div>
+      </a>
+
+      <a href="flappy.html" class="game-card" data-cat="动作射击">
+        <span class="play-tag" style="background:var(--mc-diamond);">NEW</span>
+        <div class="thumb" style="background:linear-gradient(135deg,#4a90d9,#87ceeb);">🐦</div>
+        <div class="info">
+          <h3>像素鸟</h3>
+          <p>Flappy Bird 像素版！扇翅穿过管道缝隙，简单上手难精通，挑战最高分。</p>
+        </div>
+      </a>
+
+      <a href="reaction.html" class="game-card" data-cat="经典街机">
+        <span class="play-tag" style="background:var(--mc-diamond);">NEW</span>
+        <div class="thumb" style="background:linear-gradient(135deg,#2196f3,#0d47a1);">⚡</div>
+        <div class="info">
+          <h3>反应测试</h3>
+          <p>测你的反应速度！红屏等变绿瞬间点击，记录平均和最快反应时间（毫秒）。</p>
+        </div>
+      </a>
+
+      <a href="math.html" class="game-card" data-cat="益智逻辑">
+        <span class="play-tag" style="background:var(--mc-diamond);">NEW</span>
+        <div class="thumb" style="background:linear-gradient(135deg,#ff9800,#e65100);">🧮</div>
+        <div class="info">
+          <h3>算术挑战</h3>
+          <p>限时心算！加减乘除递进难度，带数字键盘，连对升级，越快越准越高分。</p>
+        </div>
+      </a>
+
+      <a href="slide.html" class="game-card" data-cat="益智逻辑">
+        <span class="play-tag" style="background:var(--mc-diamond);">NEW</span>
+        <div class="thumb" style="background:linear-gradient(135deg,#5fb53f,#1b5e20);">🔢</div>
+        <div class="info">
+          <h3>数字华容道</h3>
+          <p>滑动数字排好顺序！3×3/4×4/5×5 三档，记录最少步数和用时，保证可解。</p>
+        </div>
+      </a>
+
+      <a href="rhythm.html" class="game-card" data-cat="马里奥">
+        <span class="play-tag" style="background:var(--mc-diamond);">NEW</span>
+        <div class="thumb" style="background:linear-gradient(135deg,#e91e63,#880e4f);">🎵</div>
+        <div class="info">
+          <h3>节奏点击</h3>
+          <p>四轨节奏游戏！D F J K 对应四条轨道，音符落到判定线按键，PERFECT/GOOD/OK 评级。</p>
+        </div>
+      </a>
+
+      <a href="wordsearch.html" class="game-card" data-cat="益智逻辑">
+        <span class="play-tag" style="background:var(--mc-diamond);">NEW</span>
+        <div class="thumb" style="background:linear-gradient(135deg,#00838f,#004d40);">🔍</div>
+        <div class="info">
+          <h3>单词搜索</h3>
+          <p>字母网格里圈出隐藏单词！拖动选字母，横竖斜八方向，三档难度。</p>
+        </div>
+      </a>
+
+      <a href="spotdiff.html" class="game-card" data-cat="益智逻辑">
+        <span class="play-tag" style="background:var(--mc-diamond);">NEW</span>
+        <div class="thumb" style="background:linear-gradient(135deg,#7c4dff,#311b92);">🔎</div>
+        <div class="info">
+          <h3>找不同</h3>
+          <p>两幅像素图找差异！颜色/大小/消失三种差异，点击标记，3/5/7 处难度。</p>
+        </div>
+      </a>
+
+      <a href="penguin.html" class="game-card" data-cat="动作射击">
+        <span class="play-tag" style="background:var(--mc-diamond);">NEW</span>
+        <div class="thumb" style="background:linear-gradient(135deg,#e0f7fa,#80deea);">🐧</div>
+        <div class="info">
+          <h3>企鹅滑行</h3>
+          <p>滑雪躲避石头收集鱼！左右移动，距离越远越快，三条命挑战最远距离。</p>
+        </div>
+      </a>
+
+      <a href="dice.html" class="game-card" data-cat="博弈竞猜">
+        <span class="play-tag" style="background:var(--mc-diamond);">NEW</span>
+        <div class="thumb" style="background:linear-gradient(135deg,#6a1b9a,#311b92);">🎲</div>
+        <div class="info">
+          <h3>骰子猜大小</h3>
+          <p>押注三骰总和！小(4-10)/大(11-17)/豹子，摇骰动画，金币持久化，破产可重置。</p>
+        </div>
+      </a>
+
+      <a href="ladder.html" class="game-card" data-cat="经典街机">
+        <span class="play-tag" style="background:var(--mc-diamond);">NEW</span>
+        <div class="thumb" style="background:linear-gradient(135deg,#8b5a2b,#3d2817);">🪜</div>
+        <div class="info">
+          <h3>爬梯子</h3>
+          <p>按提示方向键快速爬升！按对上升连击加分，按错下滑，不按会慢慢掉落。</p>
+        </div>
+      </a>
+
+      <a href="jigsaw.html" class="game-card" data-cat="益智逻辑">
+        <span class="play-tag" style="background:var(--mc-diamond);">NEW</span>
+        <div class="thumb" style="background:linear-gradient(135deg,#00838f,#004d40);">🧩</div>
+        <div class="info">
+          <h3>拼图</h3>
+          <p>滑动方块还原像素图案！3×3/4×4 难度，随机生成风景图，带参考图，记录最少步数。</p>
+        </div>
+      </a>
+
+      <a href="goldmine.html" class="game-card" data-cat="经典街机">
+        <span class="play-tag" style="background:var(--mc-diamond);">NEW</span>
+        <div class="thumb" style="background:linear-gradient(135deg,#ffd700,#b8860b);">⛏</div>
+        <div class="info">
+          <h3>打金矿</h3>
+          <p>钩子抓金块钻石！摆动钩子按空格发射，大金块拉得慢，石头又重又不值钱，限时达标。</p>
+        </div>
+      </a>
+
+      <a href="catch.html" class="game-card" data-cat="动作射击">
+        <span class="play-tag" style="background:var(--mc-diamond);">NEW</span>
+        <div class="thumb" style="background:linear-gradient(135deg,#4a90d9,#1565c0);">🐚</div>
+        <div class="info">
+          <h3>接贝壳</h3>
+          <p>开船接天上掉落的物品！贝壳💎🍎⭐加分，炸弹💣扣血，连击倍率，越接越快。</p>
+        </div>
+      </a>
+
+      <a href="darts.html" class="game-card" data-cat="经典街机">
+        <span class="play-tag" style="background:var(--mc-diamond);">NEW</span>
+        <div class="thumb" style="background:linear-gradient(135deg,#e53935,#b71c1c);">🎯</div>
+        <div class="info">
+          <h3>飞镖</h3>
+          <p>移动靶投镖！10 轮挑战，靶心 100 分外环递减，抛物线飞行，瞄准线辅助。</p>
+        </div>
+      </a>
+
+      <a href="castle.html" class="game-card" data-cat="动作射击">
+        <span class="play-tag" style="background:var(--mc-diamond);">NEW</span>
+        <div class="thumb" style="background:linear-gradient(135deg,#7f7f7f,#3a3a3a);">🏰</div>
+        <div class="info">
+          <h3>城堡防御</h3>
+          <p>射箭击退进攻敌人守城堡！赚金币升级箭塔（伤害+射速），多波次递增，城堡血量。</p>
+        </div>
+      </a>
+
+      <a href="rocket.html" class="game-card" data-cat="马里奥">
+        <span class="play-tag" style="background:var(--mc-diamond);">NEW</span>
+        <div class="thumb" style="background:linear-gradient(135deg,#000,#1565c0);">🚀</div>
+        <div class="info"><h3>火箭升空</h3><p>垂直升空躲障碍！左右移动，加速耗燃料，收集⛽补给，飞越高越好。</p></div>
+      </a>
+      <a href="pipes.html" class="game-card" data-cat="动作射击">
+        <span class="play-tag" style="background:var(--mc-diamond);">NEW</span>
+        <div class="thumb" style="background:linear-gradient(135deg,#2196f3,#0d47a1);">⚓</div>
+        <div class="info"><h3>接水管</h3><p>旋转管道连通水源到终点！点击旋转，放水验证，关卡递增变大。</p></div>
+      </a>
+      <a href="burger.html" class="game-card" data-cat="创造休闲">
+        <span class="play-tag" style="background:var(--mc-diamond);">NEW</span>
+        <div class="thumb" style="background:linear-gradient(135deg,#ff9800,#e65100);">🍔</div>
+        <div class="info"><h3>汉堡大师</h3><p>记忆配方顺序叠汉堡！看配方再从下往上按顺序点材料，关卡越长越难。</p></div>
+      </a>
+      <a href="balance.html" class="game-card" data-cat="益智逻辑">
+        <span class="play-tag" style="background:var(--mc-diamond);">NEW</span>
+        <div class="thumb" style="background:linear-gradient(135deg,#8b5a2b,#3d2817);">⚖️</div>
+        <div class="info"><h3>天平称重</h3><p>用最少称重次数找出假币！放金币上两盘比较，假币更重，逻辑推理。</p></div>
+      </a>
+      <a href="thermometer.html" class="game-card" data-cat="益智逻辑">
+        <span class="play-tag" style="background:var(--mc-diamond);">NEW</span>
+        <div class="thumb" style="background:linear-gradient(135deg,#2196f3,#e53935);">🌡️</div>
+        <div class="info"><h3>温度计猜数</h3><p>猜数字，温度计显示冷热！越红越接近，自动缩范围，最少次数猜中。</p></div>
+      </a>
+      <a href="slots.html" class="game-card" data-cat="博弈竞猜">
+        <span class="play-tag" style="background:var(--mc-diamond);">NEW</span>
+        <div class="thumb" style="background:linear-gradient(135deg,#9c27b0,#4a148c);">🎰</div>
+        <div class="info"><h3>老虎机</h3><p>三转拉霸！凑三连图案赢金币，💎x50/7️⃣x30/🍒x20，金币持久化。</p></div>
+      </a>
+      <a href="24points.html" class="game-card" data-cat="益智逻辑">
+        <span class="play-tag" style="background:var(--mc-diamond);">NEW</span>
+        <div class="thumb" style="background:linear-gradient(135deg,#4caf50,#1b5e20);">🃏</div>
+        <div class="info"><h3>算24点</h3><p>四张牌加减乘除算出24！点牌选运算符，保证有解，跳过/计时挑战。</p></div>
+      </a>
+      <a href="sorting.html" class="game-card" data-cat="益智逻辑">
+        <span class="play-tag" style="background:var(--mc-diamond);">NEW</span>
+        <div class="thumb" style="background:linear-gradient(135deg,#7e57c2,#512da8);">🧺</div>
+        <div class="info"><h3>归类大师</h3><p>物品闪电归类！动物/水果/交通/天空等8大类，点对分类攒连击，3条命限时挑战。</p></div>
+      </a>
+      <a href="gomoku.html" class="game-card" data-cat="策略对战">
+        <span class="play-tag" style="background:var(--mc-diamond);">NEW</span>
+        <div class="thumb" style="background:linear-gradient(135deg,#d4a373,#8b5a2b);">⚫</div>
+        <div class="info"><h3>五子棋</h3><p>人机对战五子棋！你执黑先手，AI 评估防守，五子连珠获胜，记录胜负。</p></div>
+      </a>
+      <a href="horserace.html" class="game-card" data-cat="博弈竞猜">
+        <span class="play-tag" style="background:var(--mc-diamond);">NEW</span>
+        <div class="thumb" style="background:linear-gradient(135deg,#4a8b3b,#1b5e20);">🐎</div>
+        <div class="info"><h3>赛马竞猜</h3><p>押注赛马猜冠军！五匹马竞速，押中冠军x3亚军x1.5，金币持久化。</p></div>
+      </a>
+
+      <a href="lumberjack.html" class="game-card" data-cat="我的世界">
+        <span class="play-tag" style="background:var(--mc-grass);">MC</span>
+        <div class="thumb" style="background:linear-gradient(135deg,#5fb53f,#3d8b2a);">🪓</div>
+        <div class="info"><h3>伐木大亨</h3><p>砍树攒木材，升级斧头（木→石→铁→金→钻），树越砍越大，放置收益。</p></div>
+      </a>
+      <a href="crafting.html" class="game-card" data-cat="我的世界">
+        <span class="play-tag" style="background:var(--mc-grass);">MC</span>
+        <div class="thumb" style="background:linear-gradient(135deg,#8b5a2b,#5d3a1a);">📗</div>
+        <div class="info"><h3>合成台</h3><p>记忆合成配方！观察3×3配方闪烁，用材料摆出正确组合合成工具。</p></div>
+      </a>
+      <a href="redstone.html" class="game-card" data-cat="我的世界">
+        <span class="play-tag" style="background:var(--mc-grass);">MC</span>
+        <div class="thumb" style="background:linear-gradient(135deg,#e53935,#b71c1c);">⚡</div>
+        <div class="info"><h3>红石电路</h3><p>铺设红石连接电源到所有灯！通电验证，关卡递增石头障碍，逻辑解谜。</p></div>
+      </a>
+      <a href="nether.html" class="game-card" data-cat="我的世界">
+        <span class="play-tag" style="background:var(--mc-grass);">MC</span>
+        <div class="thumb" style="background:linear-gradient(135deg,#1a0000,#e55300);">🔥</div>
+        <div class="info"><h3>下界探险</h3><p>在岩浆上跳跃！平台滚动，躲岩浆收集金粒，越跑越快，掉下去扣命。</p></div>
+      </a>
+      <a href="defend.html" class="game-card" data-cat="我的世界">
+        <span class="play-tag" style="background:var(--mc-grass);">MC</span>
+        <div class="thumb" style="background:linear-gradient(135deg,#5fb53f,#2e7d32);">🧟</div>
+        <div class="info"><h3>苦力怕防御</h3><p>点击引爆来袭苦力怕保护村庄！空格丢TNT范围炸，多波次递增难度。</p></div>
+      </a>
+      <a href="fishing.html" class="game-card" data-cat="我的世界">
+        <span class="play-tag" style="background:var(--mc-grass);">MC</span>
+        <div class="thumb" style="background:linear-gradient(135deg,#1565c0,#0d47a1);">🎣</div>
+        <div class="info"><h3>钓鱼大师</h3><p>抛竿等鱼漂下沉瞬间收杆！钓鱼🐠💎加分，靴子👢扣分，连击系统，60秒。</p></div>
+      </a>
+      <a href="treasure.html" class="game-card" data-cat="我的世界">
+        <span class="play-tag" style="background:var(--mc-grass);">MC</span>
+        <div class="thumb" style="background:linear-gradient(135deg,#8b5a2b,#5d3a1a);">🗺️</div>
+        <div class="info"><h3>寻宝探险</h3><p>罗盘红针指向最近宝藏！点击挖掘，越近针越红，挖出全部钻石通关。</p></div>
+      </a>
+      <a href="farm.html" class="game-card" data-cat="我的世界">
+        <span class="play-tag" style="background:var(--mc-grass);">MC</span>
+        <div class="thumb" style="background:linear-gradient(135deg,#4caf50,#2e7d32);">🌾</div>
+        <div class="info"><h3>农场丰收</h3><p>种麦子三步走：播种→浇水→等成熟→收获。60秒尽量多收，记录最高金币。</p></div>
+      </a>
+      <a href="builder.html" class="game-card" data-cat="我的世界">
+        <span class="play-tag" style="background:var(--mc-grass);">MC</span>
+        <div class="thumb" style="background:linear-gradient(135deg,#7f7f7f,#3a3a3a);">🏗️</div>
+        <div class="info"><h3>建筑大师</h3><p>照参考图复刻像素建筑！选颜色点格子建造，实时显示匹配度，100%通关。</p></div>
+      </a>
+
+      <a href="m-poison.html" class="game-card" data-cat="马里奥"><span class="play-tag" style="background:#e53935">马里奥</span><div class="thumb" style="background:linear-gradient(135deg,#1a1a2e,#9c27b0)">🍄</div><div class="info"><h3>毒蘑菇躲避</h3><p>接好蘑菇加分躲毒蘑菇，左右移动，越接越快。</p></div></a>
+      <a href="m-parachute.html" class="game-card" data-cat="马里奥"><span class="play-tag" style="background:#e53935">马里奥</span><div class="thumb" style="background:linear-gradient(135deg,#1565c0,#87ceeb)">🪂</div><div class="info"><h3>降落伞</h3><p>控制降落伞飘落躲云朵，安全着陆，飞得越远越高分。</p></div></a>
+      <a href="m-coins.html" class="game-card" data-cat="马里奥"><span class="play-tag" style="background:#e53935">马里奥</span><div class="thumb" style="background:linear-gradient(135deg,#0d1b2a,#ffd700)">💰</div><div class="info"><h3>金币射击</h3><p>炮台射飞行的金币加分补弹，别打炸弹！瞄准抛物线。</p></div></a>
+      <a href="m-escape.html" class="game-card" data-cat="马里奥"><span class="play-tag" style="background:#e53935">马里奥</span><div class="thumb" style="background:linear-gradient(135deg,#1a0a0a,#e55300)">🏰</div><div class="info"><h3>城堡逃脱</h3><p>跳过岩浆和火球逃出城堡，平台滚动，越跑越快。</p></div></a>
+      <a href="m-rocket.html" class="game-card" data-cat="马里奥"><span class="play-tag" style="background:#e53935">马里奥</span><div class="thumb" style="background:linear-gradient(135deg,#000,#1565c0)">🚀</div><div class="info"><h3>火箭马里奥</h3><p>马里奥绑火箭飞高，加速耗燃料，收集⭐补给。</p></div></a>
+      <a href="m-1up.html" class="game-card" data-cat="马里奥"><span class="play-tag" style="background:#e53935">马里奥</span><div class="thumb" style="background:linear-gradient(135deg,#1a2a1a,#4caf50)">🍄</div><div class="info"><h3>1-Up挑战</h3><p>限时顶砖块，绿蘑菇+1命，炸弹-1命，连击加分。</p></div></a>
+      <a href="m-circus.html" class="game-card" data-cat="马里奥"><span class="play-tag" style="background:#e53935">马里奥</span><div class="thumb" style="background:linear-gradient(135deg,#4a148c,#e53935)">🎪</div><div class="info"><h3>马里奥马戏</h3><p>移动蹦床接住马里奥弹起，别让他掉地，连击挑战。</p></div></a>
+      <a href="m-puzzle.html" class="game-card" data-cat="马里奥"><span class="play-tag" style="background:#e53935">马里奥</span><div class="thumb" style="background:linear-gradient(135deg,#5d3a1a,#b5651d)">🧩</div><div class="info"><h3>马里奥拼图</h3><p>3×3滑动拼图还原马里奥图案，记录最少步数。</p></div></a>
+      <a href="m-mega.html" class="game-card" data-cat="马里奥"><span class="play-tag" style="background:#e53935">马里奥</span><div class="thumb" style="background:linear-gradient(135deg,#87ceeb,#5fb53f)">🍄</div><div class="info"><h3>超级蘑菇变大</h3><p>吃蘑菇变大顶碎砖块，跳跳收集金币，马里奥经典。</p></div></a>
+      <a href="m-rhythm.html" class="game-card" data-cat="马里奥"><span class="play-tag" style="background:#e53935">马里奥</span><div class="thumb" style="background:linear-gradient(135deg,#1a0a2a,#e53935)">🎵</div><div class="info"><h3>马里奥节奏</h3><p>四轨节奏游戏，蘑菇金币落到线时按D F J K，PERFECT评级。</p></div></a>
+      <a href="m-dig.html" class="game-card" data-cat="马里奥"><span class="play-tag" style="background:#e53935">马里奥</span><div class="thumb" style="background:linear-gradient(135deg,#8b5a2b,#5d3a1a)">⛏</div><div class="info"><h3>马里奥挖洞</h3><p>往下挖土收集金币躲乌龟，重力下落，越挖越深。</p></div></a>
+      <a href="m-brawl.html" class="game-card" data-cat="马里奥"><span class="play-tag" style="background:#e53935">马里奥</span><div class="thumb" style="background:linear-gradient(135deg,#1a2a4a,#e53935)">⚔️</div><div class="info"><h3>马里奥大乱斗</h3><p>平台乱斗打飞敌人下台，X攻击空格跳，累积伤害击退。</p></div></a>
+
+      <a href="snake2.html" class="game-card" data-cat="经典街机"><span class="play-tag" style="background:var(--mc-diamond);">NEW</span><div class="thumb" style="background:linear-gradient(135deg,#4caf50,#e53935)">🐍</div><div class="info"><h3>双人贪吃蛇</h3><p>两条蛇同屏竞技！P1用WASD绿蛇，P2用方向键红蛇，撞死对方赢。</p></div></a>
+      <a href="pinball.html" class="game-card" data-cat="经典街机"><span class="play-tag" style="background:var(--mc-diamond);">NEW</span><div class="thumb" style="background:linear-gradient(135deg,#1a0a2a,#e53935)">🟠</div><div class="info"><h3>弹球台</h3><p>弹球撞击缓冲器得分，A/D控制左右挡板，别让球掉下去，3球挑战。</p></div></a>
+      <a href="maze.html" class="game-card" data-cat="益智逻辑"><span class="play-tag" style="background:var(--mc-diamond);">NEW</span><div class="thumb" style="background:linear-gradient(135deg,#1a1a2e,#5d3a1a)">🌀</div><div class="info"><h3>迷宫探险</h3><p>DFS生成随机迷宫，方向键移动找金色出口，关卡越深迷宫越大，记录最少步数。</p></div></a>
+
+      <a href="music.html" class="game-card" data-cat="创造休闲"><span class="play-tag" style="background:var(--mc-diamond);">NEW</span><div class="thumb" style="background:linear-gradient(135deg,#9c27b0,#4dd0e1)">🎵</div><div class="info"><h3>音乐工作站</h3><p>像素音乐编辑器！6首预设歌曲（马里奥/塞尔达/俄罗斯等），自己编曲，导出JSON，拖文件导入。</p></div></a>
+
+      <a href="music-vault.html" class="game-card" data-cat="创造休闲"><span class="play-tag" style="background:var(--mc-diamond);">NEW</span><div class="thumb" style="background:linear-gradient(135deg,#0d1b2a,#4dd0e1)">📦</div><div class="info"><h3>音乐仓库</h3><p>存储你创作的所有歌曲！从工作站存入，或拖文件导入（含mp3/wav音频）。加载/导出/删除，不丢失。</p></div></a>
+
+      <a href="pf-jungle.html" class="game-card" data-cat="动作射击"><span class="play-tag" style="background:#4caf50;">联机</span><div class="thumb" style="background:linear-gradient(135deg,#1a3a1a,#5fb53f)">🌴</div><div class="info"><h3>丛林冒险·联机</h3><p>和网友一起像素跳跃闯关！PeerJS真联机，创建房间/输入房号加入，收集金币到终点，看谁先通关。</p></div></a>
+      <a href="pf-ice.html" class="game-card" data-cat="动作射击"><span class="play-tag" style="background:#4dd0e1;">联机</span><div class="thumb" style="background:linear-gradient(135deg,#0d1b3a,#e0f7fa)">❄️</div><div class="info"><h3>冰雪世界·联机</h3><p>冰雪主题联机跳跃闯关！蓝白冰雪关卡，和对手竞速收集金币到旗杆，PeerJS实时同步。</p></div></a>
+      <a href="pf-sky.html" class="game-card" data-cat="动作射击"><span class="play-tag" style="background:#9c27b0;">联机</span><div class="thumb" style="background:linear-gradient(135deg,#2a1a4a,#b39ddb)">🏰</div><div class="info"><h3>天空之城·联机</h3><p>紫色天空主题联机跳跃！浮空平台跳跃，和网友比赛谁先到达终点旗帜，实时联机对战。</p></div></a>
+
+      <a href="pf-volcano.html" class="game-card" data-cat="动作射击"><span class="play-tag" style="background:#e55300;">联机</span><div class="thumb" style="background:linear-gradient(135deg,#3a0a0a,#e55300)">🌋</div><div class="info"><h3>火山熔岩·联机</h3><p>火山主题联机像素闯关！红色熔岩关卡，和对手竞速收集金币到终点，PeerJS实时同步。</p></div></a>
+      <a href="pf-ocean.html" class="game-card" data-cat="动作射击"><span class="play-tag" style="background:#1565c0;">联机</span><div class="thumb" style="background:linear-gradient(135deg,#0a1a3a,#4dd0e1)">🌊</div><div class="info"><h3>深海世界·联机</h3><p>深海主题联机像素闯关！蓝色海洋关卡，和网友一起跳跃收集金币，实时联机对战。</p></div></a>
+      <a href="pf-desert.html" class="game-card" data-cat="动作射击"><span class="play-tag" style="background:#d4a020;">联机</span><div class="thumb" style="background:linear-gradient(135deg,#3a2a0a,#d4a020)">🏜️</div><div class="info"><h3>沙漠秘境·联机</h3><p>沙漠主题联机像素闯关！金色沙丘关卡，和对手比赛谁先通关，PeerJS P2P联机。</p></div></a>
+
+      <a href="pf-extreme.html" class="game-card" data-cat="动作射击"><span class="play-tag" style="background:#e53935;">极限</span><div class="thumb" style="background:linear-gradient(135deg,#0a0a14,#e53935)">💀</div><div class="info"><h3>极限挑战·AI队友</h3><p>超难关卡！尖刺/熔岩/移动平台/怪物。自选0-5个AI队友帮你打怪收集。3把钥匙🔑开门到终点。</p></div></a>
+
+      <a href="story1.html" class="game-card" data-cat="动作射击"><span class="play-tag" style="background:#ffd700;">剧本</span><div class="thumb" style="background:linear-gradient(135deg,#1a1a2e,#ffd700)">⚔️</div><div class="info"><h3>勇者斗恶龙·剧本</h3><p>5关连环剧本！选角色(骑士/弓箭手/法师)→背包系统→3个技能→蝙蝠王Boss→恶龙最终Boss→7段剧情。</p></div></a>
+      <a href="story2.html" class="game-card" data-cat="动作射击"><span class="play-tag" style="background:#4dd0e1;">剧本</span><div class="thumb" style="background:linear-gradient(135deg,#0a0a2a,#4dd0e1)">🚀</div><div class="info"><h3>星际迷航·剧本</h3><p>5关连环剧本！选角色(重装/侦察/能量师)→背包系统→3个技能→虫族女王Boss→外星母舰最终Boss→7段剧情。</p></div></a>
+      <a href="story3.html" class="game-card" data-cat="动作射击"><span class="play-tag" style="background:#9c27b0;">剧本</span><div class="thumb" style="background:linear-gradient(135deg,#0a0a14,#9c27b0)">🥷</div><div class="info"><h3>忍者秘境·剧本</h3><p>5关连环剧本！选角色(体术/手里剑/忍术忍者)→背包系统→3个技能→怨灵王Boss→影魔最终Boss→7段剧情。</p></div></a>
+
+      <a href="story4.html" class="game-card" data-cat="动作射击"><span class="play-tag" style="background:#1565c0;">剧本</span><div class="thumb" style="background:linear-gradient(135deg,#0a1a3a,#1565c0)">🏴‍☠️</div><div class="info"><h3>海盗宝藏·剧本</h3><p>开放世界海盗冒险！选角色(剑客/火枪手/巫医)→群岛探索→任务榜→背包技能→幽灵船长Boss战。</p></div></a>
+      <a href="story5.html" class="game-card" data-cat="动作射击"><span class="play-tag" style="background:#37474f;">剧本</span><div class="thumb" style="background:linear-gradient(135deg,#1a1a2e,#37474f)">🤖</div><div class="info"><h3>机甲战争·剧本</h3><p>开放世界机甲科幻！选角色(坦克/突击/支援型)→废墟探索→任务榜→背包技能→巨型机甲Boss战。</p></div></a>
+      <a href="story6.html" class="game-card" data-cat="动作射击"><span class="play-tag" style="background:#d4a020;">剧本</span><div class="thumb" style="background:linear-gradient(135deg,#3a2a0a,#d4a020)">🤠</div><div class="info"><h3>西部牛仔·剧本</h3><p>开放世界西部冒险！选角色(枪手/快枪手/神枪手)→荒野探索→任务榜→背包技能→通缉犯头目Boss战。</p></div></a>
+
+      <a href="story7.html" class="game-card" data-cat="动作射击"><span class="play-tag" style="background:#558b2f;">剧本</span><div class="thumb" style="background:linear-gradient(135deg,#1a1a0a,#558b2f)">🧟</div><div class="info"><h3>僵尸末日·剧本</h3><p>开放世界末日生存！选角色(消防员/特警/军医)→废墟探索→任务榜→背包技能→尸王Boss战。</p></div></a>
+      <a href="story8.html" class="game-card" data-cat="动作射击"><span class="play-tag" style="background:#e91e63;">剧本</span><div class="thumb" style="background:linear-gradient(135deg,#2a1a3a,#e91e63)">👑</div><div class="info"><h3>童话王国·剧本</h3><p>开放世界魔法冒险！选角色(王子/精灵弓手/魔法师)→王国探索→任务榜→背包技能→黑暗女巫Boss战。</p></div></a>
+      <a href="story9.html" class="game-card" data-cat="动作射击"><span class="play-tag" style="background:#00bcd4;">剧本</span><div class="thumb" style="background:linear-gradient(135deg,#0a0014,#00bcd4)">🌃</div><div class="info"><h3>赛博朋克·剧本</h3><p>开放世界赛博都市！选角色(重装骇客/潜行者/网络行者)→霓虹都市探索→任务榜→背包技能→超级AI Boss战。</p></div></a>
+
+      <a href="story10.html" class="game-card" data-cat="动作射击"><span class="play-tag" style="background:#ff9800;">剧本</span><div class="thumb" style="background:linear-gradient(135deg,#1a0e00,#ff9800)">🏺</div><div class="info"><h3>古墓探险·剧本</h3><p>超长地图5400米！3个连环任务榜解锁机制，9个区域探索，背包+技能+法老王Boss战。</p></div></a>
+      <a href="story11.html" class="game-card" data-cat="动作射击"><span class="play-tag" style="background:#1565c0;">剧本</span><div class="thumb" style="background:linear-gradient(135deg,#001a2a,#1565c0)">🌊</div><div class="info"><h3>深海危机·剧本</h3><p>超长海底地图！3个连环任务榜解锁，9个海域探索，背包+技能+深海巨兽Boss战。</p></div></a>
+      <a href="story12.html" class="game-card" data-cat="动作射击"><span class="play-tag" style="background:#7c4dff;">剧本</span><div class="thumb" style="background:linear-gradient(135deg,#000a1a,#7c4dff)">🛸</div><div class="info"><h3>星际拓荒·剧本</h3><p>超长异星地图！3个连环任务榜解锁，9个星区探索，背包+技能+虫族母皇Boss战。</p></div></a>
+
+      <a href="epic.html" class="game-card" data-cat="动作射击"><span class="play-tag" style="background:#ffd700;">史诗</span><div class="thumb" style="background:linear-gradient(135deg,#0a0014,#ffd700)">🌟</div><div class="info"><h3>史诗剧本·万界征途</h3><p>超大型剧本！8000米地图·10个任务榜连环解锁·10英雄选2·3大Boss·10种怪物·技能升级·传送系统。</p></div></a>
+
+      <a href="epic2.html" class="game-card" data-cat="动作射击"><span class="play-tag" style="background:#e53935;">史诗</span><div class="thumb" style="background:linear-gradient(135deg,#0a0014,#e53935)">🌑</div><div class="info"><h3>暗黑纪元·史诗剧本</h3><p>Boss更强版！10任务榜解锁·10英雄选2·3大Boss(30/50/80血)·技能升级·传送·超长地图。</p></div></a>
+      <a href="epic3.html" class="game-card" data-cat="动作射击"><span class="play-tag" style="background:#ffd700;">史诗</span><div class="thumb" style="background:linear-gradient(135deg,#0a0014,#ffd700)">⚡</div><div class="info"><h3>神域之战·史诗剧本</h3><p>神域主题史诗剧本！10任务榜解锁·强英雄·强Boss·技能升级·传送。</p></div></a>
+      <a href="epic4.html" class="game-card" data-cat="动作射击"><span class="play-tag" style="background:#4caf50;">史诗</span><div class="thumb" style="background:linear-gradient(135deg,#0a0014,#4caf50)">🔥</div><div class="info"><h3>末日觉醒·史诗剧本</h3><p>末日主题史诗剧本！10任务榜解锁·强英雄·强Boss·技能升级·传送。</p></div></a>
+      <a href="epic5.html" class="game-card" data-cat="动作射击"><span class="play-tag" style="background:#ff5722;">史诗</span><div class="thumb" style="background:linear-gradient(135deg,#0a0014,#ff5722)">🐉</div><div class="info"><h3>龙族传说·史诗剧本</h3><p>龙族主题史诗剧本！10任务榜解锁·强英雄·强Boss·技能升级·传送。</p></div></a>
+      <a href="epic6.html" class="game-card" data-cat="动作射击"><span class="play-tag" style="background:#9c27b0;">史诗</span><div class="thumb" style="background:linear-gradient(135deg,#0a0014,#9c27b0)">👹</div><div class="info"><h3>魔界入侵·史诗剧本</h3><p>魔界主题史诗剧本！10任务榜解锁·强英雄·强Boss·技能升级·传送。</p></div></a>
+      <a href="epic7.html" class="game-card" data-cat="动作射击"><span class="play-tag" style="background:#00bcd4;">史诗</span><div class="thumb" style="background:linear-gradient(135deg,#0a0014,#00bcd4)">⏳</div><div class="info"><h3>时间裂隙·史诗剧本</h3><p>时间主题史诗剧本！10任务榜解锁·强英雄·强Boss·技能升级·传送。</p></div></a>
+      <a href="epic8.html" class="game-card" data-cat="动作射击"><span class="play-tag" style="background:#ff9800;">史诗</span><div class="thumb" style="background:linear-gradient(135deg,#0a0014,#ff9800)">🌋</div><div class="info"><h3>元素战争·史诗剧本</h3><p>元素主题史诗剧本！10任务榜解锁·强英雄·强Boss·技能升级·传送。</p></div></a>
+      <a href="epic9.html" class="game-card" data-cat="动作射击"><span class="play-tag" style="background:#37474f;">史诗</span><div class="thumb" style="background:linear-gradient(135deg,#0a0014,#37474f)">👻</div><div class="info"><h3>幽灵舰队·史诗剧本</h3><p>幽灵主题史诗剧本！10任务榜解锁·强英雄·强Boss·技能升级·传送。</p></div></a>
+      <a href="epic10.html" class="game-card" data-cat="动作射击"><span class="play-tag" style="background:#8d6e63;">史诗</span><div class="thumb" style="background:linear-gradient(135deg,#0a0014,#8d6e63)">🕳️</div><div class="info"><h3>地下帝国·史诗剧本</h3><p>地下主题史诗剧本！10任务榜解锁·强英雄·强Boss·技能升级·传送。</p></div></a>
+      <a href="epic11.html" class="game-card" data-cat="动作射击"><span class="play-tag" style="background:#3f51b5;">史诗</span><div class="thumb" style="background:linear-gradient(135deg,#0a0014,#3f51b5)">🌌</div><div class="info"><h3>星辰大海·史诗剧本</h3><p>星际主题史诗剧本！10任务榜解锁·强英雄·强Boss·技能升级·传送。</p></div></a>
+
+      <a href="mc3d.html" class="game-card" data-cat="我的世界"><span class="play-tag" style="background:#5fb53f;">3D</span><div class="thumb" style="background:linear-gradient(135deg,#5fb53f,#3d8b2a)">⛏</div><div class="info"><h3>3D我的世界</h3><p>真正的3D沙盒！第一人称挖矿/打怪/升级。挖煤铁金钻石，杀僵尸获经验，昼夜交替，放方块建造。</p></div></a>
+      <a href="sandbox3d.html" class="game-card" data-cat="创造休闲"><span class="play-tag" style="background:#4dd0e1;">3D</span><div class="thumb" style="background:linear-gradient(135deg,#1a1a2e,#4dd0e1)">🧱</div><div class="info"><h3>3D方块沙盒</h3><p>3D自由建造！16色方块，飞行模式，左键破坏右键放置。保存/加载作品到localStorage，无限创造。</p></div></a>
+
+      <a href="dodge.html" class="game-card" data-cat="动作射击"><span class="play-tag" style="background:var(--mc-diamond);">NEW</span><div class="thumb" style="background:linear-gradient(135deg,#0a0a2a,#ff5252)">💥</div><div class="info"><h3>弹幕躲避</h3><p>鼠标控制光球躲漫天弹幕！螺旋/追踪/扇形/横扫四种弹幕轮换，每10秒升级，存活越久分越高。</p></div></a>
+      <a href="stack.html" class="game-card" data-cat="经典街机"><span class="play-tag" style="background:var(--mc-diamond);">NEW</span><div class="thumb" style="background:linear-gradient(135deg,#1a1a2e,#ffd700)">🧱</div><div class="info"><h3>方块堆叠</h3><p>把握时机放下方块堆高塔！完美对齐不缩小，错位部分掉落，越堆越快，挑战最高层数。</p></div></a>
+      <a href="color.html" class="game-card" data-cat="益智逻辑"><span class="play-tag" style="background:var(--mc-diamond);">NEW</span><div class="thumb" style="background:linear-gradient(135deg,#e53935,#1976d2,#43a047)">🎨</div><div class="info"><h3>颜色反应</h3><p>Stroop测试！按字的「颜色」而非字义选答案，6色干扰，限时答题，连击升级，3命挑战。</p></div></a>
+      <a href="flip.html" class="game-card" data-cat="益智逻辑"><span class="play-tag" style="background:var(--mc-diamond);">NEW</span><div class="thumb" style="background:linear-gradient(135deg,#4caf50,#1b5e20)">🃏</div><div class="info"><h3>记忆配对</h3><p>翻牌找相同图案！3D翻转动画，三档难度（4×3/4×4/6×4），记录最少步数，配对消除。</p></div></a>
+
+      <a href="wallnut-bowl.html" class="game-card" data-cat="动作射击"><span class="play-tag" style="background:var(--mc-grass);">PVZ</span><div class="thumb" style="background:linear-gradient(135deg,#8b5a2b,#5d3a1a)">🥜</div><div class="info"><h3>坚果保龄球</h3><p>PvZ番外！把坚果当保龄球滚出去撞翻僵尸列。瞄准+蓄力物理，清掉整列拿全中奖励，多关递增。</p></div></a>
+      <a href="imp-fling.html" class="game-card" data-cat="动作射击"><span class="play-tag" style="background:var(--mc-grass);">PVZ</span><div class="thumb" style="background:linear-gradient(135deg,#4a90d9,#87ceeb)">🤸</div><div class="info"><h3>小鬼飞人</h3><p>PvZ番外！巨型弹弓发射小鬼僵尸，拉弓物理+风力，空中🌻向日葵蹦床借力反弹，飞越后院挑战最远距离。</p></div></a>
+      <a href="pvz-duel.html" class="game-card" data-cat="策略对战"><span class="play-tag" style="background:var(--mc-grass);">PVZ</span><div class="thumb" style="background:linear-gradient(135deg,#1a3a1a,#9c27b0)">⚔️</div><div class="info"><h3>植物决斗</h3><p>PvZ番外·拆分决斗！回合制植物英雄单挑僵尸王，攻击/防御/蓄能三选一博弈，攒能量放必杀，随机英雄与BOSS。</p></div></a>
+      <a href="zombie-siege.html" class="game-card" data-cat="动作射击"><span class="play-tag" style="background:var(--mc-grass);">PVZ</span><div class="thumb" style="background:linear-gradient(135deg,#1a2a1a,#4caf50)">🌀</div><div class="info"><h3>僵尸围城</h3><p>PvZ番外！360°圆形战场，你是豌豆射手被僵尸四面围攻。鼠标瞄准自动射击，击杀掉阳光升级伤害/射速/血量，10波求生。</p></div></a>
+      <a href="pvz-21.html" class="game-card" data-cat="博弈竞猜"><span class="play-tag" style="background:var(--mc-grass);">PVZ</span><div class="thumb" style="background:linear-gradient(135deg,#0d3d10,#1b5e20)">🃏</div><div class="info"><h3>植物21点</h3><p>PvZ番外！和僵尸荷官玩21点，押阳光凑21不爆牌。要牌/停牌/调押注，荷官17点以下必拿，赢局阳光翻倍。</p></div></a>
+
+      <a href="daodun-dog.html" class="game-card" data-cat="动作射击"><span class="play-tag" style="background:#ff5722;">进化</span><div class="thumb" style="background:linear-gradient(135deg,#d84315,#ffd700)">🐕</div><div class="info"><h3>刀盾狗进化战</h3><p>熔岩刀盾起步，击败更高级的刀盾狗就进化成它！5阶形态：白菜对我笑/橘子肌肉人/蓝铁肌肉人/黄金刀盾王，每个搞笑形态都有独特技能。</p></div></a>
+
+      <a href="say.html" class="game-card" data-cat="益智逻辑"><span class="play-tag" style="background:var(--mc-diamond);">NEW</span><div class="thumb" style="background:linear-gradient(135deg,#43a047,#fdd835,#1e88e5)">🧠</div><div class="info"><h3>记忆大师</h3><p>Simon Says经典记忆！4色亮灯按顺序复现，每关多一个，节奏越来越快。每个颜色有不同音调，挑战最长记忆链。</p></div></a>
+      <a href="snake-arena.html" class="game-card" data-cat="动作射击"><span class="play-tag" style="background:var(--mc-diamond);">NEW</span><div class="thumb" style="background:linear-gradient(135deg,#0d1117,#4dd0e1)">🐍</div><div class="info"><h3>贪吃蛇大乱斗</h3><p>和3条AI蛇抢地盘！吃食物变长，撞死对手淘汰它，全灭AI即胜。AI会寻路避障，别让它把你挤死。记录击杀数。</p></div></a>
+      <a href="jump.html" class="game-card" data-cat="经典街机"><span class="play-tag" style="background:var(--mc-diamond);">NEW</span><div class="thumb" style="background:linear-gradient(135deg,#4a90d9,#ff7043)">🦘</div><div class="info"><h3>极限跳跃</h3><p>Doodle Jump式向上攀爬！踩平台不停往上跳，绿平台普通/蓝平台移动/红平台碎裂，弹簧飞更高，掉下屏幕结束。</p></div></a>
+      <a href="meteor.html" class="game-card" data-cat="经典街机"><span class="play-tag" style="background:var(--mc-diamond);">NEW</span><div class="thumb" style="background:linear-gradient(135deg,#0a0a3a,#ffd700)">☄️</div><div class="info"><h3>流星雨</h3><p>移动篮子接流星！⭐金星+10 ☄银星+5 💎钻石+25，躲开💣炸弹。连击翻倍，难度递增，3命挑战最高分。</p></div></a>
+
+      <a href="pvz-fusion.html" class="game-card" data-cat="动作射击"><span class="play-tag" style="background:#ab47bc;">融合</span><div class="thumb" style="background:linear-gradient(135deg,#4caf50,#ab47bc,#ffd700)">🧬</div><div class="info"><h3>植物大战僵尸·融合版</h3><p>把植物融合成超强形态！点卡片入融合台(2-3个)或草地拖拽叠合，12+专属配方(向日葵射手/坚果炮台/神器三合)，攒600阳光解锁无限阳光随便融。🛒推车也可融合！</p></div></a>
+
+      <a href="basketball.html" class="game-card" data-cat="体育运动"><span class="play-tag" style="background:#43a047;">体育</span><div class="thumb" style="background:linear-gradient(135deg,#1565c0,#fb8c00)">🏀</div><div class="info"><h3>投篮挑战</h3><p>拖动篮球瞄准，松开投篮！移动篮筐，60秒挑战，进框得分，挑战最佳。</p></div></a>
+      <a href="soccer.html" class="game-card" data-cat="体育运动"><span class="play-tag" style="background:#43a047;">体育</span><div class="thumb" style="background:linear-gradient(135deg,#2e7d32,#fff)">⚽</div><div class="info"><h3>点球大战</h3><p>选方向(左中右高低)+力度射门！门将AI扑救，5轮点球决战，进球越多越好。</p></div></a>
+      <a href="archery.html" class="game-card" data-cat="体育运动"><span class="play-tag" style="background:#43a047;">体育</span><div class="thumb" style="background:linear-gradient(135deg,#1565c0,#5fb53f)">🏹</div><div class="info"><h3>射箭</h3><p>拉弓射移动靶！按住瞄准松开发射，靶心100分，连击加分，10支箭挑战最佳。</p></div></a>
+
+      <a href="racer.html" class="game-card" data-cat="赛车竞速"><span class="play-tag" style="background:#ff9800;">竞速</span><div class="thumb" style="background:linear-gradient(135deg,#263238,#ffd700)">🏎️</div><div class="info"><h3>赛车躲避</h3><p>三车道躲避来车，收集金币！速度递增，3条命挑战最高分，手机滑动换道。</p></div></a>
+      <a href="parkour.html" class="game-card" data-cat="赛车竞速"><span class="play-tag" style="background:#ff9800;">竞速</span><div class="thumb" style="background:linear-gradient(135deg,#4dd0e1,#e53935)">🏃</div><div class="info"><h3>像素跑酷</h3><p>自动跑酷！跳跃过矮障碍，滑行钻高障碍，收集金币，越跑越快，挑战最远距离。</p></div></a>
+      <a href="drift.html" class="game-card" data-cat="赛车竞速"><span class="play-tag" style="background:#ff9800;">竞速</span><div class="thumb" style="background:linear-gradient(135deg,#1b5e20,#e53935)">🏁</div><div class="info"><h3>漂移过弯</h3><p>俯视椭圆赛道赛车！油门加速+转向漂移过弯，别撞墙，跑完3圈挑战最佳圈速。</p></div></a>
+
+      <a href="m-stomp.html" class="game-card" data-cat="马里奥"><span class="play-tag" style="background:#e53935;">马里奥</span><div class="thumb" style="background:linear-gradient(135deg,#5c94fc,#43a047)">🐢</div><div class="info"><h3>踩乌龟</h3><p>马里奥踩乌龟壳！跳到乌龟上反弹，壳滑出去撞死其他怪，连击得分。</p></div></a>
+      <a href="m-bowser.html" class="game-card" data-cat="马里奥"><span class="play-tag" style="background:#e53935;">马里奥</span><div class="thumb" style="background:linear-gradient(135deg,#1a0a0a,#e55300)">🐲</div><div class="info"><h3>库巴Boss战</h3><p>三阶段库巴决战！躲火球+踩开关砸桥，越打越狂暴，经典马里奥终局。</p></div></a>
+
+      <a href="mc-sheep.html" class="game-card" data-cat="我的世界"><span class="play-tag" style="background:#5fb53f;">MC</span><div class="thumb" style="background:linear-gradient(135deg,#5fb53f,#fff)">🐑</div><div class="info"><h3>牧羊回家</h3><p>把散落的羊赶回羊圈！小心狼来吃羊，越赶越多，限时挑战。</p></div></a>
+      <a href="mc-archery.html" class="game-card" data-cat="我的世界"><span class="play-tag" style="background:#5fb53f;">MC</span><div class="thumb" style="background:linear-gradient(135deg,#1565c0,#5fb53f)">🏹</div><div class="info"><h3>射箭场</h3><p>MC风射箭训练！拉弓射移动靶标，靶心高分，连击倍率，多箭挑战。</p></div></a>
+
+      <a href="asteroids.html" class="game-card" data-cat="动作射击"><span class="play-tag" style="background:var(--mc-diamond);">NEW</span><div class="thumb" style="background:linear-gradient(135deg,#000,#4dd0e1)">☄️</div><div class="info"><h3>太空陨石</h3><p>驾驶飞船360°射击陨石！陨石被打碎会分裂成小块，惯性物理，挑战存活。</p></div></a>
+      <a href="copter.html" class="game-card" data-cat="动作射击"><span class="play-tag" style="background:var(--mc-diamond);">NEW</span><div class="thumb" style="background:linear-gradient(135deg,#0d47a1,#5fb53f)">🚁</div><div class="info"><h3>直升机洞穴</h3><p>按住屏幕让直升机上升，松开下落！穿过洞穴障碍，越飞越远越高分。</p></div></a>
+      <a href="bomber.html" class="game-card" data-cat="动作射击"><span class="play-tag" style="background:var(--mc-diamond);">NEW</span><div class="thumb" style="background:linear-gradient(135deg,#43a047,#5d3a1a)">💣</div><div class="info"><h3>炸弹人</h3><p>放炸弹炸敌人和砖墙！躲自己的炸弹，炸出道具，清场过关。</p></div></a>
+      <a href="paintwar.html" class="game-card" data-cat="动作射击"><span class="play-tag" style="background:var(--mc-diamond);">NEW</span><div class="thumb" style="background:linear-gradient(135deg,#e91e63,#1976d2)">🎨</div><div class="info"><h3>涂色大作战</h3><p>滚动涂色抢地盘！和AI对手比谁涂的格子多，撞到对手扣分，限时。</p></div></a>
+      <a href="pf-castle.html" class="game-card" data-cat="动作射击"><span class="play-tag" style="background:#7c4dff;">AI队友</span><div class="thumb" style="background:linear-gradient(135deg,#1a0a2a,#9c27b0)">🏰</div><div class="info"><h3>暗夜城堡·AI队友</h3><p>城堡主题闯关！可选0-5个AI队友一起打怪收集钥匙开门，3把钥匙到终点。</p></div></a>
+      <a href="pf-factory.html" class="game-card" data-cat="动作射击"><span class="play-tag" style="background:#7c4dff;">AI队友</span><div class="thumb" style="background:linear-gradient(135deg,#1a1a2e,#ff9800)">🏭</div><div class="info"><h3>机械工厂·AI队友</h3><p>工厂主题闯关！齿轮/激光/机械怪，带AI队友闯关，3把钥匙开门到终点。</p></div></a>
+
+      <a href="hanoi.html" class="game-card" data-cat="益智逻辑"><span class="play-tag" style="background:var(--mc-diamond);">NEW</span><div class="thumb" style="background:linear-gradient(135deg,#9c27b0,#ffd700)">🗼</div><div class="info"><h3>汉诺塔</h3><p>经典递归谜题！把圆盘从大到小移到目标柱，大盘不能压小盘，最少步数。</p></div></a>
+      <a href="lights.html" class="game-card" data-cat="益智逻辑"><span class="play-tag" style="background:var(--mc-diamond);">NEW</span><div class="thumb" style="background:linear-gradient(135deg,#1a1a2e,#ffd700)">💡</div><div class="info"><h3>点灯关灯</h3><p>Lights Out益智！点一格翻该格+相邻4格，全部熄灯通关，关卡递增。</p></div></a>
+      <a href="dungeon1.html" class="game-card" data-cat="益智逻辑"><span class="play-tag" style="background:var(--mc-diamond);">NEW</span><div class="thumb" style="background:linear-gradient(135deg,#1a0a0a,#5d3a1a)">🏰</div><div class="info"><h3>地牢探险</h3><p>多门多钥匙迷宫！找钥匙开门探索地牢，躲怪物收集宝藏，层层深入。</p></div></a>
+
+      <a href="frog.html" class="game-card" data-cat="经典街机"><span class="play-tag" style="background:var(--mc-diamond);">NEW</span><div class="thumb" style="background:linear-gradient(135deg,#4caf50,#1565c0)">🐸</div><div class="info"><h3>青蛙过马路</h3><p>Frogger经典！上下穿越马路和河流，躲车辆跳荷叶，到顶通关。</p></div></a>
+      <a href="paddle.html" class="game-card" data-cat="经典街机"><span class="play-tag" style="background:var(--mc-diamond);">NEW</span><div class="thumb" style="background:linear-gradient(135deg,#1976d2,#e53935)">🏓</div><div class="info"><h3>颠球挑战</h3><p>移动球拍颠球别落地！颠的次数越多分越高，球越来越快，连击加分。</p></div></a>
+      <a href="runner.html" class="game-card" data-cat="经典街机"><span class="play-tag" style="background:var(--mc-diamond);">NEW</span><div class="thumb" style="background:linear-gradient(135deg,#ffd700,#1565c0)">🏃</div><div class="info"><h3>接金币跑酷</h3><p>自动跑酷接金币！跳障碍，二段跳，距离越远金币越多，挑战最远。</p></div></a>
+      <a href="mcparkour.html" class="game-card" data-cat="经典街机"><span class="play-tag" style="background:#5fb53f;">MC</span><div class="thumb" style="background:linear-gradient(135deg,#5fb53f,#1565c0)">🧗</div><div class="info"><h3>MC跑酷</h3><p>Minecraft风跑酷！跳方块平台躲岩浆，越跑越快，3条命挑战最远。</p></div></a>
+
+      <a href="rps.html" class="game-card" data-cat="博弈竞猜"><span class="play-tag" style="background:var(--mc-diamond);">NEW</span><div class="thumb" style="background:linear-gradient(135deg,#9c27b0,#ffd700)">✊</div><div class="info"><h3>猜拳对决</h3><p>石头剪刀布！和AI对战，连胜倍率加分，AI会学你的出招，越打越难。</p></div></a>
+      <a href="wheel.html" class="game-card" data-cat="博弈竞猜"><span class="play-tag" style="background:var(--mc-diamond);">NEW</span><div class="thumb" style="background:linear-gradient(135deg,#e53935,#ffd700,#43a047)">🎡</div><div class="info"><h3>幸运转盘</h3><p>转动幸运大转盘！不同格子不同奖金，赔率随机，金币持久化，破产可重置。</p></div></a>
+
+      <a href="reversi.html" class="game-card" data-cat="策略对战"><span class="play-tag" style="background:var(--mc-diamond);">NEW</span><div class="thumb" style="background:linear-gradient(135deg,#1a1a1a,#fafafa)">⚫</div><div class="info"><h3>黑白棋</h3><p>奥赛罗/黑白棋！夹住对方棋子翻面，人机对战，角落最值钱，结束棋多者胜。</p></div></a>
+      <a href="checkers.html" class="game-card" data-cat="策略对战"><span class="play-tag" style="background:var(--mc-diamond);">NEW</span><div class="thumb" style="background:linear-gradient(135deg,#8b5a2b,#1a1a1a)">🔲</div><div class="info"><h3>国际跳棋</h3><p>经典跳棋！斜走跳吃，到底变王可后退，强制吃子规则，人机对战。</p></div></a>
+      <a href="towerdef.html" class="game-card" data-cat="策略对战"><span class="play-tag" style="background:var(--mc-diamond);">NEW</span><div class="thumb" style="background:linear-gradient(135deg,#2e7d32,#5d3a1a)">🏯</div><div class="info"><h3>塔防守护</h3><p>建塔阻止敌人到终点！多种塔(箭/炮/法)，升级系统，多波次递增。</p></div></a>
+
+      <a href="piano.html" class="game-card" data-cat="创造休闲"><span class="play-tag" style="background:var(--mc-diamond);">NEW</span><div class="thumb" style="background:linear-gradient(135deg,#1a1a2e,#4dd0e1)">🎹</div><div class="info"><h3>像素钢琴</h3><p>键盘/点击弹钢琴！12键+和弦，录制回放，预设曲目，自动演奏。</p></div></a>
+      <a href="dressup.html" class="game-card" data-cat="创造休闲"><span class="play-tag" style="background:var(--mc-diamond);">NEW</span><div class="thumb" style="background:linear-gradient(135deg,#ec407a,#ffd700)">👘</div><div class="info"><h3>像素换装</h3><p>给像素小人换装！6大类(发型/上衣/下装/鞋/肤色/配饰)几十种搭配，随机/存槽位。</p></div></a>
+      <a href="game-maker.html" class="game-card" data-cat="创造休闲"><span class="play-tag" style="background:#ffd700;">工坊</span><div class="thumb" style="background:linear-gradient(135deg,#9c27b0,#ffd700)">🏭</div><div class="info"><h3>游戏制作工坊</h3><p>选智能体→选类型→设参数→等待生成→试玩→存仓库，AI辅助生成小游戏。</p></div></a>
+      <a href="game-vault.html" class="game-card" data-cat="创造休闲"><span class="play-tag" style="background:#ffd700;">工坊</span><div class="thumb" style="background:linear-gradient(135deg,#0d1b2a,#ffd700)">📦</div><div class="info"><h3>游戏仓库</h3><p>存储工坊生成的所有游戏！加载/试玩/导出/删除，不丢失。</p></div></a>
+
+      <a href="hangman.html" class="game-card" data-cat="文字"><span class="play-tag" style="background:var(--mc-diamond);">NEW</span><div class="thumb" style="background:linear-gradient(135deg,#1565c0,#ffd700)">🔤</div><div class="info"><h3>猜单词</h3><p>看中文提示猜英文单词，6次猜错就game over，连胜加分，关卡递进。</p></div></a>
+      <a href="anagram.html" class="game-card" data-cat="文字"><span class="play-tag" style="background:var(--mc-diamond);">NEW</span><div class="thumb" style="background:linear-gradient(135deg,#ffb300,#5d4037)">🔤</div><div class="info"><h3>字母重组</h3><p>把打乱字母拼回正确单词！限时挑战，越快分越高，提示/重排道具。</p></div></a>
+
+      <a href="simonsays.html" class="game-card" data-cat="益智逻辑"><span class="play-tag" style="background:#e53935;">HOT</span><div class="thumb" style="background:linear-gradient(135deg,#e53935,#43a047,#fdd835,#1976d2)">🎵</div><div class="info"><h3>记忆节奏</h3><p>看四色灯亮顺序复现！每关+1，越打越长，考验你的记忆力和节奏感。</p></div></a>
+      <a href="whackmole.html" class="game-card" data-cat="经典街机"><span class="play-tag" style="background:#e53935;">HOT</span><div class="thumb" style="background:linear-gradient(135deg,#8d5524,#5d3a1a)">🔨</div><div class="info"><h3>打地鼠</h3><p>地鼠冒头就敲！普通鼠+10/金鼠+30/炸弹鼠-20，连击加分，60秒挑战。</p></div></a>
+      <a href="balanceball.html" class="game-card" data-cat="益智逻辑"><span class="play-tag" style="background:#e53935;">HOT</span><div class="thumb" style="background:linear-gradient(135deg,#1a1a2e,#e53935)">🎱</div><div class="info"><h3>平衡球迷宫</h3><p>倾斜平台让球滚到★终点！躲洞和墙，收金币，10关，支持重力感应。</p></div></a>
+
+      <a href="fortress.html" class="game-card" data-cat="动作射击"><span class="play-tag" style="background:#e53935;">🔥HOT</span><div class="thumb" style="background:linear-gradient(135deg,#fb8c00,#9c27b0)">🏰</div><div class="info"><h3>堡垒大战</h3><p>5v5团队射击！选橙/紫队+冲锋枪/狙击，夺敌方奖杯回家获胜，阵亡3秒重生，程序化战斗BGM，手机双摇杆/电脑键鼠。</p></div></a>
+      <a href="legion.html" class="game-card" data-cat="策略对战"><span class="play-tag">NEW</span><div class="thumb" style="background:linear-gradient(135deg,#1565c0,#c62828)">⚔</div><div class="info"><h3>军团攻城战</h3><p>点击移动英雄，建4种炮塔、招队友+小兵组成军团，推平敌方基地！全屏大招轰炸、炮塔可升级、连击金币，对面2人你能招无数队友。</p></div></a>
+      <a href="petgame.html" class="game-card" data-cat="创造休闲"><span class="play-tag" style="background:#ff8fa3;">NEW</span><div class="thumb" style="background:linear-gradient(135deg,#f5a340,#8d5524)">🐱</div><div class="info"><h3>猫狗喂食记</h3><p>操控像素小人接美食：🐟喂猫🦴喂狗❤回血💣别接！两只宠物会饿，开心条见底就输，双双喂满升级，越喂越快。</p></div></a>
+      <a href="legion2.html" class="game-card" data-cat="策略对战"><span class="play-tag" style="background:#7c4dff;">NEW</span><div class="thumb" style="background:linear-gradient(135deg,#4caf50,#e55300,#4dd0e1)">🗺️</div><div class="info"><h3>军团攻城战2·多地图</h3><p>4张地图任选：草原平原/峡谷迷阵/冰湖要塞(打滑)/熔岩裂谷(烫脚)！人数任意组合1v1~3v3，以少打多还有开局金币补偿。</p></div></a>
+      <a href="legion3.html" class="game-card" data-cat="策略对战"><span class="play-tag" style="background:#e040fb;">NEW</span><div class="thumb" style="background:linear-gradient(135deg,#7c4dff,#e53935,#ffd700)">🦸</div><div class="info"><h3>军团攻城战3·英雄荣耀</h3><p>8英雄各带专属技能（含👻隐身术）！主城会攻击，炮塔可拆且各塔血量不同，击杀敌方英雄=奖金+额外奖金+升级，小兵仅基础金币。6地图+无尽防守模式+场上掉落宝物。</p></div></a>
+      <a href="legion-online.html" class="game-card" data-cat="策略对战"><span class="play-tag" style="background:#4dd0e1;">联机</span><div class="thumb" style="background:linear-gradient(135deg,#1565c0,#7c4dff)">🌐</div><div class="info"><h3>军团联机战</h3><p>和附近的朋友实时对战！🔍搜索玩家/创建房间/输入房号加入，自选颜色和英雄，随时断开。规则同军团3：主城攻击·可拆塔·隐身·击杀英雄拿奖金升级。</p></div></a>
+      <a href="legion4.html" class="game-card" data-cat="策略对战"><span class="play-tag" style="background:#ff5722;">NEW</span><div class="thumb" style="background:linear-gradient(135deg,#ff5722,#80deea,#ffd700)">👑</div><div class="info"><h3>军团攻城战4·王者崛起</h3><p>双升级源规则：击杀英雄=奖金+额外奖金+升级，击杀佣兵◆=奖金+升级(无额外)，小兵仅金币！8英雄(🐉龙骑士/❄️霜法师新登場)+7地图(🌴沙漠绿洲回血)+无尽防守。</p></div></a>
+      <a href="snake-evo.html" class="game-card" data-cat="经典街机"><span class="play-tag" style="background:#7c4dff;">🧬进化</span><div class="thumb" style="background:linear-gradient(135deg,#0d1b0d,#4caf50)">🐍</div><div class="info"><h3>贪吃蛇 · 进化版</h3><p>5种神奇食物(🍇连击/🌶️穿身/⭐双倍/❄️减速)+空格冲刺技能+等级障碍+9级连击倍率+每级换肤色，手机滑动/方向键盘。</p></div></a>
+      <a href="breakout-evo.html" class="game-card" data-cat="动作射击"><span class="play-tag" style="background:#7c4dff;">🧬进化</span><div class="thumb" style="background:linear-gradient(135deg,#0d1526,#e53935,#4caf50)">🧱</div><div class="info"><h3>打砖块 · 进化版</h3><p>6种砖块(硬砖/钢砖/爆炸💥/移动/治疗❤)+7种掉落道具(多球/激光炮/穿透火球)+每5关BOSS砖块战，无限关卡。</p></div></a>
+      <a href="memory-evo.html" class="game-card" data-cat="益智逻辑"><span class="play-tag" style="background:#7c4dff;">🧬进化</span><div class="thumb" style="background:linear-gradient(135deg,#3a2a55,#ffd700)">🃏</div><div class="info"><h3>记忆翻牌 · 进化版</h3><p>关卡制翻牌！🃏万能牌配任意/💣炸弹扣时间/🕐时钟加时间，偷看+洗牌道具，连击叠倍率，通关按剩余时间评⭐星级。</p></div></a>
+      <a href="starfarm/index.html" class="game-card" data-cat="我的世界"><span class="play-tag" style="background:#e65100;">🏆大型</span><div class="thumb" style="background:linear-gradient(135deg,#5fb53f,#8d5524,#4dd0e1)">🚜</div><div class="info"><h3>星露小镇 · 种田RPG</h3><p>星露谷式大型种田冒险！44×32超大农场+栅栏小院+双池塘钓鱼，矿洞打怪(史莱姆/蝙蝠/骷髅)，商店买卖+工具升级，四季/昼夜/自动存档。</p></div></a>
+    </div>
+  </section>
+
+  <section class="mc-panel-dark" style="margin-top:50px;">
+    <h2 style="color:var(--mc-diamond); font-size:16px; margin-bottom:18px;">🧱 留言墙 <span style="font-size:12px;color:#78909c;">· 每个人都能看到很久很久以前的留言</span></h2>
+    <div style="display:flex; gap:10px; margin-bottom:14px; flex-wrap:wrap;">
+      <input id="wallName" maxlength="12" placeholder="你的昵称" style="flex:1;min-width:110px;padding:10px 12px;background:#1c2f4a;border:2px solid #000;color:#fff;font-size:14px;">
+      <input id="wallText" maxlength="120" placeholder="写点什么留给后来的玩家..." style="flex:3;min-width:200px;padding:10px 12px;background:#1c2f4a;border:2px solid #000;color:#fff;font-size:14px;">
+      <button id="wallSend" class="mc-btn gold" style="padding:10px 20px;">✍️ 留言</button>
+    </div>
+    <div id="wallList" style="max-height:300px;overflow-y:auto;display:flex;flex-direction:column;gap:10px;"></div>
+  </section>
+
+  <section class="mc-panel-dark" style="margin-top:30px;">
+    <h2 style="color:var(--mc-diamond); font-size:16px; margin-bottom:18px;">📈 访客数据 <span style="font-size:12px;color:#78909c;">· 你的足迹都被悄悄记下啦</span></h2>
+    <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:16px;">
+      <div class="hud-item"><span class="label">累计访问</span><span id="vsCount">-</span></div>
+      <div class="hud-item"><span class="label">今日访问</span><span id="vsToday">-</span></div>
+      <div class="hud-item"><span class="label">首次到访</span><span id="vsFirst">-</span></div>
+      <div class="hud-item"><span class="label">累计游玩局数</span><span id="vsPlays">-</span></div>
+    </div>
+    <div style="margin-top:14px;">
+      <div style="color:#78909c;font-size:13px;margin-bottom:8px;">🏆 最常玩 TOP5</div>
+      <div id="vsTop" style="display:flex;flex-wrap:wrap;gap:8px;"></div>
+    </div>
+    <div style="margin-top:14px;">
+      <div style="color:#78909c;font-size:13px;margin-bottom:8px;">👣 最近的足迹</div>
+      <div id="vsLogs" style="font-size:12px;color:#b0bec5;line-height:1.9;"></div>
+    </div>
+  </section>
+
+  <section class="mc-panel-dark" style="margin-top:50px;">
+    <h2 style="color:var(--mc-diamond); font-size:16px; margin-bottom:18px;">📊 世界数据</h2>
+    <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:16px;">
+      <div class="hud-item"><span class="label">游戏数量</span>188</div>
+      <div class="hud-item"><span class="label">像素方块</span>∞</div>
+      <div class="hud-item"><span class="label">乐趣指数</span>100%</div>
+      <div class="hud-item"><span class="label">钻石</span>💎💎💎</div>
+    </div>
+  </section>
+
+  <footer class="center" style="margin-top:50px; padding:30px 0; color:white; text-shadow:2px 2px 0 #000;">
+    <p>© 2026 AoXuan · 用 ❤️ 和 ⛏ 搭建</p>
+    <p style="font-size:16px; margin-top:8px; opacity:0.8;">Made with HTML · CSS · Canvas · JavaScript</p>
+  </footer>
+</div>
+
+<div class="ground" style="position:fixed; bottom:0; left:0; right:0; z-index:0;"></div>
+<canvas id="fwCanvas"></canvas>
+<div id="catchChip" style="display:none;">🎯 捕捉 x0</div>
+
+<script src="sound.js?v=20260906"></script>
+<script src="mobile.js?v=20260906"></script>
+<script src="shared.js?v=20261108a"></script>
+<script>
+  // ===== 分类筛选 + 搜索 + 主题背景切换 =====
+  var currentCat = '全部';
+  var cards = document.querySelectorAll('.game-card');
+  var filterInfo = document.getElementById('filterInfo');
+
+  // 每个分类的主题：背景色 + 浮动方块皮肤(渐变) + emoji
+  var THEMES = {
+    '全部':      { blocks: [['#5fb53f','#3d8b2a'],['#8b5a2b','#6b4220'],['#7f7f7f','#555'],['#4dd0e1','#00838f'],['#ffd700','#b8860b']], emoji: '🎮' },
+    '马里奥':    { blocks: [['#e53935','#b71c1c'],['#ff9800','#e65100'],['#ffd700','#b8860b'],['#4caf50','#2e7d32'],['#2196f3','#1565c0']], emoji: '🍄' },
+    '我的世界':  { blocks: [['#5fb53f','#3d8b2a'],['#8b5a2b','#6b4220'],['#7f7f7f','#555'],['#4dd0e1','#00838f'],['#ffd700','#b8860b'],['#e53935','#b71c1c']], emoji: '⛏' },
+    '动作射击':  { blocks: [['#ff5722','#bf360c'],['#ff9800','#e65100'],['#e53935','#b71c1c'],['#ffd700','#b8860b'],['#1a1a2e','#000']], emoji: '💥' },
+    '益智逻辑':  { blocks: [['#9c27b0','#4a148c'],['#2196f3','#1565c0'],['#4caf50','#2e7d32'],['#ffd700','#b8860b'],['#e91e63','#880e4f']], emoji: '🧠' },
+    '经典街机':  { blocks: [['#4dd0e1','#00838f'],['#e53935','#b71c1c'],['#ffd700','#b8860b'],['#9c27b0','#4a148c'],['#4caf50','#2e7d32']], emoji: '👾' },
+    '博弈竞猜':  { blocks: [['#ffd700','#b8860b'],['#4caf50','#2e7d32'],['#e53935','#b71c1c'],['#1a1a2e','#000'],['#ff9800','#e65100']], emoji: '🎲' },
+    '策略对战':  { blocks: [['#2e7d32','#1b5e20'],['#8b5a2b','#6b4220'],['#7f7f7f','#555'],['#e53935','#b71c1c'],['#ffd700','#b8860b']], emoji: '♟' },
+    '创造休闲':  { blocks: [['#e91e63','#880e4f'],['#ff9800','#e65100'],['#ffd700','#b8860b'],['#4caf50','#2e7d32'],['#2196f3','#1565c0']], emoji: '🎨' },
+    '文字':      { blocks: [['#1565c0','#0d47a1'],['#4dd0e1','#00838f'],['#fff','#ccc'],['#ffd700','#b8860b'],['#9c27b0','#4a148c']], emoji: '⌨' },
+    '体育运动':  { blocks: [['#43a047','#2e7d32'],['#1565c0','#0d47a1'],['#ff9800','#e65100'],['#e53935','#b71c1c'],['#fff','#ccc']], emoji: '⚽' },
+    '赛车竞速':  { blocks: [['#263238','#000'],['#ff9800','#e65100'],['#ffd700','#b8860b'],['#e53935','#b71c1c'],['#4dd0e1','#00838f']], emoji: '🏁' }
+  };
+
+  function applyFilter() {
+    var search = document.getElementById('gameSearch').value.toLowerCase().trim();
+    var shown = 0;
+    cards.forEach(function(card) {
+      var cat = card.dataset.cat || '其他';
+      var name = (card.querySelector('h3') ? card.querySelector('h3').textContent : '') + ' ' + (card.querySelector('p') ? card.querySelector('p').textContent : '');
+      name = name.toLowerCase();
+      var catOk = (currentCat === '全部' || cat === currentCat);
+      var searchOk = (search === '' || name.indexOf(search) >= 0);
+      if (catOk && searchOk) { card.classList.remove('hidden'); shown++; }
+      else { card.classList.add('hidden'); }
+    });
+    var catLabel = currentCat === '全部' ? '全部' : currentCat;
+    filterInfo.textContent = '显示 ' + shown + ' 个游戏' + (search ? '（搜索：'+search+'）' : '') + (currentCat !== '全部' ? ' · 分类：'+currentCat : '');
+  }
+
+  // 切换主题：背景渐变 + 浮动方块皮肤
+  function switchTheme(cat) {
+    document.body.setAttribute('data-theme', cat);
+    var theme = THEMES[cat] || THEMES['全部'];
+    // 重新生成浮动方块
+    var container = document.querySelector('.floating-blocks');
+    if (!container) return;
+    container.innerHTML = '';
+    var skins = theme.blocks;
+    for (var i = 0; i < 16; i++) {
+      var b = document.createElement('div');
+      b.className = 'float-block';
+      var skin = skins[i % skins.length];
+      b.style.background = 'repeating-linear-gradient(90deg,' + skin[0] + ' 0,' + skin[0] + ' 8px,' + skin[1] + ' 8px,' + skin[1] + ' 16px)';
+      b.style.left = Math.random() * 100 + '%';
+      b.style.width = b.style.height = (24 + Math.random() * 32) + 'px';
+      var dur = 12 + Math.random() * 16;
+      b.style.animationDuration = dur + 's';
+      b.style.animationDelay = (-Math.random() * dur) + 's';
+      container.appendChild(b);
+    }
+    // 云朵（部分主题不显示云）
+    if (cat === '全部' || cat === '马里奥' || cat === '文字') {
+      for (var c = 0; c < 4; c++) {
+        var cloud = document.createElement('div');
+        cloud.className = 'cloud';
+        cloud.style.top = (5 + Math.random() * 40) + '%';
+        cloud.style.animationDuration = (30 + Math.random() * 30) + 's';
+        cloud.style.animationDelay = (-Math.random() * 40) + 's';
+        container.appendChild(cloud);
+      }
+    }
+  }
+
+  document.querySelectorAll('.cat-btn').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      // 再点一次已选中的分类 = 取消筛选回到全部
+      if (btn.classList.contains('active') && btn.dataset.cat !== '全部') {
+        btn.classList.remove('active');
+        var allBtn = document.querySelector('.cat-btn[data-cat="全部"]');
+        if (allBtn) allBtn.classList.add('active');
+        currentCat = '全部';
+        SFX.click(); switchTheme('全部'); applyFilter();
+        return;
+      }
+      document.querySelectorAll('.cat-btn').forEach(function(b) { b.classList.remove('active'); });
+      btn.classList.add('active');
+      currentCat = btn.dataset.cat;
+      SFX.click();
+      switchTheme(currentCat);
+      applyFilter();
+      // 精确反馈: 分类滚动到游戏大厅顶部
+      var hall = document.querySelector('.game-grid');
+      if (hall && currentCat !== '全部') hall.scrollIntoView({behavior:'smooth', block:'start'});
+    });
+  });
+
+  document.getElementById('gameSearch').addEventListener('input', applyFilter);
+
+  // 卡片直接显示（不延迟）
+  document.querySelectorAll('.game-card').forEach(function(card, i){
+    // 悬停音效
+    card.addEventListener('mouseenter', function(){ SFX.select(); });
+    card.addEventListener('click', function(){ SFX.click(); });
+    // 错落入场动画延迟
+    card.style.animationDelay = (i % 24 * 0.03) + 's';
+    // 注入分类小标
+    var info = card.querySelector('.info');
+    var cat = card.dataset.cat || '';
+    if (info && cat && !info.querySelector('.cat-tag')) {
+      var tag = document.createElement('span');
+      tag.className = 'cat-tag';
+      tag.textContent = cat;
+      info.appendChild(tag);
+    }
+  });
+  // 首次点击页面任意处开启背景音乐（浏览器策略）
+  var bgmStarted = false;
+  function tryStartBGM(){
+    if (bgmStarted || !AOXSound.isEnabled()) return;
+    bgmStarted = true;
+    AOXSound.startBGM('menu');
+  }
+  document.addEventListener('click', tryStartBGM);
+  document.addEventListener('keydown', tryStartBGM);
+  toast('欢迎来到 AoXuan 的像素世界！⛏');
+
+  // ===== 每日推荐 / 随机 / 最近玩过 / 更新列表 =====
+  // 游戏库: 从静态卡片构建 (修复 GAME_DB 未定义导致主页黑屏)
+  var GAME_DB = (typeof GAME_DB !== 'undefined' && GAME_DB && GAME_DB.length) ? GAME_DB
+    : Array.prototype.slice.call(document.querySelectorAll('.game-card')).map(function(a){
+        var h3 = a.querySelector('h3');
+        return { f: a.getAttribute('href'), n: h3 ? h3.textContent.trim() : '游戏', c: a.getAttribute('data-cat') || '游戏' };
+      });
+  // 游戏缩略图配置（emoji + 背景色），按文件名映射
+  var GAME_META = {
+    'pvz-fusion.html':   {icon:'🧬',bg:'linear-gradient(135deg,#4caf50,#ab47bc,#ffd700)',cat:'动作射击',desc:'植物融合版·每日新植物+专属技能'},
+    'basketball.html':   {icon:'🏀',bg:'linear-gradient(135deg,#1565c0,#fb8c00)',cat:'体育运动',desc:'拖动投篮，60秒挑战'},
+    'parkour.html':      {icon:'🏃',bg:'linear-gradient(135deg,#4dd0e1,#e53935)',cat:'赛车竞速',desc:'跳跃滑行跑酷'},
+    'drift.html':        {icon:'🏁',bg:'linear-gradient(135deg,#1b5e20,#e53935)',cat:'赛车竞速',desc:'椭圆赛道漂移过弯'},
+    'dressup.html':      {icon:'👘',bg:'linear-gradient(135deg,#ec407a,#ffd700)',cat:'创造休闲',desc:'像素小人换装'},
+    'm-bowser.html':     {icon:'🐲',bg:'linear-gradient(135deg,#1a0a0a,#e55300)',cat:'马里奥',desc:'库巴Boss三阶段决战'},
+    'hanoi.html':        {icon:'🗼',bg:'linear-gradient(135deg,#9c27b0,#ffd700)',cat:'益智逻辑',desc:'经典汉诺塔递归'},
+    'towerdef.html':     {icon:'🏯',bg:'linear-gradient(135deg,#2e7d32,#5d3a1a)',cat:'策略对战',desc:'塔防守护多波次'},
+    'snake.html':        {icon:'🐍',bg:'linear-gradient(135deg,#43a047,#1b5e20)',cat:'经典街机',desc:'贪吃蛇越长越快'},
+    '2048.html':         {icon:'🔢',bg:'linear-gradient(135deg,#fdd835,#ef6c00)',cat:'益智逻辑',desc:'2048数字合成'},
+    'tetris.html':       {icon:'🟦',bg:'linear-gradient(135deg,#1565c0,#00acc1)',cat:'经典街机',desc:'俄罗斯方块'},
+    'rhythm.html':       {icon:'🎵',bg:'linear-gradient(135deg,#9c27b0,#e91e63)',cat:'创造休闲',desc:'节奏音游'},
+    'simonsays.html':    {icon:'🎵',bg:'linear-gradient(135deg,#e53935,#43a047,#fdd835,#1976d2)',cat:'益智逻辑',desc:'四色记忆节奏，越打越长'},
+    'whackmole.html':    {icon:'🔨',bg:'linear-gradient(135deg,#8d5524,#5d3a1a)',cat:'经典街机',desc:'打地鼠60秒，金鼠+30连击'},
+    'balanceball.html':  {icon:'🎱',bg:'linear-gradient(135deg,#1a1a2e,#e53935)',cat:'益智逻辑',desc:'平衡球迷宫10关，重力感应'},
+    'fortress.html':     {icon:'🏰',bg:'linear-gradient(135deg,#fb8c00,#9c27b0)',cat:'动作射击',desc:'5v5堡垒大战，夺奖杯+程序化BGM'},
+    'petgame.html':      {icon:'🐱',bg:'linear-gradient(135deg,#f5a340,#8d5524)',cat:'创造休闲',desc:'接美食喂猫喂狗，小心炸弹'},
+    'suika.html':        {icon:'🍉',bg:'linear-gradient(135deg,#81c784,#ffb74d)',cat:'益智逻辑',desc:'合成大西瓜，双色水果链'},
+    'dino.html':         {icon:'🦖',bg:'linear-gradient(135deg,#f7f7f7,#bdbdbd)',cat:'经典街机',desc:'断网恐龙跑酷，双人+AI幽灵'},
+     'faker-mart.html':{icon:'🛒',bg:'linear-gradient(135deg,#2f7a3f,#0e1622)',cat:'动作射击',desc:'伪人超市·实体围攻·帝君陷阱·伟人三军'},
+     'weiren/index.html':{icon:'🏪',bg:'linear-gradient(135deg,#14351c,#050706)',cat:'益智逻辑',desc:'伪人甄别商店·夜市111件·十天多结局'},
+     'scope-paint.html':{icon:'🎨',bg:'linear-gradient(135deg,#3ddc6a,#08130a)',cat:'创造休闲',desc:'画你的专属瞄准镜'},
+     'sniper.html':     {icon:'🎯',bg:'linear-gradient(135deg,#3b6fd4,#0a1428)',cat:'动作射击',desc:'伪3D狙击对决，双枪位+买弹+巧克力'},
+
+    'starfall.html':     {icon:'🌌',bg:'linear-gradient(135deg,#020108,#1a237e)',cat:'动作射击',desc:'星穹弹幕·视差星空+Boss战'},
+    'fisheat.html':      {icon:'🐟',bg:'linear-gradient(135deg,#0d47a1,#4dd0e1)',cat:'动作射击',desc:'大鱼吃小鱼，敌AI抢食追杀'},
+    'neonsnake.html':    {icon:'🌈',bg:'linear-gradient(135deg,#08031a,#2a0a5e)',cat:'经典街机',desc:'霓虹双蛇，发光拖尾对战'},
+    'ludo.html':         {icon:'✈️',bg:'linear-gradient(135deg,#f5e9d0,#ffb74d)',cat:'博弈竞猜',desc:'飞行棋，掷6起飞撞机回家'},
+    'snakes.html':       {icon:'🐍',bg:'linear-gradient(135deg,#43a047,#2e7d32)',cat:'博弈竞猜',desc:'蛇梯棋，爬梯滑蛇精确到100'},
+    'troll.html':        {icon:'😤',bg:'linear-gradient(135deg,#1c1c2e,#444)',cat:'经典街机',desc:'永远差一点，整蛊通关心态大师'},
+    'starfarm/index.html':{icon:'🚜',bg:'linear-gradient(135deg,#5fb53f,#8d5524,#4dd0e1)',cat:'我的世界',desc:'星露谷式种田RPG·四季/矿洞打怪/钓鱼/商店'},
+    'sorting.html':      {icon:'🧺',bg:'linear-gradient(135deg,#7e57c2,#512da8)',cat:'益智逻辑',desc:'归类大师·8大类目闪电分类连击挑战'}
+  };
+  // 默认 meta（不在映射里的）
+  function metaFor(file){
+    if(GAME_META[file]) return GAME_META[file];
+    return {icon:'🎮',bg:'linear-gradient(135deg,#5fb53f,#1565c0)',cat:'游戏',desc:'精彩小游戏'};
+  }
+  // 按日期选每日推荐
+  function todaySeedN(){ var d=new Date(); return d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate(); }
+  function renderDailyPick(){
+    var list=GAME_DB.length?GAME_DB:[{f:'snake.html',n:'贪吃蛇',c:'经典街机'}];
+    var pick=list[todaySeedN()%list.length];
+    var m=metaFor(pick.f);
+    var dp=document.getElementById('dailyPick');
+    dp.href=pick.f;
+    document.getElementById('dpThumb').style.background=m.bg;
+    document.getElementById('dpThumb').textContent=m.icon;
+    document.getElementById('dpName').textContent=pick.n;
+    document.getElementById('dpCat').textContent='📂 '+pick.c;
+    document.getElementById('dpDesc').textContent=m.desc;
+  }
+  // 随机一个
+  document.getElementById('randBtn').addEventListener('click',function(){
+    SFX.coin();
+    var pick=GAME_DB[Math.floor(Math.random()*GAME_DB.length)];
+    toast('🎲 命运指引你 → '+pick.n+'！');
+    setTimeout(function(){ location.href=pick.f; },800);
+  });
+  // 最近玩过（localStorage）
+  function recordRecent(file,name){
+    try{
+      var arr=JSON.parse(localStorage.getItem('aox_recent')||'[]');
+      arr=arr.filter(function(x){return x.f!==file;});
+      arr.unshift({f:file,n:name,t:Date.now()});
+      arr=arr.slice(0,8);
+      localStorage.setItem('aox_recent',JSON.stringify(arr));
+    }catch(e){}
+  }
+  function renderRecent(){
+    var bar=document.getElementById('recentBar');
+    try{
+      var arr=JSON.parse(localStorage.getItem('aox_recent')||'[]');
+      if(!arr.length){ bar.innerHTML='<span class="recent-empty">还没有记录，快去玩一个吧！</span>'; return; }
+      bar.innerHTML='';
+      arr.forEach(function(r){
+        var m=metaFor(r.f);
+        var a=document.createElement('a'); a.className='recent-chip'; a.href=r.f;
+        a.innerHTML='<span class="rc-icon">'+m.icon+'</span>'+r.n;
+        bar.appendChild(a);
+      });
+    }catch(e){ bar.innerHTML='<span class="recent-empty">记录读取失败</span>'; }
+  }
+  // 点击卡片时记录
+  document.querySelectorAll('.game-card').forEach(function(card){
+    var href=card.getAttribute('href');
+    var name=card.querySelector('h3')?card.querySelector('h3').textContent:'游戏';
+    card.addEventListener('click',function(){ recordRecent(href,name); });
+  });
+  // 更新列表
+  var UPDATES=[
+    {date:'11-08',text:'🌟星穹开拓新增跃迁十连：姬子/瓦尔特/希儿/景元/克拉拉/白露可抽入队参战，星琼终于有地方花了',isNew:true},
+    {date:'11-08',text:'🎯狙击对决可隔墙射击：巴雷特/穿甲技能穿透墙体；🌪️提瓦特远征：抽卡五星角色真实入队参战(七七/迪卢克/刻晴/莫娜)',isNew:true},
+    {date:'11-08',text:'🏪伟人商店夜市大扩容：商品111件（108杂货+3永久装备），每晚随机上架20件次日生效，新增折扣/套话/预兆/场面话等16类真实增益',isNew:true},
+    {date:'11-07',text:'🧺新增归类大师：动物/水果/交通等8大类闪电分类，连击越高分越多，3条命限时挑战',isNew:true},
+    {date:'10-29',text:'🚜星露小镇地图大扩建：农场44×32+栅栏小院+双池塘钓点，矿洞32×22怪更多，修复继续游戏不读档',isNew:true},
+    {date:'10-18',text:'🏆全站成就系统上线：33枚徽章+每日签到，破纪录/升级/探索/通关都能解锁赢经验',isNew:false},
+    {date:'10-17',text:'🎵全站音乐播放器上线：5首新歌+自动合并音乐仓库歌曲，左下角🎵按钮',isNew:false},
+    {date:'10-17',text:'⭐全站经验系统上线：破纪录+50经验，升级解锁隐藏游戏',isNew:false},
+    {date:'10-17',text:'🚜星露小镇大型种田RPG：种地/矿洞打怪/钓鱼/商店/四季',isNew:false},
+    {date:'08-17',text:'宠物领养+巧克力能量+AI玩伴战报系统全站上线',isNew:true},
+    {date:'08-17',text:'新增8游戏: 合成大西瓜/断网恐龙/星穹弹幕/大鱼吃小鱼/霓虹双蛇/飞行棋/蛇梯棋/永远差一点',isNew:true},
+    {date:'08-17',text:'留言墙+访客数据面板上线',isNew:true},
+    {date:'08-16',text:'军团3/4商店系统修复+三页签商店+合成台+进化',isNew:true},
+    {date:'08-15',text:'军团4王者崛起+首批进化版(贪吃蛇/打砖块/记忆)',isNew:false},
+    {date:'08-15',text:'军团3英雄荣耀+军团联机战上线',isNew:true},
+    {date:'08-15',text:'军团攻城战2多地图版上线',isNew:true},
+    {date:'08-15',text:'新增猫狗喂食记+宠物乐园',isNew:true},
+    {date:'08-11',text:'新增体育/赛车类6游戏',isNew:true},
+    {date:'08-10',text:'pvz融合版每日植物系统',isNew:true},
+    {date:'08-10',text:'首页封面美化',isNew:false},
+    {date:'08-09',text:'新增策略/博弈/文字类游戏',isNew:false},
+    {date:'08-09',text:'补全158个游戏全部收录',isNew:false}
+  ];
+  function renderUpdates(){
+    var ul=document.getElementById('updateList'); ul.innerHTML='';
+    UPDATES.forEach(function(u){
+      var li=document.createElement('li');
+      li.innerHTML='<span class="u-date">'+u.date+'</span>'+(u.isNew?'<span class="u-new">NEW</span>':'')+'<span>'+u.text+'</span>';
+      ul.appendChild(li);
+    });
+  }
+  renderDailyPick(); renderRecent(); renderUpdates();
+
+  // ===== 留言墙 + 访客数据 =====
+  function renderWall(){
+    var list=document.getElementById('wallList'); if(!list)return;
+    var posts=Site.wallList();
+    list.innerHTML=posts.map(function(p){
+      return '<div style="background:#16304f88;border:2px solid #000;border-radius:8px;padding:10px 14px;display:flex;gap:10px;align-items:flex-start;">'+
+        '<div style="font-size:22px;line-height:1.2;">👤</div>'+
+        '<div style="flex:1;"><div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;">'+
+        '<b style="color:#4dd0e1;font-size:13px;">'+String(p.n).replace(/[<>&]/g,'')+'</b>'+
+        '<span style="color:#607d8b;font-size:11px;">'+String(p.d).replace(/[<>&]/g,'')+'</span></div>'+
+        '<div style="color:#cfd8dc;font-size:13px;margin-top:4px;line-height:1.6;">'+String(p.t).replace(/[<>&]/g,'')+'</div></div></div>';
+    }).join('');
+    list.scrollTop=0;
+  }
+  function renderVisit(){
+    if(!document.getElementById('vsCount'))return;
+    var s=Site.visitStats();
+    document.getElementById('vsCount').textContent=s.v.count+' 次';
+    document.getElementById('vsToday').textContent=s.today+' 次';
+    document.getElementById('vsFirst').textContent=new Date(s.v.first).toLocaleDateString('zh-CN');
+    document.getElementById('vsPlays').textContent=s.totalPlays+' 局';
+    document.getElementById('vsTop').innerHTML=s.top.map(function(t,i){
+      return '<span style="background:#1c2f4a;border:2px solid #000;border-radius:20px;padding:5px 12px;color:#ffd700;font-size:12px;">'+['🥇','🥈','🥉','4️⃣','5️⃣'][i]+' '+t.g+' ×'+t.n+'</span>';
+    }).join('')||'<span style="color:#546e7a;font-size:12px;">快去玩第一个游戏吧!</span>';
+    document.getElementById('vsLogs').innerHTML=s.v.logs.slice(0,8).map(function(l){
+      return '· '+new Date(l.t).toLocaleString('zh-CN',{month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'})+' 打开了 <b style="color:#90caf9">'+l.path+'</b>';
+    }).join('<br>')||'暂无足迹';
+  }
+  var wallSend=document.getElementById('wallSend');
+  if(wallSend)wallSend.onclick=function(){
+    var n=document.getElementById('wallName').value, t=document.getElementById('wallText').value;
+    if(!t.trim()){SFX.error();return;}
+    if(Site.wallPost(n,t)){SFX.win();document.getElementById('wallText').value='';renderWall();}
+  };
+  var wallText=document.getElementById('wallText');
+  if(wallText)wallText.addEventListener('keydown',function(e){ if(e.key==='Enter')wallSend.click(); });
+  renderWall(); renderVisit();
+</script>
+<script>
+// ===== 封面像素小人 + 猫狗伙伴（小人绘制与《像素冒险》mario.html 的 drawPlayer 完全一致）=====
+(function(){
+  function blk(c,x,y,w,h,color){
+    c.fillStyle=color; c.fillRect(x,y,w,h);
+    c.fillStyle='rgba(255,255,255,0.25)'; c.fillRect(x,y,w,3); c.fillRect(x,y,3,h);
+    c.fillStyle='rgba(0,0,0,0.3)'; c.fillRect(x,y+h-3,w,3); c.fillRect(x+w-3,y,3,h);
+  }
+  // 像素冒险主角：绿色上衣史蒂夫，蓝色裤腿，面向右
+  function drawHero(c,t){
+    var bob=Math.sin(t)*1.5;
+    var leg=Math.sin(t)*3;
+    c.clearRect(0,0,24,34);
+    blk(c,2,10+bob,20,18,'#3d8b2a');            // 身体
+    blk(c,4,0+bob,16,14,'#f0c8a0');             // 头
+    blk(c,4,0+bob,16,4,'#4a2c12');              // 头发
+    c.fillStyle='#fff'; c.fillRect(12,6+bob,3,3);      // 眼白
+    c.fillStyle='#000'; c.fillRect(13,7+bob,1,2);      // 瞳孔
+    blk(c,4,28+Math.max(0,leg),6,6,'#1565c0');  // 左腿
+    blk(c,14,28+Math.max(0,-leg),6,6,'#1565c0');// 右腿
+    blk(c,0,12+bob,4,10,'#3d8b2a');             // 左手
+    blk(c,20,12+bob,4,10,'#3d8b2a');            // 右手
+  }
+  // 像素橘猫（坐姿，面朝右）
+  function drawCat(c,t,pet){
+    c.clearRect(0,0,44,32);
+    var wag=Math.sin(t*2.6)*2, blink=(Math.sin(t*0.7)>0.97);
+    var jump=pet?-3:0;
+    c.save(); c.translate(0,jump);
+    blk(c,4,18,4,8,'#d97f1e');                  // 尾根
+    blk(c,0,8+wag,4,12,'#f5a340');              // 尾巴（摇）
+    blk(c,8,16,18,11,'#f5a340');                // 身体
+    c.fillStyle='#d97f1e';                      // 背部条纹
+    c.fillRect(10,16,2,3); c.fillRect(14,16,2,3); c.fillRect(18,16,2,3);
+    blk(c,20,26,4,4,'#ffe0b2');                 // 前爪
+    blk(c,26,26,4,4,'#ffe0b2');
+    blk(c,20,4,16,13,'#f5a340');                // 头
+    blk(c,21,1,4,4,'#d97f1e');                  // 耳朵
+    blk(c,31,1,4,4,'#d97f1e');
+    c.fillStyle='#ff8fa3'; c.fillRect(22,2,2,2); c.fillRect(32,2,2,2);
+    if(blink){ c.fillStyle='#222'; c.fillRect(24,10,3,1); c.fillRect(30,10,3,1); }
+    else{ c.fillStyle='#222'; c.fillRect(24,8,2,3); c.fillRect(31,8,2,3); }
+    c.fillStyle='#ff8fa3'; c.fillRect(28,13,3,2);     // 鼻子
+    c.fillStyle='#222'; c.fillRect(28,15,1,1); c.fillRect(30,15,1,1);
+    c.restore();
+  }
+  // 像素小狗（棕色，面朝左，吐舌头摇尾巴）
+  function drawDog(c,t,pet){
+    c.clearRect(0,0,44,32);
+    var wag=Math.sin(t*3.2)*2, blink=(Math.sin(t*0.9)>0.96);
+    var jump=pet?-3:0;
+    c.save(); c.translate(0,jump);
+    blk(c,36,12+wag*0.6,4,6,'#8d5524');         // 尾巴（摇）
+    blk(c,38,6+wag,4,8,'#a0652f');
+    blk(c,18,14,18,10,'#8d5524');               // 身体
+    blk(c,20,24,3,7,'#8d5524'); blk(c,26,24,3,7,'#8d5524'); blk(c,32,24,3,7,'#8d5524'); // 腿
+    c.fillStyle='#d8a165'; c.fillRect(20,28,3,3); c.fillRect(26,28,3,3); c.fillRect(32,28,3,3);
+    blk(c,8,5,14,12,'#a0652f');                 // 头
+    blk(c,3,10,7,6,'#d8a165');                  // 吻部
+    c.fillStyle='#222'; c.fillRect(2,11,3,3);   // 鼻子
+    if(blink){ c.fillStyle='#222'; c.fillRect(13,10,3,1); }
+    else{ c.fillStyle='#222'; c.fillRect(14,8,2,3); }    // 眼睛
+    if(Math.sin(t*1.4)>-0.3){ c.fillStyle='#ff8fa3'; c.fillRect(5,16,2,4); } // 舌头
+    blk(c,17,3,5,8,'#6d4118');                  // 垂耳
+    blk(c,10,16,10,2,'#e53935');                // 项圈
+    c.fillStyle='#ffd700'; c.fillRect(14,17,2,2);
+    c.restore();
+  }
+  var hero=document.getElementById('heroChar');
+  var cat=document.getElementById('palCat');
+  var dog=document.getElementById('palDog');
+  if(!hero||!cat||!dog) return;
+  var hc=hero.getContext('2d'), cc=cat.getContext('2d'), dc=dog.getContext('2d');
+  var t0=Date.now(), petUntil={cat:0,dog:0};
+  function loop(){
+    var t=(Date.now()-t0)/1000;
+    drawHero(hc,t);
+    drawCat(cc,t,Date.now()<petUntil.cat);
+    drawDog(dc,t,Date.now()<petUntil.dog);
+    requestAnimationFrame(loop);
+  }
+  loop();
+  // 点一点会有反应
+  cat.addEventListener('click',function(){ petUntil.cat=Date.now()+600; SFX.select(); toast('喵～ 🐱'); });
+  dog.addEventListener('click',function(){ petUntil.dog=Date.now()+600; SFX.select(); toast('汪！🐶'); });
+  window.__drawPetCat=drawCat; window.__drawPetDog=drawDog; // 供宠物乐园复用
+
+  // ===== 宠物乐园：撸猫撸狗 =====
+  var pc=document.getElementById('petLandCat'), pd=document.getElementById('petLandDog');
+  if(pc&&pd&&window.__drawPetCat){
+    var pcc=pc.getContext('2d'), pdc=pd.getContext('2d');
+    var love={
+      cat:parseInt(localStorage.getItem('aox_love_cat')||'0',10),
+      dog:parseInt(localStorage.getItem('aox_love_dog')||'0',10)
+    };
+    function renderLove(){
+      document.getElementById('loveCat').textContent='💕 '+love.cat;
+      document.getElementById('loveDog').textContent='💕 '+love.dog;
+    }
+    renderLove();
+    var sparkles=[];
+    [pc,pd].forEach(function(cv){
+      cv.addEventListener('click',function(e){
+        var isCat=(cv===pc);
+        love[isCat?'cat':'dog']++;
+        localStorage.setItem(isCat?'aox_love_cat':'aox_love_dog',love[isCat?'cat':'dog']);
+        renderLove();
+        petUntil[isCat?'cat':'dog']=Date.now()+600;
+        SFX.gem();
+        var r=cv.getBoundingClientRect();
+        sparkles.push({cv:cv,x:(e.clientX-r.left)*(44/r.width),y:(e.clientY-r.top)*(32/r.height),vy:-0.6,life:36,emoji:['❤','💕','✨','💗'][Math.floor(Math.random()*4)]});
+        if(love[isCat?'cat':'dog']%10===0)toast(isCat?'咪咪对你的好感度爆棚！🐱💫':'旺财开心得转圈圈！🐶💫');
+      });
+    });
+    (function petLoop(){
+      drawCat(pcc,(Date.now()-t0)/1000,Date.now()<petUntil.cat);
+      drawDog(pdc,(Date.now()-t0)/1000,Date.now()<petUntil.dog);
+      for(var i=sparkles.length-1;i>=0;i--){
+        var s=sparkles[i], c2=(s.cv===pc?pcc:pdc);
+        s.y+=s.vy; s.life--;
+        c2.font='10px serif'; c2.fillText(s.emoji,s.x,s.y);
+        if(s.life<=0)sparkles.splice(i,1);
+      }
+      requestAnimationFrame(petLoop);
+    })();
+  }
+})();
+</script>
+<script>
+// ===== 首页小互动：双击烟花 / 乱入小动物捕捉 / 幸运宝箱 =====
+(function(){
+  // ---- 1. 像素烟花：双击页面任意处绽放 ----
+  var fc=document.getElementById('fwCanvas');
+  if(fc){
+    var fx=fc.getContext('2d'),fps=[];
+    function rs(){fc.width=innerWidth;fc.height=innerHeight;}
+    rs();addEventListener('resize',rs);
+    var PAL=[['#ffd700','#ff9800','#fff176'],['#4dd0e1','#80deea','#ffffff'],['#e91e63','#f48fb1','#ffd700'],['#4caf50','#aed581','#ffffff'],['#9c27b0','#ce93d8','#4dd0e1']];
+    function burst(px,py){
+      var p=PAL[Math.floor(Math.random()*PAL.length)];
+      var n=36+Math.floor(Math.random()*18);
+      for(var i=0;i<n;i++){
+        var a=Math.random()*Math.PI*2,v=1.5+Math.random()*4.5;
+        fps.push({x:px,y:py,vx:Math.cos(a)*v,vy:Math.sin(a)*v,life:50+Math.random()*30,col:p[i%3],sz:2+Math.random()*3});
+      }
+      SFX.explode();
+    }
+    function fwLoop(){
+      fx.clearRect(0,0,fc.width,fc.height);
+      for(var i=fps.length-1;i>=0;i--){
+        var q=fps[i];
+        q.x+=q.vx;q.y+=q.vy;q.vy+=0.07;q.vx*=0.985;q.life--;
+        if(q.life<=0){fps.splice(i,1);continue;}
+        fx.globalAlpha=Math.min(1,q.life/30);
+        fx.fillStyle=q.col;
+        fx.fillRect(Math.round(q.x),Math.round(q.y),q.sz,q.sz); // 像素方块火花
+      }
+      fx.globalAlpha=1;
+      requestAnimationFrame(fwLoop);
+    }
+    fwLoop();
+    document.addEventListener('dblclick',function(e){
+      burst(e.clientX,e.clientY);
+      if(Math.random()<0.25)setTimeout(function(){burst(innerWidth*(0.2+Math.random()*0.6),innerHeight*(0.15+Math.random()*0.4));},280);
+    });
+  }
+
+  // ---- 2. 乱入小动物：从屏幕跑过，点中捕捉计分 ----
+  var caught=parseInt(localStorage.getItem('aox_catch')||'0',10);
+  var chip=document.getElementById('catchChip');
+  function updChip(){chip.style.display=caught>0?'block':'none';chip.textContent='🎯 捕捉 x'+caught;}
+  updChip();
+  var ANIMALS=['🐔','🐷','🐑','🐰','🦔','🦊','🐸'];
+  function spawnRunner(){
+    var rare=Math.random()<0.12;
+    var a=document.createElement('div');
+    a.className='runner-animal'+(rare?' rare':'');
+    a.textContent=rare?(Math.random()<0.5?'🐲':'✨🐤'):ANIMALS[Math.floor(Math.random()*ANIMALS.length)];
+    var fromLeft=Math.random()<0.5;
+    var y=innerHeight*(0.25+Math.random()*0.6);
+    var dur=4+Math.random()*4;
+    a.style.top=y+'px';
+    a.style.left=fromLeft?'-60px':'auto';
+    a.style.right=fromLeft?'auto':'-60px';
+    a.style.transition='transform 0.1s';
+    document.body.appendChild(a);
+    var t0=Date.now();
+    var anim=function(){
+      var p=Math.min(1,(Date.now()-t0)/(dur*1000));
+      var px=fromLeft?p*(innerWidth+120)-60:(1-p)*(innerWidth+120)-60;
+      a.style.left=px+'px';a.style.right='auto';
+      a.style.transform='translateY('+Math.sin(p*40)*8+'px) scaleX('+(fromLeft?1:-1)+')';
+      if(p<1&&!a._caught)requestAnimationFrame(anim);
+      else if(!a._caught)a.remove();
+    };
+    anim();
+    a.addEventListener('click',function(){
+      a._caught=true;a.classList.add('caught');
+      var pts=rare?5:1;
+      caught+=pts;
+      localStorage.setItem('aox_catch',caught);
+      updChip();
+      SFX.coin();
+      toast(rare?('🌟 稀有！'+a.textContent+' +'+pts+' 分'):('捕获 '+a.textContent+'！'));
+      setTimeout(function(){a.remove();},320);
+    });
+    setTimeout(spawnRunner,(12+Math.random()*26)*1000);
+  }
+  setTimeout(spawnRunner,6000);
+
+  // ---- 3. 幸运宝箱：点击开箱随机奖励，60秒冷却 ----
+  var box=document.getElementById('luckyBox');
+  if(box){
+    var opened=parseInt(localStorage.getItem('aox_lucky')||'0',10);
+    var cdUntil=parseInt(localStorage.getItem('aox_lucky_cd')||'0',10);
+    var REW=[
+      {i:'💰',t:'金币雨！',s:'coin'},{i:'💎',t:'大钻石！',s:'gem'},
+      {i:'❤️',t:'爱心满满',s:'gem'},{i:'🎉',t:'彩带庆祝',s:'clear'},
+      {i:'🍀',t:'幸运四叶草',s:'unlock'},{i:'💣',t:'吓一跳！是空的…',s:'hit'},
+      {i:'⭐',t:'闪亮之星',s:'gem'},{i:'🍫',t:'巧克力',s:'coin'}
+    ];
+    function info(){
+      var left=Math.ceil((cdUntil-Date.now())/1000);
+      document.getElementById('luckyInfo').textContent=left>0?('冷却中 '+left+'s'):('已开 '+opened+' 次 · 随时能开');
+    }
+    info();var cdTimer=setInterval(function(){info();if(Date.now()>=cdUntil)clearInterval(cdTimer);},1000);
+    box.addEventListener('click',function(){
+      if(Date.now()<cdUntil){SFX.error();toast('宝箱还在充能…');return;}
+      box.classList.remove('shaking');void box.offsetWidth;box.classList.add('shaking');
+      setTimeout(function(){
+        var r=REW[Math.floor(Math.random()*REW.length)];
+        opened++;localStorage.setItem('aox_lucky',opened);
+        cdUntil=Date.now()+60000;localStorage.setItem('aox_lucky_cd',cdUntil);
+        clearInterval(cdTimer);cdTimer=setInterval(function(){info();if(Date.now()>=cdUntil)clearInterval(cdTimer);},1000);
+        info();
+        var fly=document.createElement('span');
+        fly.className='reward';fly.textContent=r.i;
+        box.appendChild(fly);setTimeout(function(){fly.remove();},1200);
+        SFX[r.s]&&SFX[r.s]();
+        toast('🎁 开出 '+r.i+' '+r.t);
+      },420);
+    });
+  }
+})();
+</script>
+<div id="voidDescent" style="height:0;width:100%;"></div>
+<div id="secretHall" style="display:none;" class="container center">
+  <h1 class="title-3d" style="font-size:30px;">🔒 隐藏清单</h1>
+  <p class="subtitle">你把虚空走到了尽头…</p>
+  <div class="game-grid" id="secretGrid" style="margin-top:16px;"></div>
+  <p style="color:#7a8ca8;font-size:12px;margin-top:20px;">这里只有把伙伴养到满级的旅人才能抵达。</p>
+</div>
+<script>
+(function(){
+  function init(){
+    var v=document.getElementById('voidDescent'),h=document.getElementById('secretHall');
+    if(!v||!h)return;
+    var ok=false;
+    try{ok=!!(window.Site&&Site.petIsMax&&Site.petIsMax())||!!(window.Site&&Site.expLv&&Site.expLv().lv>=10);}catch(e){} // 宠物满级 或 Lv.10
+    if(!ok){if(v.parentNode)v.parentNode.removeChild(v);if(h.parentNode)h.parentNode.removeChild(h);return;} // 未满级: 密道不存在, 零提示
+    v.style.height='90000px';
+    h.style.display='';
+    var list=(window.Site&&Site.HIDDEN_GAMES)||[];
+    var s='';
+    list.forEach(function(g){
+      s+='<a href="'+g.f+'" class="game-card" data-cat="隐藏清单"><div class="thumb" style="background:linear-gradient(135deg,#2a1a4a,#0a1428);">'+g.i+'</div><div class="info"><h3>'+g.n+'</h3><p>深藏于虚空尽头的秘密游戏…</p></div></a>';
+    });
+    var gr=document.getElementById('secretGrid');
+    if(gr)gr.innerHTML=s;
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();
+</script>
+</body>
+</html>

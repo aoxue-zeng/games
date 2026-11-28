@@ -32,8 +32,8 @@
 </head>
 <body>
 <div class="floating-blocks"></div>
-<div class="topbar"><a href="index.html" class="logo">⛏ AoXuan.World</a>
-<nav><a href="index.html">首页</a><a href="story4.html">📜海盗</a><a href="story2.html">🚀星际</a><a href="story3.html">🥷忍者</a><a href="mario.html">冒险</a><a href="pvz.html">植物僵尸</a></nav></div>
+<div class="topbar"><a href="games.html" class="logo">⛏ AoXuan.World</a>
+<nav><a href="games.html">首页</a><a href="story4.html">📜海盗</a><a href="story2.html">🚀星际</a><a href="story3.html">🥷忍者</a><a href="mario.html">冒险</a><a href="pvz.html">植物僵尸</a></nav></div>
 <div class="container center">
 <h1 class="title-3d" style="font-size:24px;color:#ffd700">⚔️ 海盗宝藏·开放世界</h1>
 <p class="subtitle">自由探索 · 任务系统 · Boss战</p>
@@ -57,7 +57,7 @@
 <div id="questList"></div>
 <button class="mc-btn" style="margin-top:8px;font-size:10px;padding:6px" onclick="document.getElementById('questPanel').style.display='none'">关闭</button>
 </div>
-<div style="margin-top:10px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap"><a href="index.html" class="mc-btn">← 返回</a></div>
+<div style="margin-top:10px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap"><a href="games.html" class="mc-btn">← 返回</a></div>
 </div>
 <div class="ground" style="position:fixed;bottom:0;left:0;right:0;z-index:0"></div>
 <script src="sound.js"></script><script src="mobile.js"></script><script src="shared.js"></script>
@@ -200,7 +200,7 @@ function checkWin(){
     setTimeout(function(){
       sa.style.display='block';ga.style.display='none';
       var done=quests.filter(function(q){return q.done;}).length;
-      sa.innerHTML='<div class="panel"><div class="ch">🏆 通关！恶龙被击败！</div><div class="nr">远古恶龙倒下了！王国恢复了光明 🌅<br><br>完成任务：'+done+'/'+quests.length+'<br>金币：'+gold+'<br>背包：🧪'+inventory.potion+' ⚔️'+inventory.sword+' ⭐'+inventory.star+'</div><div style="font-size:40px;margin:12px">🏆🎉🐲</div><div style="display:flex;gap:10px;justify-content:center;margin-top:12px"><button class="mc-btn green" onclick="location.reload()">🔄 重玩</button><a href="index.html" class="mc-btn">← 返回</a></div></div>';
+      sa.innerHTML='<div class="panel"><div class="ch">🏆 通关！恶龙被击败！</div><div class="nr">远古恶龙倒下了！王国恢复了光明 🌅<br><br>完成任务：'+done+'/'+quests.length+'<br>金币：'+gold+'<br>背包：🧪'+inventory.potion+' ⚔️'+inventory.sword+' ⭐'+inventory.star+'</div><div style="font-size:40px;margin:12px">🏆🎉🐲</div><div style="display:flex;gap:10px;justify-content:center;margin-top:12px"><button class="mc-btn green" onclick="location.reload()">🔄 重玩</button><a href="games.html" class="mc-btn">← 返回</a></div></div>';
     },1500);
   }
 }

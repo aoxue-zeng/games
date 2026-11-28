@@ -38,8 +38,8 @@
 </head>
 <body>
 <div class="floating-blocks"></div>
-<div class="topbar"><a href="index.html" class="logo">⛏ AoXuan.World</a>
-<nav><a href="index.html">首页</a><a href="epic5.html">📜史诗剧本</a><a href="story1.html">勇者</a><a href="pvz.html">植物僵尸</a></nav></div>
+<div class="topbar"><a href="games.html" class="logo">⛏ AoXuan.World</a>
+<nav><a href="games.html">首页</a><a href="epic5.html">📜史诗剧本</a><a href="story1.html">勇者</a><a href="pvz.html">植物僵尸</a></nav></div>
 <div class="container center">
 <h1 class="title-3d" style="font-size:20px;color:#ffd700">🌟 史诗剧本·龙族传说</h1>
 <p class="subtitle">10任务榜 · 10英雄选2 · 3大Boss · 技能升级 · 传送</p>
@@ -60,7 +60,7 @@
 <span class="key">←→</span>移动 <span class="key">空格</span>跳 <span class="key">X</span>攻击 <span class="key">1-4</span>技能 <span class="key">Q</span>任务榜 <span class="key">T</span>升级</p>
 </div>
 <div id="questPanel"><div class="qt">📋 任务榜 (10卷)</div><div id="questList"></div><button class="mc-btn" style="margin-top:6px;font-size:8px;padding:4px" onclick="document.getElementById('questPanel').style.display='none'">关闭</button></div>
-<div style="margin-top:8px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><a href="index.html" class="mc-btn">← 返回</a></div>
+<div style="margin-top:8px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><a href="games.html" class="mc-btn">← 返回</a></div>
 </div>
 <div class="ground" style="position:fixed;bottom:0;left:0;right:0;z-index:0"></div>
 <script src="sound.js"></script><script src="mobile.js"></script><script src="shared.js"></script>
@@ -214,7 +214,7 @@ function checkBoardProgress(){
   }else renderBoards();
 }
 function giveReward(q){toast('✅ '+q.n+'！'+q.reward);if(q.reward.indexOf('药水')>=0){var n=parseInt(q.reward.match(/\d+/)||'1');inventory.potion+=n;}if(q.reward.indexOf('金币')>=0){gold+=parseInt(q.reward.match(/\d+/)||'0');}if(q.reward.indexOf('剑')>=0)inventory.sword++;if(q.reward.indexOf('无敌星')>=0)inventory.star+=parseInt(q.reward.match(/\d+/)||'1');if(q.reward.indexOf('技能升级')>=0){var ups=parseInt(q.reward.match(/\d+/)||'1');for(var u=0;u<ups;u++){var si=Math.floor(Math.random()*4);skillLv[si]++;}buildSkillBar();toast('⭐ 技能升级！');}buildInvBar();updateHud();}
-function win(){state.over=true;state.running=false;sa.style.display='block';ga.style.display='none';sa.innerHTML='<div class="panel"><div class="ch">🏆 通关！万界得救！</div><div class="nr">终焉之神被击败！万界恢复了和平 🌟<br><br>等级：Lv.'+lvl+'<br>金币：'+gold+'<br>背包：🧪'+inventory.potion+' ⚔️'+inventory.sword+' ⭐'+inventory.star+'</div><div style="font-size:36px;margin:12px">🏆🌟✨</div><div style="display:flex;gap:10px;justify-content:center"><button class="mc-btn green" onclick="location.reload()">🔄 重玩</button><a href="index.html" class="mc-btn">← 返回</a></div></div>';}
+function win(){state.over=true;state.running=false;sa.style.display='block';ga.style.display='none';sa.innerHTML='<div class="panel"><div class="ch">🏆 通关！万界得救！</div><div class="nr">终焉之神被击败！万界恢复了和平 🌟<br><br>等级：Lv.'+lvl+'<br>金币：'+gold+'<br>背包：🧪'+inventory.potion+' ⚔️'+inventory.sword+' ⭐'+inventory.star+'</div><div style="font-size:36px;margin:12px">🏆🌟✨</div><div style="display:flex;gap:10px;justify-content:center"><button class="mc-btn green" onclick="location.reload()">🔄 重玩</button><a href="games.html" class="mc-btn">← 返回</a></div></div>';}
 function rc(a,b){return a.x<b.x+b.w&&a.x+a.w>b.x&&a.y<b.y+b.h&&a.y+a.h>b.y;}
 function update(){
   if(!state||!p||!state.running||state.over)return;tick++;

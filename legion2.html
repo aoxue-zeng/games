@@ -232,7 +232,7 @@ function endGame(res){
  p.innerHTML='<h1 style="color:'+(res==='win'?'#4caf50':'#e53935')+';">'+(res==='win'?'🏆 胜利！':'💀 基地失守')+'</h1>'+
   '<p style="font-size:20px;">'+(res==='win'?'红方基地已被摧毁！':'蓝方基地被攻破...')+'</p>'+
   '<p style="font-size:18px;">击杀：'+kills+' · '+MAPS[curMap].icon+MAPS[curMap].n+' · '+blueN+'v'+redN+' · 难度：'+({easy:'休闲',normal:'标准',hard:'发狂'}[curDiff])+'</p>'+
-  '<button class="pbtn" onclick="location.reload()">▶ 再来一局</button>&nbsp;<a class="pbtn red" href="index.html">← 返回</a>';
+  '<button class="pbtn" onclick="location.reload()">▶ 再来一局</button>&nbsp;<a class="pbtn red" href="games.html">← 返回</a>';
  e.style.display='flex';
 }
 // ===== 渲染 =====
@@ -321,7 +321,7 @@ function startScreen(){
   '<p style="font-size:16px;color:#9ab;margin:6px 0 0;" id="comboHint"></p>'+
   '<p class="sect">⚡ 选择难度</p>'+
   '<span class="opt" data-d="easy">休闲</span><span class="opt sel" data-d="normal">标准</span><span class="opt" data-d="hard">发狂</span>'+
-  '<br><button class="pbtn" id="goBtn">▶ 开始战斗</button>&nbsp;<a class="pbtn red" href="index.html">← 返回</a>';
+  '<br><button class="pbtn" id="goBtn">▶ 开始战斗</button>&nbsp;<a class="pbtn red" href="games.html">← 返回</a>';
  ov.style.display='flex';
  function hint(){
   var h=document.getElementById('comboHint');
