@@ -395,7 +395,7 @@
   function initAssistant() {
     if (document.querySelector('.ai-assistant')) return;
     var path = (location.pathname.split('/').pop() || '').toLowerCase();
-    if (path !== 'games.html') return; // 仅游戏大厅(games.html)显示助手
+    if (path !== 'games.html' && path !== 'study.html') return; // 仅游戏大厅(games.html)/学习中心(study.html)显示助手
     var fab = document.createElement('div');
     fab.className = 'ai-fab';
     fab.innerHTML = '🤖';
@@ -937,7 +937,7 @@
       if (k.indexOf('starfarm_') === 0) farm = true;
     }
     var played = sget('aox_played', {}), playedN = 0;
-    for (var p in played) { if (p && p !== 'index.html' && p !== 'games.html' && p !== 'achievements.html') playedN++; }
+    for (var p in played) { if (p && p !== 'index.html' && p !== 'games.html' && p !== 'study.html' && p !== 'achievements.html') playedN++; }
     var sf = sget('starfarm_save_v1', null) || {};
     var ci = sget('aox_checkin', null) || {};
     function num(k, d) { var v = sget(k, null); if (v === null || v === '') return d; var f = parseFloat(v); return isNaN(f) ? d : f; }
@@ -1095,7 +1095,7 @@
     if (v.logs.length > 80) v.logs.length = 80;
     try { // 🏆 成就: 记录玩过的游戏页(首页/成就页不算), 支撑「游玩N款」系列徽章
       var f = location.pathname.split('/').pop() || 'index.html';
-      if (f && f !== 'index.html' && f !== 'games.html' && f !== 'achievements.html') {
+      if (f && f !== 'index.html' && f !== 'games.html' && f !== 'study.html' && f !== 'achievements.html') {
         var pl = sget('aox_played', {});
         if (!pl[f]) { pl[f] = Date.now(); sset('aox_played', pl); }
       }
@@ -1345,7 +1345,7 @@
     try { Site.visitLog(); } catch (e) {}
     try { Site.checkAch(); } catch (e) { } // 🏆 每次进页重估成就(签到/隐藏时段等都能补发)
     var petLater = false; try { petLater = !!localStorage.getItem('aox_pet_later'); } catch (e) { } // 隐私模式等存储被禁时不抛错
-    if (!Site.pet() && !petLater && (function () { return (location.pathname.split('/').pop() || '').toLowerCase() === 'games.html'; })()) { // 宠物领养弹窗仅游戏大厅显示
+    if (!Site.pet() && !petLater && (function () { var p = (location.pathname.split('/').pop() || '').toLowerCase(); return p === 'games.html' || p === 'study.html'; })()) { // 宠物领养弹窗仅游戏大厅/学习中心显示
       setTimeout(function () { Site.petChooseModal(); }, 1200);
     }
   }

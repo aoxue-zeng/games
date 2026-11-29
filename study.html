@@ -1,0 +1,1024 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AoXuan · 学习中心</title>
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
+<link rel="stylesheet" href="style.css?v=20260906d">
+<style>
+.tb-left{display:flex;align-items:center;gap:14px}
+.back-portal{font-family:'Press Start 2P',monospace;font-size:10px;color:#ffd700;background:#1f2a38;border:2px solid #000;box-shadow:inset -2px -2px 0 #16202c,inset 2px 2px 0 #2e4056;padding:7px 10px;text-decoration:none;text-shadow:1px 1px 0 #000;white-space:nowrap;transition:all .1s}
+.back-portal:hover{background:var(--mc-grass-dark);color:#fff;transform:translateY(-1px)}
+@media(max-width:700px){.tb-left{gap:8px}.back-portal{font-size:9px;padding:5px 7px}}
+</style>
+</head>
+<body data-theme="全部">
+<div class="floating-blocks"></div>
+
+<div class="topbar">
+  <div class="tb-left">
+    <a href="index.html" class="back-portal" title="返回入口门户">🏠 返回</a>
+    <a href="study.html" class="logo">⛏ AoXuan.World</a>
+  </div>
+  <nav>
+    <a href="study.html">首页</a>
+    <a href="m-poison.html">毒蘑菇</a>
+    <a href="m-parachute.html">降落伞</a>
+    <a href="m-coins.html">金币射击</a>
+    <a href="m-escape.html">城堡逃脱</a>
+    <a href="m-rocket.html">火箭马里奥</a>
+    <a href="m-1up.html">1-Up</a>
+    <a href="m-circus.html">马戏</a>
+    <a href="m-puzzle.html">拼图</a>
+    <a href="m-mega.html">超级蘑菇</a>
+    <a href="m-rhythm.html">节奏</a>
+    <a href="m-dig.html">挖洞</a>
+    <a href="m-brawl.html">大乱斗</a>
+    <a href="snake.html">贪吃蛇</a>
+    <a href="pvz.html">植物僵尸</a>
+    <a href="achievements.html">🏆 成就</a>
+    <a href="music.html">🎵 音乐</a>
+    <a href="music-vault.html">📦 仓库</a>
+    <a href="pf-jungle.html">联机闯关</a>
+    <a href="pf-extreme.html">极限挑战</a>
+    <a href="story1.html">📜剧本</a>
+    <a href="story4.html">海盗</a>
+    <a href="story5.html">机甲</a>
+    <a href="story6.html">牛仔</a>
+    <a href="story7.html">僵尸</a>
+    <a href="story8.html">童话</a>
+    <a href="story9.html">赛博</a>
+    <a href="story10.html">古墓</a>
+    <a href="story11.html">深海</a>
+    <a href="story12.html">拓荒</a>
+    <a href="epic.html">🌟史诗</a>
+    <a href="epic2.html">暗黑</a>
+    <a href="epic5.html">龙族</a>
+    <a href="mc3d.html">3D我的世界</a>
+    <a href="sandbox3d.html">3D沙盒</a>
+  </nav>
+</div>
+
+<div class="container">
+
+  <section class="hero-scene">
+
+    <div class="hero-stars"></div>
+    <div class="hero-sun"></div>
+    <div class="hero-cloud c1"></div>
+    <div class="hero-cloud c2"></div>
+    <div class="hero-cloud c3"></div>
+
+    <div class="hero-mountain far">
+      <div class="hero-mtn m1"><div class="snow"></div></div>
+      <div class="hero-mtn m4"><div class="snow"></div></div>
+    </div>
+    <div class="hero-mountain">
+      <div class="hero-mtn m2"></div>
+      <div class="hero-mtn m3"><div class="snow"></div></div>
+    </div>
+
+    <div class="hero-content">
+      <div class="hero-badge">📚 41 个学习游戏 · 7 大分类</div>
+      <h1 class="title-3d">AoXuan</h1>
+      <p class="hero-tagline">边玩边学，越玩越聪明 📚🧠✨</p>
+      <p class="hero-desc">数学 · 文字 · 记忆 · 逻辑 · 音乐</p>
+      <a href="#games" class="hero-cta">开始探索 ▼</a>
+
+      <div class="hero-pals">
+        <canvas id="palCat" class="pal pal-cat" width="44" height="32"></canvas>
+        <div class="hero-char-wrap">
+          <canvas id="heroChar" width="24" height="34" title="像素冒险主角"></canvas>
+        </div>
+        <canvas id="palDog" class="pal pal-dog" width="44" height="32"></canvas>
+      </div>
+    </div>
+  </section>
+
+  <section class="mc-panel" style="margin-top:30px;">
+    <h2 style="color:var(--mc-redstone); font-size:18px; margin-bottom:16px;">📜 关于我</h2>
+    <p style="font-size:20px; line-height:1.6;">
+      嗨！我是 <strong style="color:var(--mc-grass-dark);">AoXuan</strong>。这是一个用像素方块搭建的个人网站，
+      灵感来自 <strong style="color:var(--mc-diamond);">Minecraft</strong>。
+      在这里你可以玩到我亲手做的 <strong style="color:var(--mc-gold);">189 个小游戏</strong> ——
+      涵盖马里奥、我的世界、动作射击、益智逻辑、经典街机、博弈竞猜、策略对战、体育运动、赛车竞速等 11 大分类，
+      电脑手机平板都能玩。拿上你的键盘，开始挖掘吧！⛏️
+    </p>
+    <div style="margin-top:18px; display:flex; gap:12px; flex-wrap:wrap;">
+      <span class="hud-item" style="padding:8px 14px;">🏆 游戏创造者</span>
+      <span class="hud-item" style="padding:8px 14px;">🎮 硬核玩家</span>
+      <span class="hud-item" style="padding:8px 14px;">💻 代码工匠</span>
+      <span class="hud-item" style="padding:8px 14px;">🌟 梦想家</span>
+    </div>
+  </section>
+
+  <section class="mc-panel" style="margin-top:30px;">
+    <h2 style="color:var(--mc-gold); font-size:18px; margin-bottom:6px;">🐾 宠物乐园</h2>
+    <p style="font-size:14px;color:#666;margin-bottom:14px;">点点它们会有惊喜！陪伴度存在你的浏览器里～</p>
+    <div class="pet-land">
+      <div class="pet-box">
+        <canvas id="petLandCat" width="44" height="32" title="点我撸猫！"></canvas>
+        <div class="pet-name">橘猫·咪咪</div>
+        <div class="pet-love" id="loveCat">💕 0</div>
+      </div>
+      <div class="pet-box">
+        <canvas id="petLandDog" width="44" height="32" title="点我撸狗！"></canvas>
+        <div class="pet-name">柴犬·旺财</div>
+        <div class="pet-love" id="loveDog">💕 0</div>
+      </div>
+      <div class="pet-box pet-box-more">
+        <div style="font-size:40px;">🎮</div>
+        <a href="petgame.html" class="mc-btn green" style="text-decoration:none;">▶ 玩「猫狗喂食记」</a>
+      </div>
+      <div class="pet-box lucky-box" id="luckyBox" title="点我开箱！">
+        <span class="chest">🎁</span>
+        <div class="pet-name">神秘宝箱</div>
+        <div class="cd" id="luckyInfo">已开 0 次 · 随时能开</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="games" style="margin-top:50px;">
+    <h2 class="center" style="font-size:24px; color:var(--mc-gold); text-shadow:3px 3px 0 #000; margin-bottom:10px;">
+      🎮 游戏大厅
+    </h2>
+    <p class="subtitle">选择一款游戏开始你的冒险</p>
+
+    <div class="daily-board" id="dailyBoard">
+      <div class="daily-panel">
+        <h3>🎁 今日推荐 <span style="font-size:9px;color:#888;font-weight:normal;">每日更新</span></h3>
+        <a class="daily-pick" id="dailyPick" href="#">
+          <div class="dp-thumb" id="dpThumb" style="background:#ddd">🎮</div>
+          <div class="dp-info">
+            <div class="dp-name" id="dpName">加载中…</div>
+            <div class="dp-cat" id="dpCat"></div>
+            <div class="dp-desc" id="dpDesc"></div>
+          </div>
+          <div class="dp-go">▶ 玩</div>
+        </a>
+        <div style="margin-top:16px;">
+          <h3 style="font-size:11px;margin-bottom:8px;">🕒 最近玩过</h3>
+          <div class="recent-bar" id="recentBar"><span class="recent-empty">还没有记录，快去玩一个吧！</span></div>
+        </div>
+      </div>
+      <div class="daily-panel" style="display:flex;flex-direction:column;justify-content:space-between;">
+        <div>
+          <h3>🎲 随机一个</h3>
+          <p style="font-family:'VT323',monospace;font-size:18px;color:#333;margin-bottom:12px;">不知道玩什么？让命运决定！</p>
+        </div>
+        <button class="rand-btn" id="randBtn">🎲 给我来一个！</button>
+        <div style="margin-top:14px;">
+          <h3 style="font-size:11px;margin-bottom:8px;">📢 最近更新</h3>
+          <ul class="update-list" id="updateList"></ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="filter-bar">
+      <input type="text" id="gameSearch" class="search-box" placeholder="🔍 搜索游戏名..." autocomplete="off">
+      <div class="cat-bar" id="catBar">
+        <button class="cat-btn active" data-cat="全部">全部 <span class="cat-cnt" id="cnt-全部">41</span></button>
+        <button class="cat-btn" data-cat="数学思维">🧮 数学思维 <span class="cat-cnt" id="cnt-数学思维">7</span></button>
+        <button class="cat-btn" data-cat="文字语言">🔤 文字语言 <span class="cat-cnt" id="cnt-文字语言">6</span></button>
+        <button class="cat-btn" data-cat="记忆反应">🧠 记忆反应 <span class="cat-cnt" id="cnt-记忆反应">7</span></button>
+        <button class="cat-btn" data-cat="逻辑推理">🧩 逻辑推理 <span class="cat-cnt" id="cnt-逻辑推理">12</span></button>
+        <button class="cat-btn" data-cat="音乐节奏">🎵 音乐节奏 <span class="cat-cnt" id="cnt-音乐节奏">4</span></button>
+        <button class="cat-btn" data-cat="棋类策略">♟️ 棋类策略 <span class="cat-cnt" id="cnt-棋类策略">3</span></button>
+        <button class="cat-btn" data-cat="创造编程">💡 创造编程 <span class="cat-cnt" id="cnt-创造编程">2</span></button>
+      </div>
+    </div>
+    <p class="center" id="filterInfo" style="color:#fff;text-shadow:2px 2px 0 #000;font-size:14px;margin:8px 0 0;">显示全部 41 个学习游戏</p>
+
+    <div class="game-grid" id="gameGrid">
+      <a href="math.html" class="game-card" data-cat="数学思维">
+        <span class="play-tag" style="background:var(--mc-diamond);">NEW</span>
+        <div class="thumb" style="background:linear-gradient(135deg,#ff9800,#e65100);">🧮</div>
+        <div class="info">
+          <h3>算术挑战</h3>
+          <p>限时心算！加减乘除递进难度，带数字键盘，连对升级，越快越准越高分。</p>
+        </div>
+      </a>
+
+      <a href="24points.html" class="game-card" data-cat="数学思维">
+        <span class="play-tag" style="background:var(--mc-diamond);">NEW</span>
+        <div class="thumb" style="background:linear-gradient(135deg,#4caf50,#1b5e20);">🃏</div>
+        <div class="info"><h3>算24点</h3><p>四张牌加减乘除算出24！点牌选运算符，保证有解，跳过/计时挑战。</p></div>
+      </a>
+
+      <a href="2048.html" class="game-card" data-cat="数学思维">
+        <span class="play-tag" style="background:var(--mc-diamond);">NEW</span>
+        <div class="thumb" style="background:linear-gradient(135deg,#ffd700,#ff9800);">🔢</div>
+        <div class="info">
+          <h3>2048</h3>
+          <p>经典数字合并！滑动方块让相同数字相加，凑出 2048。Minecraft 配色，手机可滑动。</p>
+        </div>
+      </a>
+
+      <a href="guess.html" class="game-card" data-cat="数学思维">
+        <span class="play-tag" style="background:var(--mc-diamond);">NEW</span>
+        <div class="thumb" style="background:linear-gradient(135deg,#00838f,#004d40);">⚓</div>
+        <div class="info">
+          <h3>猜数字</h3>
+          <p>猜 1-100 的数字，提示大了/小了，自动缩小范围。挑战最少次数猜中！</p>
+        </div>
+      </a>
+
+      <a href="sudoku.html" class="game-card" data-cat="数学思维">
+        <span class="play-tag" style="background:var(--mc-diamond);">NEW</span>
+        <div class="thumb" style="background:linear-gradient(135deg,#37474f,#263238);">🧩</div>
+        <div class="info">
+          <h3>数独</h3>
+          <p>经典 9×9 数独！程序生成三档难度，错误提示，同行同列同宫高亮，自动校验。</p>
+        </div>
+      </a>
+
+      <a href="thermometer.html" class="game-card" data-cat="数学思维">
+        <span class="play-tag" style="background:var(--mc-diamond);">NEW</span>
+        <div class="thumb" style="background:linear-gradient(135deg,#2196f3,#e53935);">🌡️</div>
+        <div class="info"><h3>温度计猜数</h3><p>猜数字，温度计显示冷热！越红越接近，自动缩范围，最少次数猜中。</p></div>
+      </a>
+
+      <a href="sorting.html" class="game-card" data-cat="数学思维">
+        <span class="play-tag" style="background:var(--mc-diamond);">NEW</span>
+        <div class="thumb" style="background:linear-gradient(135deg,#7e57c2,#512da8);">🧺</div>
+        <div class="info"><h3>归类大师</h3><p>物品闪电归类！动物/水果/交通/天空等8大类，点对分类攒连击，3条命限时挑战。</p></div>
+      </a>
+
+      <a href="practice.html" class="game-card" data-cat="文字语言">
+        <span class="play-tag" style="background:var(--mc-grass);">入门</span>
+        <div class="thumb typing">⌨️</div>
+        <div class="info">
+          <h3>打字练习</h3>
+          <p>新手友好！虚拟键盘高亮提示下一个键，指法颜色分区，无时间压力。从主键位慢慢练到单词和句子。</p>
+        </div>
+      </a>
+
+      <a href="typing.html" class="game-card" data-cat="文字语言">
+        <span class="play-tag">PLAY</span>
+        <div class="thumb typing">⌨️</div>
+        <div class="info">
+          <h3>打字大作战</h3>
+          <p>单词从天而降！快速输入消灭它们，别让它们砸到地面。速度越来越快，挑战你的手速。</p>
+        </div>
+      </a>
+
+      <a href="hangman.html" class="game-card" data-cat="文字语言"><span class="play-tag" style="background:var(--mc-diamond);">NEW</span><div class="thumb" style="background:linear-gradient(135deg,#1565c0,#ffd700)">🔤</div><div class="info"><h3>猜单词</h3><p>看中文提示猜英文单词，6次猜错就game over，连胜加分，关卡递进。</p></div></a>
+
+      <a href="anagram.html" class="game-card" data-cat="文字语言"><span class="play-tag" style="background:var(--mc-diamond);">NEW</span><div class="thumb" style="background:linear-gradient(135deg,#ffb300,#5d4037)">🔤</div><div class="info"><h3>字母重组</h3><p>把打乱字母拼回正确单词！限时挑战，越快分越高，提示/重排道具。</p></div></a>
+
+      <a href="wordsearch.html" class="game-card" data-cat="文字语言">
+        <span class="play-tag" style="background:var(--mc-diamond);">NEW</span>
+        <div class="thumb" style="background:linear-gradient(135deg,#00838f,#004d40);">🔍</div>
+        <div class="info">
+          <h3>单词搜索</h3>
+          <p>字母网格里圈出隐藏单词！拖动选字母，横竖斜八方向，三档难度。</p>
+        </div>
+      </a>
+
+      <a href="linkup.html" class="game-card" data-cat="文字语言">
+        <span class="play-tag" style="background:var(--mc-diamond);">NEW</span>
+        <div class="thumb" style="background:linear-gradient(135deg,#6a1b9a,#4a148c);">🀄</div>
+        <div class="info">
+          <h3>连连看</h3>
+          <p>连接相同图案消除，路径最多 2 个拐弯。提示、洗牌道具，卡住可自救。</p>
+        </div>
+      </a>
+
+      <a href="memory.html" class="game-card" data-cat="记忆反应">
+        <span class="play-tag" style="background:var(--mc-diamond);">NEW</span>
+        <div class="thumb" style="background:linear-gradient(135deg,#9c27b0,#4a148c);">🃏</div>
+        <div class="info">
+          <h3>记忆翻牌</h3>
+          <p>翻开方块找出相同图案配对。三档难度（4×3/4×4/6×4），3D 翻转动画，记录最少步数。</p>
+        </div>
+      </a>
+
+      <a href="memory-evo.html" class="game-card" data-cat="记忆反应"><span class="play-tag" style="background:#7c4dff;">🧬进化</span><div class="thumb" style="background:linear-gradient(135deg,#3a2a55,#ffd700)">🃏</div><div class="info"><h3>记忆翻牌 · 进化版</h3><p>关卡制翻牌！🃏万能牌配任意/💣炸弹扣时间/🕐时钟加时间，偷看+洗牌道具，连击叠倍率，通关按剩余时间评⭐星级。</p></div></a>
+
+      <a href="simonsays.html" class="game-card" data-cat="记忆反应"><span class="play-tag" style="background:#e53935;">HOT</span><div class="thumb" style="background:linear-gradient(135deg,#e53935,#43a047,#fdd835,#1976d2)">🎵</div><div class="info"><h3>记忆节奏</h3><p>看四色灯亮顺序复现！每关+1，越打越长，考验你的记忆力和节奏感。</p></div></a>
+
+      <a href="say.html" class="game-card" data-cat="记忆反应"><span class="play-tag" style="background:var(--mc-diamond);">NEW</span><div class="thumb" style="background:linear-gradient(135deg,#43a047,#fdd835,#1e88e5)">🧠</div><div class="info"><h3>记忆大师</h3><p>Simon Says经典记忆！4色亮灯按顺序复现，每关多一个，节奏越来越快。每个颜色有不同音调，挑战最长记忆链。</p></div></a>
+
+      <a href="reaction.html" class="game-card" data-cat="记忆反应">
+        <span class="play-tag" style="background:var(--mc-diamond);">NEW</span>
+        <div class="thumb" style="background:linear-gradient(135deg,#2196f3,#0d47a1);">⚡</div>
+        <div class="info">
+          <h3>反应测试</h3>
+          <p>测你的反应速度！红屏等变绿瞬间点击，记录平均和最快反应时间（毫秒）。</p>
+        </div>
+      </a>
+
+      <a href="whackmole.html" class="game-card" data-cat="记忆反应"><span class="play-tag" style="background:#e53935;">HOT</span><div class="thumb" style="background:linear-gradient(135deg,#8d5524,#5d3a1a)">🔨</div><div class="info"><h3>打地鼠</h3><p>地鼠冒头就敲！普通鼠+10/金鼠+30/炸弹鼠-20，连击加分，60秒挑战。</p></div></a>
+
+      <a href="spotdiff.html" class="game-card" data-cat="记忆反应">
+        <span class="play-tag" style="background:var(--mc-diamond);">NEW</span>
+        <div class="thumb" style="background:linear-gradient(135deg,#7c4dff,#311b92);">🔎</div>
+        <div class="info">
+          <h3>找不同</h3>
+          <p>两幅像素图找差异！颜色/大小/消失三种差异，点击标记，3/5/7 处难度。</p>
+        </div>
+      </a>
+
+      <a href="sokoban.html" class="game-card" data-cat="逻辑推理">
+        <span class="play-tag" style="background:var(--mc-diamond);">NEW</span>
+        <div class="thumb" style="background:linear-gradient(135deg,#8b5a2b,#3d2817);">🚜</div>
+        <div class="info">
+          <h3>推箱子</h3>
+          <p>经典 Sokoban！把所有箱子推到目标点，6 个关卡，支持撤销。手机可滑动操作。</p>
+        </div>
+      </a>
+
+      <a href="maze.html" class="game-card" data-cat="逻辑推理"><span class="play-tag" style="background:var(--mc-diamond);">NEW</span><div class="thumb" style="background:linear-gradient(135deg,#1a1a2e,#5d3a1a)">🌀</div><div class="info"><h3>迷宫探险</h3><p>DFS生成随机迷宫，方向键移动找金色出口，关卡越深迷宫越大，记录最少步数。</p></div></a>
+
+      <a href="hanoi.html" class="game-card" data-cat="逻辑推理"><span class="play-tag" style="background:var(--mc-diamond);">NEW</span><div class="thumb" style="background:linear-gradient(135deg,#9c27b0,#ffd700)">🗼</div><div class="info"><h3>汉诺塔</h3><p>经典递归谜题！把圆盘从大到小移到目标柱，大盘不能压小盘，最少步数。</p></div></a>
+
+      <a href="lights.html" class="game-card" data-cat="逻辑推理"><span class="play-tag" style="background:var(--mc-diamond);">NEW</span><div class="thumb" style="background:linear-gradient(135deg,#1a1a2e,#ffd700)">💡</div><div class="info"><h3>点灯关灯</h3><p>Lights Out益智！点一格翻该格+相邻4格，全部熄灯通关，关卡递增。</p></div></a>
+
+      <a href="slide.html" class="game-card" data-cat="逻辑推理">
+        <span class="play-tag" style="background:var(--mc-diamond);">NEW</span>
+        <div class="thumb" style="background:linear-gradient(135deg,#5fb53f,#1b5e20);">🔢</div>
+        <div class="info">
+          <h3>数字华容道</h3>
+          <p>滑动数字排好顺序！3×3/4×4/5×5 三档，记录最少步数和用时，保证可解。</p>
+        </div>
+      </a>
+
+      <a href="jigsaw.html" class="game-card" data-cat="逻辑推理">
+        <span class="play-tag" style="background:var(--mc-diamond);">NEW</span>
+        <div class="thumb" style="background:linear-gradient(135deg,#00838f,#004d40);">🧩</div>
+        <div class="info">
+          <h3>拼图</h3>
+          <p>滑动方块还原像素图案！3×3/4×4 难度，随机生成风景图，带参考图，记录最少步数。</p>
+        </div>
+      </a>
+
+      <a href="m-puzzle.html" class="game-card" data-cat="逻辑推理"><span class="play-tag" style="background:#e53935">马里奥</span><div class="thumb" style="background:linear-gradient(135deg,#5d3a1a,#b5651d)">🧩</div><div class="info"><h3>马里奥拼图</h3><p>3×3滑动拼图还原马里奥图案，记录最少步数。</p></div></a>
+
+      <a href="pipes.html" class="game-card" data-cat="逻辑推理">
+        <span class="play-tag" style="background:var(--mc-diamond);">NEW</span>
+        <div class="thumb" style="background:linear-gradient(135deg,#2196f3,#0d47a1);">⚓</div>
+        <div class="info"><h3>接水管</h3><p>旋转管道连通水源到终点！点击旋转，放水验证，关卡递增变大。</p></div>
+      </a>
+
+      <a href="sweeper.html" class="game-card" data-cat="逻辑推理">
+        <span class="play-tag" style="background:var(--mc-diamond);">NEW</span>
+        <div class="thumb" style="background:linear-gradient(135deg,#6a6a6a,#2a2a2a);">💣</div>
+        <div class="info">
+          <h3>苦力怕扫雷</h3>
+          <p>扫雷换上 Minecraft 皮肤！挖开方块寻找钻石矿物，用火把标记苦力怕，三种难度。</p>
+        </div>
+      </a>
+
+      <a href="balanceball.html" class="game-card" data-cat="逻辑推理"><span class="play-tag" style="background:#e53935;">HOT</span><div class="thumb" style="background:linear-gradient(135deg,#1a1a2e,#e53935)">🎱</div><div class="info"><h3>平衡球迷宫</h3><p>倾斜平台让球滚到★终点！躲洞和墙，收金币，10关，支持重力感应。</p></div></a>
+
+      <a href="dungeon1.html" class="game-card" data-cat="逻辑推理"><span class="play-tag" style="background:var(--mc-diamond);">NEW</span><div class="thumb" style="background:linear-gradient(135deg,#1a0a0a,#5d3a1a)">🏰</div><div class="info"><h3>地牢探险</h3><p>多门多钥匙迷宫！找钥匙开门探索地牢，躲怪物收集宝藏，层层深入。</p></div></a>
+
+      <a href="redstone.html" class="game-card" data-cat="逻辑推理">
+        <span class="play-tag" style="background:var(--mc-grass);">MC</span>
+        <div class="thumb" style="background:linear-gradient(135deg,#e53935,#b71c1c);">⚡</div>
+        <div class="info"><h3>红石电路</h3><p>铺设红石连接电源到所有灯！通电验证，关卡递增石头障碍，逻辑解谜。</p></div>
+      </a>
+
+      <a href="piano.html" class="game-card" data-cat="音乐节奏"><span class="play-tag" style="background:var(--mc-diamond);">NEW</span><div class="thumb" style="background:linear-gradient(135deg,#1a1a2e,#4dd0e1)">🎹</div><div class="info"><h3>像素钢琴</h3><p>键盘/点击弹钢琴！12键+和弦，录制回放，预设曲目，自动演奏。</p></div></a>
+
+      <a href="music.html" class="game-card" data-cat="音乐节奏"><span class="play-tag" style="background:var(--mc-diamond);">NEW</span><div class="thumb" style="background:linear-gradient(135deg,#9c27b0,#4dd0e1)">🎵</div><div class="info"><h3>音乐工作站</h3><p>像素音乐编辑器！6首预设歌曲（马里奥/塞尔达/俄罗斯等），自己编曲，导出JSON，拖文件导入。</p></div></a>
+
+      <a href="m-rhythm.html" class="game-card" data-cat="音乐节奏"><span class="play-tag" style="background:#e53935">马里奥</span><div class="thumb" style="background:linear-gradient(135deg,#1a0a2a,#e53935)">🎵</div><div class="info"><h3>马里奥节奏</h3><p>四轨节奏游戏，蘑菇金币落到线时按D F J K，PERFECT评级。</p></div></a>
+
+      <a href="rhythm.html" class="game-card" data-cat="音乐节奏">
+        <span class="play-tag" style="background:var(--mc-diamond);">NEW</span>
+        <div class="thumb" style="background:linear-gradient(135deg,#e91e63,#880e4f);">🎵</div>
+        <div class="info">
+          <h3>节奏点击</h3>
+          <p>四轨节奏游戏！D F J K 对应四条轨道，音符落到判定线按键，PERFECT/GOOD/OK 评级。</p>
+        </div>
+      </a>
+
+      <a href="reversi.html" class="game-card" data-cat="棋类策略"><span class="play-tag" style="background:var(--mc-diamond);">NEW</span><div class="thumb" style="background:linear-gradient(135deg,#1a1a1a,#fafafa)">⚫</div><div class="info"><h3>黑白棋</h3><p>奥赛罗/黑白棋！夹住对方棋子翻面，人机对战，角落最值钱，结束棋多者胜。</p></div></a>
+
+      <a href="checkers.html" class="game-card" data-cat="棋类策略"><span class="play-tag" style="background:var(--mc-diamond);">NEW</span><div class="thumb" style="background:linear-gradient(135deg,#8b5a2b,#1a1a1a)">🔲</div><div class="info"><h3>国际跳棋</h3><p>经典跳棋！斜走跳吃，到底变王可后退，强制吃子规则，人机对战。</p></div></a>
+
+      <a href="gomoku.html" class="game-card" data-cat="棋类策略">
+        <span class="play-tag" style="background:var(--mc-diamond);">NEW</span>
+        <div class="thumb" style="background:linear-gradient(135deg,#d4a373,#8b5a2b);">⚫</div>
+        <div class="info"><h3>五子棋</h3><p>人机对战五子棋！你执黑先手，AI 评估防守，五子连珠获胜，记录胜负。</p></div>
+      </a>
+
+      <a href="game-maker.html" class="game-card" data-cat="创造编程"><span class="play-tag" style="background:#ffd700;">工坊</span><div class="thumb" style="background:linear-gradient(135deg,#9c27b0,#ffd700)">🏭</div><div class="info"><h3>游戏制作工坊</h3><p>选智能体→选类型→设参数→等待生成→试玩→存仓库，AI辅助生成小游戏。</p></div></a>
+
+      <a href="pixel.html" class="game-card" data-cat="创造编程">
+        <span class="play-tag" style="background:var(--mc-diamond);">NEW</span>
+        <div class="thumb" style="background:linear-gradient(135deg,#e91e63,#ad1457);">🎨</div>
+        <div class="info">
+          <h3>像素画板</h3>
+          <p>16×16 像素创作画板！16 色调色盘 + 橡皮 + 填充工具，可保存为 PNG 图片。</p>
+        </div>
+      </a>
+
+
+  <section class="mc-panel-dark" style="margin-top:50px;">
+    <h2 style="color:var(--mc-diamond); font-size:16px; margin-bottom:18px;">🧱 留言墙 <span style="font-size:12px;color:#78909c;">· 每个人都能看到很久很久以前的留言</span></h2>
+    <div style="display:flex; gap:10px; margin-bottom:14px; flex-wrap:wrap;">
+      <input id="wallName" maxlength="12" placeholder="你的昵称" style="flex:1;min-width:110px;padding:10px 12px;background:#1c2f4a;border:2px solid #000;color:#fff;font-size:14px;">
+      <input id="wallText" maxlength="120" placeholder="写点什么留给后来的玩家..." style="flex:3;min-width:200px;padding:10px 12px;background:#1c2f4a;border:2px solid #000;color:#fff;font-size:14px;">
+      <button id="wallSend" class="mc-btn gold" style="padding:10px 20px;">✍️ 留言</button>
+    </div>
+    <div id="wallList" style="max-height:300px;overflow-y:auto;display:flex;flex-direction:column;gap:10px;"></div>
+  </section>
+
+  <section class="mc-panel-dark" style="margin-top:30px;">
+    <h2 style="color:var(--mc-diamond); font-size:16px; margin-bottom:18px;">📈 访客数据 <span style="font-size:12px;color:#78909c;">· 你的足迹都被悄悄记下啦</span></h2>
+    <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:16px;">
+      <div class="hud-item"><span class="label">累计访问</span><span id="vsCount">-</span></div>
+      <div class="hud-item"><span class="label">今日访问</span><span id="vsToday">-</span></div>
+      <div class="hud-item"><span class="label">首次到访</span><span id="vsFirst">-</span></div>
+      <div class="hud-item"><span class="label">累计游玩局数</span><span id="vsPlays">-</span></div>
+    </div>
+    <div style="margin-top:14px;">
+      <div style="color:#78909c;font-size:13px;margin-bottom:8px;">🏆 最常玩 TOP5</div>
+      <div id="vsTop" style="display:flex;flex-wrap:wrap;gap:8px;"></div>
+    </div>
+    <div style="margin-top:14px;">
+      <div style="color:#78909c;font-size:13px;margin-bottom:8px;">👣 最近的足迹</div>
+      <div id="vsLogs" style="font-size:12px;color:#b0bec5;line-height:1.9;"></div>
+    </div>
+  </section>
+
+  <section class="mc-panel-dark" style="margin-top:50px;">
+    <h2 style="color:var(--mc-diamond); font-size:16px; margin-bottom:18px;">📊 世界数据</h2>
+    <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:16px;">
+      <div class="hud-item"><span class="label">游戏数量</span>188</div>
+      <div class="hud-item"><span class="label">像素方块</span>∞</div>
+      <div class="hud-item"><span class="label">乐趣指数</span>100%</div>
+      <div class="hud-item"><span class="label">钻石</span>💎💎💎</div>
+    </div>
+  </section>
+
+  <footer class="center" style="margin-top:50px; padding:30px 0; color:white; text-shadow:2px 2px 0 #000;">
+    <p>© 2026 AoXuan · 用 ❤️ 和 ⛏ 搭建</p>
+    <p style="font-size:16px; margin-top:8px; opacity:0.8;">Made with HTML · CSS · Canvas · JavaScript</p>
+  </footer>
+</div>
+
+<div class="ground" style="position:fixed; bottom:0; left:0; right:0; z-index:0;"></div>
+<canvas id="fwCanvas"></canvas>
+<div id="catchChip" style="display:none;">🎯 捕捉 x0</div>
+
+<script src="sound.js?v=20260906"></script>
+<script src="mobile.js?v=20260906"></script>
+<script src="shared.js?v=20261129a"></script>
+<script>
+  // ===== 分类筛选 + 搜索 + 主题背景切换 =====
+  var currentCat = '全部';
+  var cards = document.querySelectorAll('.game-card');
+  var filterInfo = document.getElementById('filterInfo');
+
+  // 每个分类的主题：背景色 + 浮动方块皮肤(渐变) + emoji
+  var THEMES = {
+    '全部':      { blocks: [['#5fb53f','#3d8b2a'],['#8b5a2b','#6b4220'],['#7f7f7f','#555'],['#4dd0e1','#00838f'],['#ffd700','#b8860b']], emoji: '🎮' },
+    '马里奥':    { blocks: [['#e53935','#b71c1c'],['#ff9800','#e65100'],['#ffd700','#b8860b'],['#4caf50','#2e7d32'],['#2196f3','#1565c0']], emoji: '🍄' },
+    '我的世界':  { blocks: [['#5fb53f','#3d8b2a'],['#8b5a2b','#6b4220'],['#7f7f7f','#555'],['#4dd0e1','#00838f'],['#ffd700','#b8860b'],['#e53935','#b71c1c']], emoji: '⛏' },
+    '动作射击':  { blocks: [['#ff5722','#bf360c'],['#ff9800','#e65100'],['#e53935','#b71c1c'],['#ffd700','#b8860b'],['#1a1a2e','#000']], emoji: '💥' },
+    '益智逻辑':  { blocks: [['#9c27b0','#4a148c'],['#2196f3','#1565c0'],['#4caf50','#2e7d32'],['#ffd700','#b8860b'],['#e91e63','#880e4f']], emoji: '🧠' },
+    '经典街机':  { blocks: [['#4dd0e1','#00838f'],['#e53935','#b71c1c'],['#ffd700','#b8860b'],['#9c27b0','#4a148c'],['#4caf50','#2e7d32']], emoji: '👾' },
+    '博弈竞猜':  { blocks: [['#ffd700','#b8860b'],['#4caf50','#2e7d32'],['#e53935','#b71c1c'],['#1a1a2e','#000'],['#ff9800','#e65100']], emoji: '🎲' },
+    '策略对战':  { blocks: [['#2e7d32','#1b5e20'],['#8b5a2b','#6b4220'],['#7f7f7f','#555'],['#e53935','#b71c1c'],['#ffd700','#b8860b']], emoji: '♟' },
+    '创造休闲':  { blocks: [['#e91e63','#880e4f'],['#ff9800','#e65100'],['#ffd700','#b8860b'],['#4caf50','#2e7d32'],['#2196f3','#1565c0']], emoji: '🎨' },
+    '文字':      { blocks: [['#1565c0','#0d47a1'],['#4dd0e1','#00838f'],['#fff','#ccc'],['#ffd700','#b8860b'],['#9c27b0','#4a148c']], emoji: '⌨' },
+    '体育运动':  { blocks: [['#43a047','#2e7d32'],['#1565c0','#0d47a1'],['#ff9800','#e65100'],['#e53935','#b71c1c'],['#fff','#ccc']], emoji: '⚽' },
+    '赛车竞速':  { blocks: [['#263238','#000'],['#ff9800','#e65100'],['#ffd700','#b8860b'],['#e53935','#b71c1c'],['#4dd0e1','#00838f']], emoji: '🏁' }
+  };
+
+  function applyFilter() {
+    var search = document.getElementById('gameSearch').value.toLowerCase().trim();
+    var shown = 0;
+    cards.forEach(function(card) {
+      var cat = card.dataset.cat || '其他';
+      var name = (card.querySelector('h3') ? card.querySelector('h3').textContent : '') + ' ' + (card.querySelector('p') ? card.querySelector('p').textContent : '');
+      name = name.toLowerCase();
+      var catOk = (currentCat === '全部' || cat === currentCat);
+      var searchOk = (search === '' || name.indexOf(search) >= 0);
+      if (catOk && searchOk) { card.classList.remove('hidden'); shown++; }
+      else { card.classList.add('hidden'); }
+    });
+    var catLabel = currentCat === '全部' ? '全部' : currentCat;
+    filterInfo.textContent = '显示 ' + shown + ' 个游戏' + (search ? '（搜索：'+search+'）' : '') + (currentCat !== '全部' ? ' · 分类：'+currentCat : '');
+  }
+
+  // 切换主题：背景渐变 + 浮动方块皮肤
+  function switchTheme(cat) {
+    document.body.setAttribute('data-theme', cat);
+    var theme = THEMES[cat] || THEMES['全部'];
+    // 重新生成浮动方块
+    var container = document.querySelector('.floating-blocks');
+    if (!container) return;
+    container.innerHTML = '';
+    var skins = theme.blocks;
+    for (var i = 0; i < 16; i++) {
+      var b = document.createElement('div');
+      b.className = 'float-block';
+      var skin = skins[i % skins.length];
+      b.style.background = 'repeating-linear-gradient(90deg,' + skin[0] + ' 0,' + skin[0] + ' 8px,' + skin[1] + ' 8px,' + skin[1] + ' 16px)';
+      b.style.left = Math.random() * 100 + '%';
+      b.style.width = b.style.height = (24 + Math.random() * 32) + 'px';
+      var dur = 12 + Math.random() * 16;
+      b.style.animationDuration = dur + 's';
+      b.style.animationDelay = (-Math.random() * dur) + 's';
+      container.appendChild(b);
+    }
+    // 云朵（部分主题不显示云）
+    if (cat === '全部' || cat === '马里奥' || cat === '文字') {
+      for (var c = 0; c < 4; c++) {
+        var cloud = document.createElement('div');
+        cloud.className = 'cloud';
+        cloud.style.top = (5 + Math.random() * 40) + '%';
+        cloud.style.animationDuration = (30 + Math.random() * 30) + 's';
+        cloud.style.animationDelay = (-Math.random() * 40) + 's';
+        container.appendChild(cloud);
+      }
+    }
+  }
+
+  document.querySelectorAll('.cat-btn').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      // 再点一次已选中的分类 = 取消筛选回到全部
+      if (btn.classList.contains('active') && btn.dataset.cat !== '全部') {
+        btn.classList.remove('active');
+        var allBtn = document.querySelector('.cat-btn[data-cat="全部"]');
+        if (allBtn) allBtn.classList.add('active');
+        currentCat = '全部';
+        SFX.click(); switchTheme('全部'); applyFilter();
+        return;
+      }
+      document.querySelectorAll('.cat-btn').forEach(function(b) { b.classList.remove('active'); });
+      btn.classList.add('active');
+      currentCat = btn.dataset.cat;
+      SFX.click();
+      switchTheme(currentCat);
+      applyFilter();
+      // 精确反馈: 分类滚动到游戏大厅顶部
+      var hall = document.querySelector('.game-grid');
+      if (hall && currentCat !== '全部') hall.scrollIntoView({behavior:'smooth', block:'start'});
+    });
+  });
+
+  document.getElementById('gameSearch').addEventListener('input', applyFilter);
+
+  // 卡片直接显示（不延迟）
+  document.querySelectorAll('.game-card').forEach(function(card, i){
+    // 悬停音效
+    card.addEventListener('mouseenter', function(){ SFX.select(); });
+    card.addEventListener('click', function(){ SFX.click(); });
+    // 错落入场动画延迟
+    card.style.animationDelay = (i % 24 * 0.03) + 's';
+    // 注入分类小标
+    var info = card.querySelector('.info');
+    var cat = card.dataset.cat || '';
+    if (info && cat && !info.querySelector('.cat-tag')) {
+      var tag = document.createElement('span');
+      tag.className = 'cat-tag';
+      tag.textContent = cat;
+      info.appendChild(tag);
+    }
+  });
+  // 首次点击页面任意处开启背景音乐（浏览器策略）
+  var bgmStarted = false;
+  function tryStartBGM(){
+    if (bgmStarted || !AOXSound.isEnabled()) return;
+    bgmStarted = true;
+    AOXSound.startBGM('menu');
+  }
+  document.addEventListener('click', tryStartBGM);
+  document.addEventListener('keydown', tryStartBGM);
+  toast('欢迎来到 AoXuan 学习中心！📚');
+
+  // ===== 每日推荐 / 随机 / 最近玩过 / 更新列表 =====
+  // 游戏库: 从静态卡片构建 (修复 GAME_DB 未定义导致主页黑屏)
+  var GAME_DB = (typeof GAME_DB !== 'undefined' && GAME_DB && GAME_DB.length) ? GAME_DB
+    : Array.prototype.slice.call(document.querySelectorAll('.game-card')).map(function(a){
+        var h3 = a.querySelector('h3');
+        return { f: a.getAttribute('href'), n: h3 ? h3.textContent.trim() : '游戏', c: a.getAttribute('data-cat') || '游戏' };
+      });
+  // 游戏缩略图配置（emoji + 背景色），按文件名映射
+  var GAME_META = {
+    'pvz-fusion.html':   {icon:'🧬',bg:'linear-gradient(135deg,#4caf50,#ab47bc,#ffd700)',cat:'动作射击',desc:'植物融合版·每日新植物+专属技能'},
+    'basketball.html':   {icon:'🏀',bg:'linear-gradient(135deg,#1565c0,#fb8c00)',cat:'体育运动',desc:'拖动投篮，60秒挑战'},
+    'parkour.html':      {icon:'🏃',bg:'linear-gradient(135deg,#4dd0e1,#e53935)',cat:'赛车竞速',desc:'跳跃滑行跑酷'},
+    'drift.html':        {icon:'🏁',bg:'linear-gradient(135deg,#1b5e20,#e53935)',cat:'赛车竞速',desc:'椭圆赛道漂移过弯'},
+    'dressup.html':      {icon:'👘',bg:'linear-gradient(135deg,#ec407a,#ffd700)',cat:'创造休闲',desc:'像素小人换装'},
+    'm-bowser.html':     {icon:'🐲',bg:'linear-gradient(135deg,#1a0a0a,#e55300)',cat:'马里奥',desc:'库巴Boss三阶段决战'},
+    'hanoi.html':        {icon:'🗼',bg:'linear-gradient(135deg,#9c27b0,#ffd700)',cat:'益智逻辑',desc:'经典汉诺塔递归'},
+    'towerdef.html':     {icon:'🏯',bg:'linear-gradient(135deg,#2e7d32,#5d3a1a)',cat:'策略对战',desc:'塔防守护多波次'},
+    'snake.html':        {icon:'🐍',bg:'linear-gradient(135deg,#43a047,#1b5e20)',cat:'经典街机',desc:'贪吃蛇越长越快'},
+    '2048.html':         {icon:'🔢',bg:'linear-gradient(135deg,#fdd835,#ef6c00)',cat:'益智逻辑',desc:'2048数字合成'},
+    'tetris.html':       {icon:'🟦',bg:'linear-gradient(135deg,#1565c0,#00acc1)',cat:'经典街机',desc:'俄罗斯方块'},
+    'rhythm.html':       {icon:'🎵',bg:'linear-gradient(135deg,#9c27b0,#e91e63)',cat:'创造休闲',desc:'节奏音游'},
+    'simonsays.html':    {icon:'🎵',bg:'linear-gradient(135deg,#e53935,#43a047,#fdd835,#1976d2)',cat:'益智逻辑',desc:'四色记忆节奏，越打越长'},
+    'whackmole.html':    {icon:'🔨',bg:'linear-gradient(135deg,#8d5524,#5d3a1a)',cat:'经典街机',desc:'打地鼠60秒，金鼠+30连击'},
+    'balanceball.html':  {icon:'🎱',bg:'linear-gradient(135deg,#1a1a2e,#e53935)',cat:'益智逻辑',desc:'平衡球迷宫10关，重力感应'},
+    'fortress.html':     {icon:'🏰',bg:'linear-gradient(135deg,#fb8c00,#9c27b0)',cat:'动作射击',desc:'5v5堡垒大战，夺奖杯+程序化BGM'},
+    'petgame.html':      {icon:'🐱',bg:'linear-gradient(135deg,#f5a340,#8d5524)',cat:'创造休闲',desc:'接美食喂猫喂狗，小心炸弹'},
+    'suika.html':        {icon:'🍉',bg:'linear-gradient(135deg,#81c784,#ffb74d)',cat:'益智逻辑',desc:'合成大西瓜，双色水果链'},
+    'dino.html':         {icon:'🦖',bg:'linear-gradient(135deg,#f7f7f7,#bdbdbd)',cat:'经典街机',desc:'断网恐龙跑酷，双人+AI幽灵'},
+     'faker-mart.html':{icon:'🛒',bg:'linear-gradient(135deg,#2f7a3f,#0e1622)',cat:'动作射击',desc:'伪人超市·实体围攻·帝君陷阱·伟人三军'},
+     'weiren/index.html':{icon:'🏪',bg:'linear-gradient(135deg,#14351c,#050706)',cat:'益智逻辑',desc:'伪人甄别商店·夜市111件·十天多结局'},
+     'scope-paint.html':{icon:'🎨',bg:'linear-gradient(135deg,#3ddc6a,#08130a)',cat:'创造休闲',desc:'画你的专属瞄准镜'},
+     'sniper.html':     {icon:'🎯',bg:'linear-gradient(135deg,#3b6fd4,#0a1428)',cat:'动作射击',desc:'伪3D狙击对决，双枪位+买弹+巧克力'},
+
+    'starfall.html':     {icon:'🌌',bg:'linear-gradient(135deg,#020108,#1a237e)',cat:'动作射击',desc:'星穹弹幕·视差星空+Boss战'},
+    'fisheat.html':      {icon:'🐟',bg:'linear-gradient(135deg,#0d47a1,#4dd0e1)',cat:'动作射击',desc:'大鱼吃小鱼，敌AI抢食追杀'},
+    'neonsnake.html':    {icon:'🌈',bg:'linear-gradient(135deg,#08031a,#2a0a5e)',cat:'经典街机',desc:'霓虹双蛇，发光拖尾对战'},
+    'ludo.html':         {icon:'✈️',bg:'linear-gradient(135deg,#f5e9d0,#ffb74d)',cat:'博弈竞猜',desc:'飞行棋，掷6起飞撞机回家'},
+    'snakes.html':       {icon:'🐍',bg:'linear-gradient(135deg,#43a047,#2e7d32)',cat:'博弈竞猜',desc:'蛇梯棋，爬梯滑蛇精确到100'},
+    'troll.html':        {icon:'😤',bg:'linear-gradient(135deg,#1c1c2e,#444)',cat:'经典街机',desc:'永远差一点，整蛊通关心态大师'},
+    'starfarm/index.html':{icon:'🚜',bg:'linear-gradient(135deg,#5fb53f,#8d5524,#4dd0e1)',cat:'我的世界',desc:'星露谷式种田RPG·四季/矿洞打怪/钓鱼/商店'},
+    'sorting.html':      {icon:'🧺',bg:'linear-gradient(135deg,#7e57c2,#512da8)',cat:'益智逻辑',desc:'归类大师·8大类目闪电分类连击挑战'}
+  };
+  // 默认 meta（不在映射里的）
+  function metaFor(file){
+    if(GAME_META[file]) return GAME_META[file];
+    return {icon:'🎮',bg:'linear-gradient(135deg,#5fb53f,#1565c0)',cat:'游戏',desc:'精彩小游戏'};
+  }
+  // 按日期选每日推荐
+  function todaySeedN(){ var d=new Date(); return d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate(); }
+  function renderDailyPick(){
+    var list=GAME_DB.length?GAME_DB:[{f:'snake.html',n:'贪吃蛇',c:'经典街机'}];
+    var pick=list[todaySeedN()%list.length];
+    var m=metaFor(pick.f);
+    var dp=document.getElementById('dailyPick');
+    dp.href=pick.f;
+    document.getElementById('dpThumb').style.background=m.bg;
+    document.getElementById('dpThumb').textContent=m.icon;
+    document.getElementById('dpName').textContent=pick.n;
+    document.getElementById('dpCat').textContent='📂 '+pick.c;
+    document.getElementById('dpDesc').textContent=m.desc;
+  }
+  // 随机一个
+  document.getElementById('randBtn').addEventListener('click',function(){
+    SFX.coin();
+    var pick=GAME_DB[Math.floor(Math.random()*GAME_DB.length)];
+    toast('🎲 命运指引你 → '+pick.n+'！');
+    setTimeout(function(){ location.href=pick.f; },800);
+  });
+  // 最近玩过（localStorage）
+  function recordRecent(file,name){
+    try{
+      var arr=JSON.parse(localStorage.getItem('aox_recent_study')||'[]');
+      arr=arr.filter(function(x){return x.f!==file;});
+      arr.unshift({f:file,n:name,t:Date.now()});
+      arr=arr.slice(0,8);
+      localStorage.setItem('aox_recent_study',JSON.stringify(arr));
+    }catch(e){}
+  }
+  function renderRecent(){
+    var bar=document.getElementById('recentBar');
+    try{
+      var arr=JSON.parse(localStorage.getItem('aox_recent_study')||'[]');
+      if(!arr.length){ bar.innerHTML='<span class="recent-empty">还没有记录，快去玩一个吧！</span>'; return; }
+      bar.innerHTML='';
+      arr.forEach(function(r){
+        var m=metaFor(r.f);
+        var a=document.createElement('a'); a.className='recent-chip'; a.href=r.f;
+        a.innerHTML='<span class="rc-icon">'+m.icon+'</span>'+r.n;
+        bar.appendChild(a);
+      });
+    }catch(e){ bar.innerHTML='<span class="recent-empty">记录读取失败</span>'; }
+  }
+  // 点击卡片时记录
+  document.querySelectorAll('.game-card').forEach(function(card){
+    var href=card.getAttribute('href');
+    var name=card.querySelector('h3')?card.querySelector('h3').textContent:'游戏';
+    card.addEventListener('click',function(){ recordRecent(href,name); });
+  });
+  // 更新列表
+  var UPDATES=[
+    {date:'11-29',text:'📚 学习中心上线：从游戏大厅精选41个学习游戏，数学/文字/记忆/逻辑/音乐/棋类/创造七大分类',isNew:true},
+    {date:'11-29',text:'🏠 入口门户新增学习通道+游戏大厅顶栏新增返回键',isNew:true},
+    {date:'11-07',text:'🧺新增归类大师：动物/水果/交通等8大类闪电分类，连击越高分越多',isNew:false},
+    {date:'10-29',text:'🗼新增汉诺塔+点灯关灯，经典逻辑谜题锻炼推理力',isNew:false},
+    {date:'09-20',text:'🔤新增猜单词/字母重组，背单词也能玩游戏',isNew:false}
+  ];
+  function renderUpdates(){
+    var ul=document.getElementById('updateList'); ul.innerHTML='';
+    UPDATES.forEach(function(u){
+      var li=document.createElement('li');
+      li.innerHTML='<span class="u-date">'+u.date+'</span>'+(u.isNew?'<span class="u-new">NEW</span>':'')+'<span>'+u.text+'</span>';
+      ul.appendChild(li);
+    });
+  }
+  renderDailyPick(); renderRecent(); renderUpdates();
+
+  // ===== 留言墙 + 访客数据 =====
+  function renderWall(){
+    var list=document.getElementById('wallList'); if(!list)return;
+    var posts=Site.wallList();
+    list.innerHTML=posts.map(function(p){
+      return '<div style="background:#16304f88;border:2px solid #000;border-radius:8px;padding:10px 14px;display:flex;gap:10px;align-items:flex-start;">'+
+        '<div style="font-size:22px;line-height:1.2;">👤</div>'+
+        '<div style="flex:1;"><div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;">'+
+        '<b style="color:#4dd0e1;font-size:13px;">'+String(p.n).replace(/[<>&]/g,'')+'</b>'+
+        '<span style="color:#607d8b;font-size:11px;">'+String(p.d).replace(/[<>&]/g,'')+'</span></div>'+
+        '<div style="color:#cfd8dc;font-size:13px;margin-top:4px;line-height:1.6;">'+String(p.t).replace(/[<>&]/g,'')+'</div></div></div>';
+    }).join('');
+    list.scrollTop=0;
+  }
+  function renderVisit(){
+    if(!document.getElementById('vsCount'))return;
+    var s=Site.visitStats();
+    document.getElementById('vsCount').textContent=s.v.count+' 次';
+    document.getElementById('vsToday').textContent=s.today+' 次';
+    document.getElementById('vsFirst').textContent=new Date(s.v.first).toLocaleDateString('zh-CN');
+    document.getElementById('vsPlays').textContent=s.totalPlays+' 局';
+    document.getElementById('vsTop').innerHTML=s.top.map(function(t,i){
+      return '<span style="background:#1c2f4a;border:2px solid #000;border-radius:20px;padding:5px 12px;color:#ffd700;font-size:12px;">'+['🥇','🥈','🥉','4️⃣','5️⃣'][i]+' '+t.g+' ×'+t.n+'</span>';
+    }).join('')||'<span style="color:#546e7a;font-size:12px;">快去玩第一个游戏吧!</span>';
+    document.getElementById('vsLogs').innerHTML=s.v.logs.slice(0,8).map(function(l){
+      return '· '+new Date(l.t).toLocaleString('zh-CN',{month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'})+' 打开了 <b style="color:#90caf9">'+l.path+'</b>';
+    }).join('<br>')||'暂无足迹';
+  }
+  var wallSend=document.getElementById('wallSend');
+  if(wallSend)wallSend.onclick=function(){
+    var n=document.getElementById('wallName').value, t=document.getElementById('wallText').value;
+    if(!t.trim()){SFX.error();return;}
+    if(Site.wallPost(n,t)){SFX.win();document.getElementById('wallText').value='';renderWall();}
+  };
+  var wallText=document.getElementById('wallText');
+  if(wallText)wallText.addEventListener('keydown',function(e){ if(e.key==='Enter')wallSend.click(); });
+  renderWall(); renderVisit();
+</script>
+<script>
+// ===== 封面像素小人 + 猫狗伙伴（小人绘制与《像素冒险》mario.html 的 drawPlayer 完全一致）=====
+(function(){
+  function blk(c,x,y,w,h,color){
+    c.fillStyle=color; c.fillRect(x,y,w,h);
+    c.fillStyle='rgba(255,255,255,0.25)'; c.fillRect(x,y,w,3); c.fillRect(x,y,3,h);
+    c.fillStyle='rgba(0,0,0,0.3)'; c.fillRect(x,y+h-3,w,3); c.fillRect(x+w-3,y,3,h);
+  }
+  // 像素冒险主角：绿色上衣史蒂夫，蓝色裤腿，面向右
+  function drawHero(c,t){
+    var bob=Math.sin(t)*1.5;
+    var leg=Math.sin(t)*3;
+    c.clearRect(0,0,24,34);
+    blk(c,2,10+bob,20,18,'#3d8b2a');            // 身体
+    blk(c,4,0+bob,16,14,'#f0c8a0');             // 头
+    blk(c,4,0+bob,16,4,'#4a2c12');              // 头发
+    c.fillStyle='#fff'; c.fillRect(12,6+bob,3,3);      // 眼白
+    c.fillStyle='#000'; c.fillRect(13,7+bob,1,2);      // 瞳孔
+    blk(c,4,28+Math.max(0,leg),6,6,'#1565c0');  // 左腿
+    blk(c,14,28+Math.max(0,-leg),6,6,'#1565c0');// 右腿
+    blk(c,0,12+bob,4,10,'#3d8b2a');             // 左手
+    blk(c,20,12+bob,4,10,'#3d8b2a');            // 右手
+  }
+  // 像素橘猫（坐姿，面朝右）
+  function drawCat(c,t,pet){
+    c.clearRect(0,0,44,32);
+    var wag=Math.sin(t*2.6)*2, blink=(Math.sin(t*0.7)>0.97);
+    var jump=pet?-3:0;
+    c.save(); c.translate(0,jump);
+    blk(c,4,18,4,8,'#d97f1e');                  // 尾根
+    blk(c,0,8+wag,4,12,'#f5a340');              // 尾巴（摇）
+    blk(c,8,16,18,11,'#f5a340');                // 身体
+    c.fillStyle='#d97f1e';                      // 背部条纹
+    c.fillRect(10,16,2,3); c.fillRect(14,16,2,3); c.fillRect(18,16,2,3);
+    blk(c,20,26,4,4,'#ffe0b2');                 // 前爪
+    blk(c,26,26,4,4,'#ffe0b2');
+    blk(c,20,4,16,13,'#f5a340');                // 头
+    blk(c,21,1,4,4,'#d97f1e');                  // 耳朵
+    blk(c,31,1,4,4,'#d97f1e');
+    c.fillStyle='#ff8fa3'; c.fillRect(22,2,2,2); c.fillRect(32,2,2,2);
+    if(blink){ c.fillStyle='#222'; c.fillRect(24,10,3,1); c.fillRect(30,10,3,1); }
+    else{ c.fillStyle='#222'; c.fillRect(24,8,2,3); c.fillRect(31,8,2,3); }
+    c.fillStyle='#ff8fa3'; c.fillRect(28,13,3,2);     // 鼻子
+    c.fillStyle='#222'; c.fillRect(28,15,1,1); c.fillRect(30,15,1,1);
+    c.restore();
+  }
+  // 像素小狗（棕色，面朝左，吐舌头摇尾巴）
+  function drawDog(c,t,pet){
+    c.clearRect(0,0,44,32);
+    var wag=Math.sin(t*3.2)*2, blink=(Math.sin(t*0.9)>0.96);
+    var jump=pet?-3:0;
+    c.save(); c.translate(0,jump);
+    blk(c,36,12+wag*0.6,4,6,'#8d5524');         // 尾巴（摇）
+    blk(c,38,6+wag,4,8,'#a0652f');
+    blk(c,18,14,18,10,'#8d5524');               // 身体
+    blk(c,20,24,3,7,'#8d5524'); blk(c,26,24,3,7,'#8d5524'); blk(c,32,24,3,7,'#8d5524'); // 腿
+    c.fillStyle='#d8a165'; c.fillRect(20,28,3,3); c.fillRect(26,28,3,3); c.fillRect(32,28,3,3);
+    blk(c,8,5,14,12,'#a0652f');                 // 头
+    blk(c,3,10,7,6,'#d8a165');                  // 吻部
+    c.fillStyle='#222'; c.fillRect(2,11,3,3);   // 鼻子
+    if(blink){ c.fillStyle='#222'; c.fillRect(13,10,3,1); }
+    else{ c.fillStyle='#222'; c.fillRect(14,8,2,3); }    // 眼睛
+    if(Math.sin(t*1.4)>-0.3){ c.fillStyle='#ff8fa3'; c.fillRect(5,16,2,4); } // 舌头
+    blk(c,17,3,5,8,'#6d4118');                  // 垂耳
+    blk(c,10,16,10,2,'#e53935');                // 项圈
+    c.fillStyle='#ffd700'; c.fillRect(14,17,2,2);
+    c.restore();
+  }
+  var hero=document.getElementById('heroChar');
+  var cat=document.getElementById('palCat');
+  var dog=document.getElementById('palDog');
+  if(!hero||!cat||!dog) return;
+  var hc=hero.getContext('2d'), cc=cat.getContext('2d'), dc=dog.getContext('2d');
+  var t0=Date.now(), petUntil={cat:0,dog:0};
+  function loop(){
+    var t=(Date.now()-t0)/1000;
+    drawHero(hc,t);
+    drawCat(cc,t,Date.now()<petUntil.cat);
+    drawDog(dc,t,Date.now()<petUntil.dog);
+    requestAnimationFrame(loop);
+  }
+  loop();
+  // 点一点会有反应
+  cat.addEventListener('click',function(){ petUntil.cat=Date.now()+600; SFX.select(); toast('喵～ 🐱'); });
+  dog.addEventListener('click',function(){ petUntil.dog=Date.now()+600; SFX.select(); toast('汪！🐶'); });
+  window.__drawPetCat=drawCat; window.__drawPetDog=drawDog; // 供宠物乐园复用
+
+  // ===== 宠物乐园：撸猫撸狗 =====
+  var pc=document.getElementById('petLandCat'), pd=document.getElementById('petLandDog');
+  if(pc&&pd&&window.__drawPetCat){
+    var pcc=pc.getContext('2d'), pdc=pd.getContext('2d');
+    var love={
+      cat:parseInt(localStorage.getItem('aox_love_cat')||'0',10),
+      dog:parseInt(localStorage.getItem('aox_love_dog')||'0',10)
+    };
+    function renderLove(){
+      document.getElementById('loveCat').textContent='💕 '+love.cat;
+      document.getElementById('loveDog').textContent='💕 '+love.dog;
+    }
+    renderLove();
+    var sparkles=[];
+    [pc,pd].forEach(function(cv){
+      cv.addEventListener('click',function(e){
+        var isCat=(cv===pc);
+        love[isCat?'cat':'dog']++;
+        localStorage.setItem(isCat?'aox_love_cat':'aox_love_dog',love[isCat?'cat':'dog']);
+        renderLove();
+        petUntil[isCat?'cat':'dog']=Date.now()+600;
+        SFX.gem();
+        var r=cv.getBoundingClientRect();
+        sparkles.push({cv:cv,x:(e.clientX-r.left)*(44/r.width),y:(e.clientY-r.top)*(32/r.height),vy:-0.6,life:36,emoji:['❤','💕','✨','💗'][Math.floor(Math.random()*4)]});
+        if(love[isCat?'cat':'dog']%10===0)toast(isCat?'咪咪对你的好感度爆棚！🐱💫':'旺财开心得转圈圈！🐶💫');
+      });
+    });
+    (function petLoop(){
+      drawCat(pcc,(Date.now()-t0)/1000,Date.now()<petUntil.cat);
+      drawDog(pdc,(Date.now()-t0)/1000,Date.now()<petUntil.dog);
+      for(var i=sparkles.length-1;i>=0;i--){
+        var s=sparkles[i], c2=(s.cv===pc?pcc:pdc);
+        s.y+=s.vy; s.life--;
+        c2.font='10px serif'; c2.fillText(s.emoji,s.x,s.y);
+        if(s.life<=0)sparkles.splice(i,1);
+      }
+      requestAnimationFrame(petLoop);
+    })();
+  }
+})();
+</script>
+<script>
+// ===== 首页小互动：双击烟花 / 乱入小动物捕捉 / 幸运宝箱 =====
+(function(){
+  // ---- 1. 像素烟花：双击页面任意处绽放 ----
+  var fc=document.getElementById('fwCanvas');
+  if(fc){
+    var fx=fc.getContext('2d'),fps=[];
+    function rs(){fc.width=innerWidth;fc.height=innerHeight;}
+    rs();addEventListener('resize',rs);
+    var PAL=[['#ffd700','#ff9800','#fff176'],['#4dd0e1','#80deea','#ffffff'],['#e91e63','#f48fb1','#ffd700'],['#4caf50','#aed581','#ffffff'],['#9c27b0','#ce93d8','#4dd0e1']];
+    function burst(px,py){
+      var p=PAL[Math.floor(Math.random()*PAL.length)];
+      var n=36+Math.floor(Math.random()*18);
+      for(var i=0;i<n;i++){
+        var a=Math.random()*Math.PI*2,v=1.5+Math.random()*4.5;
+        fps.push({x:px,y:py,vx:Math.cos(a)*v,vy:Math.sin(a)*v,life:50+Math.random()*30,col:p[i%3],sz:2+Math.random()*3});
+      }
+      SFX.explode();
+    }
+    function fwLoop(){
+      fx.clearRect(0,0,fc.width,fc.height);
+      for(var i=fps.length-1;i>=0;i--){
+        var q=fps[i];
+        q.x+=q.vx;q.y+=q.vy;q.vy+=0.07;q.vx*=0.985;q.life--;
+        if(q.life<=0){fps.splice(i,1);continue;}
+        fx.globalAlpha=Math.min(1,q.life/30);
+        fx.fillStyle=q.col;
+        fx.fillRect(Math.round(q.x),Math.round(q.y),q.sz,q.sz); // 像素方块火花
+      }
+      fx.globalAlpha=1;
+      requestAnimationFrame(fwLoop);
+    }
+    fwLoop();
+    document.addEventListener('dblclick',function(e){
+      burst(e.clientX,e.clientY);
+      if(Math.random()<0.25)setTimeout(function(){burst(innerWidth*(0.2+Math.random()*0.6),innerHeight*(0.15+Math.random()*0.4));},280);
+    });
+  }
+
+  // ---- 2. 乱入小动物：从屏幕跑过，点中捕捉计分 ----
+  var caught=parseInt(localStorage.getItem('aox_catch')||'0',10);
+  var chip=document.getElementById('catchChip');
+  function updChip(){chip.style.display=caught>0?'block':'none';chip.textContent='🎯 捕捉 x'+caught;}
+  updChip();
+  var ANIMALS=['🐔','🐷','🐑','🐰','🦔','🦊','🐸'];
+  function spawnRunner(){
+    var rare=Math.random()<0.12;
+    var a=document.createElement('div');
+    a.className='runner-animal'+(rare?' rare':'');
+    a.textContent=rare?(Math.random()<0.5?'🐲':'✨🐤'):ANIMALS[Math.floor(Math.random()*ANIMALS.length)];
+    var fromLeft=Math.random()<0.5;
+    var y=innerHeight*(0.25+Math.random()*0.6);
+    var dur=4+Math.random()*4;
+    a.style.top=y+'px';
+    a.style.left=fromLeft?'-60px':'auto';
+    a.style.right=fromLeft?'auto':'-60px';
+    a.style.transition='transform 0.1s';
+    document.body.appendChild(a);
+    var t0=Date.now();
+    var anim=function(){
+      var p=Math.min(1,(Date.now()-t0)/(dur*1000));
+      var px=fromLeft?p*(innerWidth+120)-60:(1-p)*(innerWidth+120)-60;
+      a.style.left=px+'px';a.style.right='auto';
+      a.style.transform='translateY('+Math.sin(p*40)*8+'px) scaleX('+(fromLeft?1:-1)+')';
+      if(p<1&&!a._caught)requestAnimationFrame(anim);
+      else if(!a._caught)a.remove();
+    };
+    anim();
+    a.addEventListener('click',function(){
+      a._caught=true;a.classList.add('caught');
+      var pts=rare?5:1;
+      caught+=pts;
+      localStorage.setItem('aox_catch',caught);
+      updChip();
+      SFX.coin();
+      toast(rare?('🌟 稀有！'+a.textContent+' +'+pts+' 分'):('捕获 '+a.textContent+'！'));
+      setTimeout(function(){a.remove();},320);
+    });
+    setTimeout(spawnRunner,(12+Math.random()*26)*1000);
+  }
+  setTimeout(spawnRunner,6000);
+
+  // ---- 3. 幸运宝箱：点击开箱随机奖励，60秒冷却 ----
+  var box=document.getElementById('luckyBox');
+  if(box){
+    var opened=parseInt(localStorage.getItem('aox_lucky')||'0',10);
+    var cdUntil=parseInt(localStorage.getItem('aox_lucky_cd')||'0',10);
+    var REW=[
+      {i:'💰',t:'金币雨！',s:'coin'},{i:'💎',t:'大钻石！',s:'gem'},
+      {i:'❤️',t:'爱心满满',s:'gem'},{i:'🎉',t:'彩带庆祝',s:'clear'},
+      {i:'🍀',t:'幸运四叶草',s:'unlock'},{i:'💣',t:'吓一跳！是空的…',s:'hit'},
+      {i:'⭐',t:'闪亮之星',s:'gem'},{i:'🍫',t:'巧克力',s:'coin'}
+    ];
+    function info(){
+      var left=Math.ceil((cdUntil-Date.now())/1000);
+      document.getElementById('luckyInfo').textContent=left>0?('冷却中 '+left+'s'):('已开 '+opened+' 次 · 随时能开');
+    }
+    info();var cdTimer=setInterval(function(){info();if(Date.now()>=cdUntil)clearInterval(cdTimer);},1000);
+    box.addEventListener('click',function(){
+      if(Date.now()<cdUntil){SFX.error();toast('宝箱还在充能…');return;}
+      box.classList.remove('shaking');void box.offsetWidth;box.classList.add('shaking');
+      setTimeout(function(){
+        var r=REW[Math.floor(Math.random()*REW.length)];
+        opened++;localStorage.setItem('aox_lucky',opened);
+        cdUntil=Date.now()+60000;localStorage.setItem('aox_lucky_cd',cdUntil);
+        clearInterval(cdTimer);cdTimer=setInterval(function(){info();if(Date.now()>=cdUntil)clearInterval(cdTimer);},1000);
+        info();
+        var fly=document.createElement('span');
+        fly.className='reward';fly.textContent=r.i;
+        box.appendChild(fly);setTimeout(function(){fly.remove();},1200);
+        SFX[r.s]&&SFX[r.s]();
+        toast('🎁 开出 '+r.i+' '+r.t);
+      },420);
+    });
+  }
+})();
+</script>
+<div id="voidDescent" style="height:0;width:100%;"></div>
+<div id="secretHall" style="display:none;" class="container center">
+  <h1 class="title-3d" style="font-size:30px;">🔒 隐藏清单</h1>
+  <p class="subtitle">你把虚空走到了尽头…</p>
+  <div class="game-grid" id="secretGrid" style="margin-top:16px;"></div>
+  <p style="color:#7a8ca8;font-size:12px;margin-top:20px;">这里只有把伙伴养到满级的旅人才能抵达。</p>
+</div>
+<script>
+(function(){
+  function init(){
+    var v=document.getElementById('voidDescent'),h=document.getElementById('secretHall');
+    if(!v||!h)return;
+    var ok=false;
+    try{ok=!!(window.Site&&Site.petIsMax&&Site.petIsMax())||!!(window.Site&&Site.expLv&&Site.expLv().lv>=10);}catch(e){} // 宠物满级 或 Lv.10
+    if(!ok){if(v.parentNode)v.parentNode.removeChild(v);if(h.parentNode)h.parentNode.removeChild(h);return;} // 未满级: 密道不存在, 零提示
+    v.style.height='90000px';
+    h.style.display='';
+    var list=(window.Site&&Site.HIDDEN_GAMES)||[];
+    var s='';
+    list.forEach(function(g){
+      s+='<a href="'+g.f+'" class="game-card" data-cat="隐藏清单"><div class="thumb" style="background:linear-gradient(135deg,#2a1a4a,#0a1428);">'+g.i+'</div><div class="info"><h3>'+g.n+'</h3><p>深藏于虚空尽头的秘密游戏…</p></div></a>';
+    });
+    var gr=document.getElementById('secretGrid');
+    if(gr)gr.innerHTML=s;
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();
+</script>
+</body>
+</html>
