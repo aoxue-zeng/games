@@ -1352,3 +1352,26 @@
   if (document.readyState !== 'loading') { initSiteSystem(); }
   else document.addEventListener('DOMContentLoaded', initSiteSystem);
 })();
+
+/* 🧭 大厅来源记忆: 从学习中心(study.html)进入的游戏, 返回链接跟随回学习中心; 从游戏大厅(games.html)进入的保持不变 */
+(function () {
+  var path = (location.pathname.split('/').pop() || '').toLowerCase();
+  var isHub = (path === 'games.html' || path === 'study.html');
+  try {
+    if (isHub) {
+      // 大厅页: 捕获阶段记录所有点击的来源大厅(含随机按钮等JS跳转)
+      document.addEventListener('click', function () {
+        try { sessionStorage.setItem('aox_hub', path === 'study.html' ? 'study' : 'games'); } catch (e) { }
+      }, true);
+    } else if (sessionStorage.getItem('aox_hub') === 'study') {
+      // 游戏页: 来源是学习中心时, 把 games.html 返回链接改写为 study.html
+      var fix = function () {
+        document.querySelectorAll('a[href="games.html"]').forEach(function (a) {
+          a.setAttribute('href', 'study.html');
+        });
+      };
+      if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fix);
+      else fix();
+    }
+  } catch (e) { }
+})();
