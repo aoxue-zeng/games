@@ -6,7 +6,7 @@ const EDGE = "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe";
 const child = spawn(EDGE, [
   "--headless=new", "--disable-gpu", "--remote-debugging-port=9780",
   "--user-data-dir=C:/Users/aoxua/ZCodeProject/.edge-tmp4",
-  "--no-first-run", "--window-size=1280,300", "https://zengaoxuan.com/games.html"
+  "--no-first-run", "--window-size=1280,300", "https://zengaoxuan.com/games.html?v=live" + Date.now()
 ], { stdio: "ignore" });
 const sleep = (ms) => new Promise(r => setTimeout(r, ms));
 (async () => {
@@ -27,12 +27,12 @@ const sleep = (ms) => new Promise(r => setTimeout(r, ms));
     ws.addEventListener("message", f);
     ws.send(JSON.stringify({ id, method, params }));
   });
-  await sleep(5000);
+  await sleep(10000);
   const st = await rpc("Runtime.evaluate", {
-    expression: 'JSON.stringify({navH:document.querySelector(".topbar nav").getBoundingClientRect().height,topbarH:document.querySelector(".topbar").getBoundingClientRect().height})',
+    expression: 'JSON.stringify({ready:document.readyState, back:(function(){var a=document.querySelector("a.back-portal");if(!a)return null;var r=a.getBoundingClientRect();return{text:a.textContent.trim(),href:a.getAttribute("href"),x:Math.round(r.x),y:Math.round(r.y),w:Math.round(r.width),visible:r.width>0};})(), navH:Math.round(document.querySelector(".topbar nav").getBoundingClientRect().height)})',
     returnByValue: true
   });
-  console.log("线上(无返回键版):", st.result.result.value);
+  console.log("线上版:", st.result && st.result.result ? JSON.stringify(st.result.result.value) : JSON.stringify(st).slice(0, 400));
   const s = await rpc("Page.captureScreenshot", { format: "png", clip: { x: 0, y: 0, width: 1280, height: 120, scale: 1 } });
   fs.writeFileSync("C:/Users/aoxua/ZCodeProject/live-topbar.png", Buffer.from(s.result.data, "base64"));
   ws.close(); child.kill(); process.exit(0);
