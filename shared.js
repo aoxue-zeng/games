@@ -396,6 +396,7 @@
     if (document.querySelector('.ai-assistant')) return;
     var path = (location.pathname.split('/').pop() || '').toLowerCase();
     if (path !== 'games.html' && path !== 'study.html') return; // 仅游戏大厅(games.html)/学习中心(study.html)显示助手
+    var isStudy = (path === 'study.html'); // 学习中心模式：欢迎语与问答按学习内容回答
     var fab = document.createElement('div');
     fab.className = 'ai-fab';
     fab.innerHTML = '🤖';
@@ -407,7 +408,7 @@
     panel.innerHTML =
       '<div class="ai-header"><b>🤖 AoXuan 助手</b><span class="ai-close">✕</span></div>' +
       '<div class="ai-messages" id="aiMessages"></div>' +
-      '<div class="ai-input-row"><input type="text" id="aiInput" placeholder="想玩什么？问我..." autocomplete="off"><button id="aiSend">➤</button></div>';
+      '<div class="ai-input-row"><input type="text" id="aiInput" placeholder="' + (isStudy ? '想学什么？问我...' : '想玩什么？问我...') + '" autocomplete="off"><button id="aiSend">➤</button></div>';
     document.body.appendChild(panel);
 
     var msgs = panel.querySelector('#aiMessages');
@@ -423,7 +424,11 @@
     }
 
     function welcome() {
-        addMsg('👋 你好！我是 AoXuan 网站助手。<br>这里有 <b>189 个游戏</b>，告诉我你想玩什么类型，我帮你找！<br><br>你可以问：<br>• "想玩射击游戏"<br>• "有马里奥吗"<br>• "手机能玩吗"<br>• "推荐个益智的"<br>• "贪吃蛇在哪"<br>• "赛车/体育游戏"');
+        if (isStudy) {
+          addMsg('👋 你好！欢迎来到 <b>学习中心</b>！<br>这里有 <b>41 个学习游戏</b>，数学/文字/记忆/逻辑/音乐/棋类/创造，边玩边学！<br><br>你可以问：<br>• "有哪些数学游戏"<br>• "怎么练打字"<br>• "背单词玩什么"<br>• "推荐个益智的"<br>• "有多少学习游戏"');
+        } else {
+          addMsg('👋 你好！我是 AoXuan 网站助手。<br>这里有 <b>189 个游戏</b>，告诉我你想玩什么类型，我帮你找！<br><br>你可以问：<br>• "想玩射击游戏"<br>• "有马里奥吗"<br>• "手机能玩吗"<br>• "推荐个益智的"<br>• "贪吃蛇在哪"<br>• "赛车/体育游戏"');
+        }
     }
 
     function toggle() {
@@ -457,16 +462,26 @@
     function answer(query) {
       var q = query.toLowerCase().trim();
 
+      // 学习中心：数学/文字/记忆/棋类等问题按学习内容回答
+      if (isStudy && (q.indexOf('数学') >= 0 || q.indexOf('算术') >= 0 || q.indexOf('口算') >= 0 || q.indexOf('24点') >= 0 || q.indexOf('数独') >= 0 || q.indexOf('打字') >= 0 || q.indexOf('单词') >= 0 || q.indexOf('英语') >= 0 || q.indexOf('背') >= 0 || q.indexOf('记忆') >= 0 || q.indexOf('棋') >= 0 || q.indexOf('钢琴') >= 0 || q.indexOf('音乐') >= 0 || q.indexOf('学') >= 0)) {
+        return '📚 学习中心精选：<br>🧮 数学：<a href="math.html">算术挑战</a> · <a href="24points.html">算24点</a> · <a href="sudoku.html">数独</a><br>🔤 文字：<a href="typing.html">打字大作战</a> · <a href="hangman.html">猜单词</a> · <a href="wordsearch.html">单词搜索</a><br>🃏 记忆：<a href="memory.html">记忆翻牌</a> · <a href="simonsays.html">记忆节奏</a><br>🧩 逻辑：<a href="sokoban.html">推箱子</a> · <a href="hanoi.html">汉诺塔</a> · <a href="sweeper.html">扫雷</a><br>🎵 音乐：<a href="piano.html">像素钢琴</a> · <a href="rhythm.html">节奏点击</a><br>♟️ 棋类：<a href="gomoku.html">五子棋</a> · <a href="reversi.html">黑白棋</a><br><br>共 41 个学习游戏，主页可按分类筛选！';
+      }
       if (q.indexOf('手机') >= 0 || q.indexOf('触屏') >= 0 || q.indexOf('移动') >= 0) {
         return '📱 所有游戏都支持手机触屏！动作类有虚拟方向键，点击类直接点屏幕。手机打开 <b>zengaoxuan.com</b> 即可玩。';
       }
       if (q.indexOf('你好') >= 0 || q.indexOf('hi') >= 0 || q.indexOf('hello') >= 0) {
-        return '👋 你好！想玩什么游戏？告诉我类型或名字就行～';
+        return isStudy ? '👋 你好！想学什么？数学、打字、背单词、下棋都可以告诉我～' : '👋 你好！想玩什么游戏？告诉我类型或名字就行～';
       }
       if (q.indexOf('有多少') >= 0 || q.indexOf('几个') >= 0 || q.indexOf('多少') >= 0) {
+        if (isStudy) {
+          return '📚 学习中心共有 <b>41 个学习游戏</b>，分 7 大类：🧮数学思维7 · 🔤文字语言6 · 🧠记忆反应7 · 🧩逻辑推理12 · 🎵音乐节奏4 · ♟️棋类策略3 · 💡创造编程2。<br>全网还有 189 个游戏等你探索！';
+        }
         return '🎮 本站共有 <b>189 个游戏</b>，分 11 大类：马里奥18、我的世界20、动作射击54、益智逻辑24、经典街机21、博弈竞猜7、策略对战9、创造休闲11、文字6、体育运动4、赛车竞速4。';
       }
       if (q.indexOf('分类') >= 0 || q.indexOf('类别') >= 0 || q.indexOf('种类') >= 0) {
+        if (isStudy) {
+          return '📂 学习中心 7 大分类：<br>🧮 数学思维 · 🔤 文字语言 · 🧠 记忆反应 · 🧩 逻辑推理 · 🎵 音乐节奏 · ♟️ 棋类策略 · 💡 创造编程<br><br>主页可点分类按钮筛选！';
+        }
         return '📂 11 大分类：<br>🍄 马里奥 · ⛏ 我的世界 · 🎮 动作射击 · 🧠 益智逻辑 · 🕹️ 经典街机 · 🎲 博弈竞猜 · ♟️ 策略对战 · 🎨 创造休闲 · ⌨️ 文字 · ⚽ 体育运动 · 🏁 赛车竞速<br><br>主页可点分类按钮筛选！';
       }
       if (q.indexOf('推荐') >= 0 || q.indexOf('好玩') >= 0 || q.indexOf('玩什么') >= 0) {
