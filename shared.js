@@ -405,10 +405,13 @@
 
     var panel = document.createElement('div');
     panel.className = 'ai-panel';
+    var micBtn = (window.AOXVoice && AOXVoice.sttSupported())
+      ? '<button id="aiMic" title="语音提问" style="border:none;background:var(--mc-diamond,#4dd0e1);border-radius:6px;width:34px;height:34px;font-size:16px;cursor:pointer;flex-shrink:0">🎤</button>'
+      : '';
     panel.innerHTML =
       '<div class="ai-header"><b>🤖 AoXuan 助手</b><span class="ai-close">✕</span></div>' +
       '<div class="ai-messages" id="aiMessages"></div>' +
-      '<div class="ai-input-row"><input type="text" id="aiInput" placeholder="' + (isStudy ? '想学什么？问我...' : '想玩什么？问我...') + '" autocomplete="off"><button id="aiSend">➤</button></div>';
+      '<div class="ai-input-row"><input type="text" id="aiInput" placeholder="' + (isStudy ? '想学什么？问我...' : '想玩什么？问我...') + '" autocomplete="off">' + micBtn + '<button id="aiSend">➤</button></div>';
     document.body.appendChild(panel);
 
     var msgs = panel.querySelector('#aiMessages');
@@ -419,6 +422,17 @@
       var d = document.createElement('div');
       d.className = 'ai-msg ' + (isUser ? 'user' : 'bot');
       d.innerHTML = text;
+      // 机器人消息带 🔊 朗读按钮(需 voice.js)
+      if (!isUser && window.AOXVoice && AOXVoice.supported) {
+        var sp = document.createElement('button');
+        sp.textContent = '🔊';
+        sp.title = '朗读这条回答';
+        sp.setAttribute('style', 'border:none;background:rgba(255,255,255,.15);border-radius:4px;cursor:pointer;font-size:12px;padding:2px 6px;margin-top:4px;display:block');
+        sp.addEventListener('click', function () {
+          AOXVoice.speak(AOXVoice.strip(text), 'zh');
+        });
+        d.appendChild(sp);
+      }
       msgs.appendChild(d);
       msgs.scrollTop = msgs.scrollHeight;
     }
@@ -550,6 +564,38 @@
 
     input.addEventListener('keydown', function(e) { if (e.key === 'Enter') send(); });
     panel.querySelector('#aiSend').addEventListener('click', send);
+
+    // 🎤 语音提问: 边说边填输入框, 说完自动发送 (仅支持 SpeechRecognition 的浏览器显示按钮)
+    var micBtn = panel.querySelector('#aiMic');
+    if (micBtn && window.AOXVoice && AOXVoice.sttSupported()) {
+      var rec = null;
+      var st = document.createElement('style');
+      st.textContent = '@keyframes aiMicPulse{50%{box-shadow:0 0 0 5px rgba(229,57,53,.4)}}';
+      document.head.appendChild(st);
+      micBtn.addEventListener('click', function () {
+        if (rec) { try { rec.stop(); } catch (e) {} return; } // 正在听 → 停止
+        AOXVoice.stop(); // 停掉正在读的回答, 避免麦克风收音
+        rec = AOXVoice.listen({
+          partial: function (t) { input.value = t; },
+          final: function (t) { input.value = t; if (t) send(); },
+          error: function (code) {
+            toast(code === 'not-allowed' ? '🎤 需要麦克风权限' : code === 'network' || code === 'service-not-allowed' ? '🎤 语音识别需要联网' : '🎤 没听清，再试试');
+            input.value = '';
+          },
+          end: function () {
+            rec = null;
+            micBtn.style.background = 'var(--mc-diamond,#4dd0e1)';
+            micBtn.style.animation = 'none';
+            micBtn.textContent = '🎤';
+          }
+        });
+        if (rec) {
+          micBtn.style.background = '#e53935';
+          micBtn.style.animation = 'aiMicPulse 1s infinite';
+          micBtn.textContent = '🔴';
+        }
+      });
+    }
   }
 
   if (document.readyState !== 'loading') { initAssistant(); }

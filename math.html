@@ -74,6 +74,7 @@
 <div class="ground" style="position:fixed;bottom:0;left:0;right:0;z-index:0;"></div>
 <script src="sound.js"></script>
 <script src="mobile.js"></script>
+<script src="voice.js?v=20261212a"></script>
 <script src="shared.js"></script>
 <script>
 (function(){
@@ -96,6 +97,7 @@
     else if(op==='×'){a=2+Math.floor(Math.random()*(lv+4));b=2+Math.floor(Math.random()*(lv+4));ans=a*b;}
     else{b=2+Math.floor(Math.random()*9);ans=2+Math.floor(Math.random()*lv*5);a=b*ans;}
     curAnswer=ans;qEl.textContent=a+' '+op+' '+b+' = ?';aEl.value='';aEl.focus();
+    AOXVoice.speak(a+' '+(op==='+'?'加':op==='-'?'减':op==='×'?'乘':'除以')+' '+b+' 等于几？','zh');
     timeLeft=state.timeMax;tf.style.width='100%';
   }
   function submit(){

@@ -81,12 +81,14 @@
   </div>
   <div style="margin-top:14px;display:flex;gap:14px;justify-content:center;flex-wrap:wrap">
     <button class="mc-btn green" id="startBtn">▶ 开始游戏</button>
+    <button id="speakHintBtn" title="朗读提示" style="border:3px solid #000;background:#4dd0e1;box-shadow:inset -2px -2px 0 rgba(0,0,0,.3),inset 2px 2px 0 rgba(255,255,255,.2);cursor:pointer;font-size:16px;padding:8px 14px">🔊 朗读提示</button>
     <a href="games.html" class="mc-btn">← 返回大厅</a>
   </div>
 </div>
 <div class="ground" style="position:fixed;bottom:0;left:0;right:0;z-index:0;"></div>
 <script src="sound.js"></script>
 <script src="mobile.js"></script>
+<script src="voice.js?v=20261212a"></script>
 <script src="shared.js"></script>
 <script>
 (function(){
@@ -108,7 +110,7 @@
     {w:'HEART',h:'跳动的心形器官'},{w:'GUARD',h:'守卫保护的人'},{w:'POWER',h:'力量能量'},
     {w:'FROST',h:'白色的冰霜'},{w:'GIANT',h:'巨大的巨人'},{w:'SCOPE',h:'望远镜的范围'}
   ];
-  var state, cur, guessed, wrongList, parts;
+  var state, cur, guessed, wrongList, parts, spokenWord='';
   var wordEl=document.getElementById('word');
   var hintEl=document.getElementById('hint');
   var wrongEl=document.getElementById('wrong');
@@ -128,6 +130,7 @@
     document.getElementById('lives').textContent=(6-parts)+'/6';
     document.getElementById('streak').textContent=state.streak;
     hintEl.innerHTML='提示：<b>'+cur.h+'</b>';
+    if(spokenWord!==cur.w){ spokenWord=cur.w; AOXVoice.speak('提示：'+cur.h+'，共'+cur.w.length+'个字母','zh'); }
     // 单词槽
     wordEl.innerHTML='';
     for(var i=0;i<cur.w.length;i++){
@@ -180,8 +183,9 @@
         state.streak++; state.level++;
         state.over=true; state.running=false;
         SFX.win(); toast('🎉 猜对：'+cur.w+'！+点数');
+        AOXVoice.speak(cur.w,'en');
         refreshKB(); renderAll();
-        setTimeout(function(){ state.over=false; start(true); },1500);
+        setTimeout(function(){ state.over=false; pickWord(); start(true); },1500);
         return;
       }
     } else {
@@ -190,6 +194,7 @@
       if(parts>=6){
         state.over=true; state.running=false; state.streak=0;
         SFX.lose(); toast('💀 挂了！答案是 '+cur.w);
+        AOXVoice.speak(cur.w,'en');
         refreshKB(); renderAll();
         // 揭示完整答案
         guessed=cur.w.split('');
@@ -212,6 +217,9 @@
     refreshKB(); renderAll();
   }
   document.getElementById('startBtn').addEventListener('click',function(){ start(false); });
+  document.getElementById('speakHintBtn').addEventListener('click',function(){
+    if(cur && cur.h) AOXVoice.speak('提示：'+cur.h+'，共'+cur.w.length+'个字母','zh');
+  });
   init();
 })();
 </script>

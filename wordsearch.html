@@ -62,6 +62,7 @@
 <div class="ground" style="position:fixed;bottom:0;left:0;right:0;z-index:0;"></div>
 <script src="sound.js"></script>
 <script src="mobile.js"></script>
+<script src="voice.js?v=20261212a"></script>
 <script src="shared.js"></script>
 <script>
 (function(){
@@ -79,6 +80,7 @@
     startTime=Date.now();clearInterval(timerInt);timerInt=setInterval(function(){document.getElementById('timer').textContent=Math.floor((Date.now()-startTime)/1000);},500);
     document.getElementById('total').textContent=words.length;document.getElementById('found').textContent=0;
     renderWords();render();
+    AOXVoice.speak('找出这些单词：'+words.join(', '),'en',{rate:0.75});
   }
   function placeWord(w,N){
     var dirs=[[0,1],[1,0],[1,1],[1,-1],[0,-1],[-1,0],[-1,-1],[-1,1]];
@@ -129,7 +131,7 @@
     var rev=word.split('').reverse().join('');
     var match=words.find(function(w){return (w===word||w===rev)&&foundWords.indexOf(w)<0;});
     if(match){
-      foundWords.push(match);SFX.gem();toast('找到 '+match+'！');
+      foundWords.push(match);SFX.gem();toast('找到 '+match+'！');AOXVoice.speak(match,'en');
       // 标记
       selCells.forEach(function(s){var el=document.querySelector('.ws-cell[data-r="'+s[0]+'"][data-c="'+s[1]+'"]');if(el)el.classList.add('found');});
       document.getElementById('found').textContent=foundWords.length;

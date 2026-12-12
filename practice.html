@@ -159,6 +159,7 @@
   <div style="margin-top:18px; display:flex; gap:14px; justify-content:center; flex-wrap:wrap;">
     <button class="mc-btn green" id="startBtn">▶ 开始练习</button>
     <button class="mc-btn gold" id="nextBtn">⏭ 换一段</button>
+    <button class="mc-btn" id="speakBtn">🔊 再读一遍</button>
     <a href="games.html" class="mc-btn">← 返回大厅</a>
   </div>
   <p style="color:#fff;text-shadow:2px 2px 0 #000;font-size:16px;margin-top:12px;">
@@ -173,6 +174,7 @@
 
 <script src="sound.js"></script>
 <script src="mobile.js"></script>
+<script src="voice.js?v=20261212a"></script>
 <script src="shared.js"></script>
 <script>
 (function(){
@@ -321,6 +323,7 @@
     state.pos=0; state.errors=0; state.total=0; state.streak=0; state.startTime=0; state.done=false;
     renderText(); highlightNext(); updateHud();
     document.getElementById('wpm').textContent='0';
+    if(state.mode!=='home' && state.mode!=='code'){ AOXVoice.speak(state.text,'en',{rate:0.8}); }
   }
 
   function start(){
@@ -405,6 +408,9 @@
   document.getElementById('startBtn').addEventListener('click', start);
   document.getElementById('nextBtn').addEventListener('click', function(){
     if(state.running){ SFX.click(); newRound(); toast('换一段！'); }
+  });
+  document.getElementById('speakBtn').addEventListener('click', function(){
+    if(state.text && state.mode!=='home' && state.mode!=='code'){ AOXVoice.speak(state.text,'en',{rate:0.8}); }
   });
 
   buildKeyboard();

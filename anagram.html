@@ -68,6 +68,7 @@
 <div class="ground" style="position:fixed;bottom:0;left:0;right:0;z-index:0;"></div>
 <script src="sound.js"></script>
 <script src="mobile.js"></script>
+<script src="voice.js?v=20261212a"></script>
 <script src="shared.js"></script>
 <script>
 (function(){
@@ -87,7 +88,7 @@
     {w:'GARDEN',h:'花园'},{w:'ROCKET',h:'火箭'},{w:'PLANET',h:'行星'},{w:'BATTLE',h:'战斗'},
     {w:'SILVER',h:'银色'},{w:'GOLDEN',h:'金色的'},{w:'FOREST',h:'森林'},{w:'MARKET',h:'市场'}
   ];
-  var state, cur, scrambled, slots, pool, timer, raf;
+  var state, cur, scrambled, slots, pool, timer, raf, spokenHint='';
   var slotsEl=document.getElementById('slots');
   var poolEl=document.getElementById('pool');
   var hintEl=document.getElementById('hint');
@@ -102,6 +103,7 @@
     el('score').textContent=0; el('level').textContent=1; el('streak').textContent=0;
     el('best').textContent=getBest()||'—';
     el('timerFill').style.width='100%';
+    spokenHint='';
     hintEl.innerHTML='点 <b style="color:#43a047">开始游戏</b>';
     scrambleEl.textContent=''; slotsEl.innerHTML=''; poolEl.innerHTML='';
   }
@@ -121,6 +123,7 @@
 
   function render(){
     hintEl.innerHTML='提示：<b>'+cur.h+'</b> ('+cur.w.length+'字母)';
+    if(spokenHint!==cur.w){ spokenHint=cur.w; AOXVoice.speak('提示：'+cur.h+'，'+cur.w.length+'个字母','zh'); }
     scrambleEl.textContent='混乱：'+scrambled.join(' ');
     // 槽位
     slotsEl.innerHTML='';
@@ -202,6 +205,7 @@
       if(!getBest()||state.score>getBest()){ setBest(state.score); el('best').textContent=state.score; }
       el('score').textContent=state.score; el('level').textContent=state.level; el('streak').textContent=state.streak;
       SFX.win(); toast('✓ 对了！+'+gain+'分');
+      AOXVoice.speak(cur.w,'en');
       // 高亮正确
       var ss=slotsEl.querySelectorAll('.slot');
       ss.forEach(function(s){ s.style.background='#43a047'; s.style.color='#fff'; });
