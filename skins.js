@@ -409,6 +409,31 @@
     Bank.earn(rew, '任务·' + def.name);
     return true;
   }
+  /* 一键领取: 所有已完成未领取的任务, 返回 {count, total} 或 null */
+  function claimAllTasks() {
+    var t = tasksToday();
+    var total = 0, n = 0;
+    for (var i = 0; i < TASKS.length; i++) {
+      var def = TASKS[i];
+      if (t.claim[def.id]) continue;
+      if ((t.c[def.id] | 0) < def.target) continue;
+      t.claim[def.id] = 1;
+      total += Math.round(def.reward * (1 + perk('task') / 100));
+      n++;
+    }
+    if (!n) return null;
+    sset('aox_tasks_' + t.day, t);
+    Bank.earn(total, '一键领取 ' + n + ' 个任务');
+    return { count: n, total: total };
+  }
+  function claimableCount() {
+    var t = tasksToday(), n = 0;
+    for (var i = 0; i < TASKS.length; i++) {
+      var def = TASKS[i];
+      if (!t.claim[def.id] && (t.c[def.id] | 0) >= def.target) n++;
+    }
+    return n;
+  }
 
   /* ---------- 扭蛋 ---------- */
   var GACHA_COST = 100;
@@ -468,7 +493,7 @@
     get: get, Reg: Reg, Bank: Bank, perk: perk,
     applySkin: applySkin, restyleBlocks: restyleBlocks,
     TASK_SKINS: TASK_SKINS, taskSkinOf: taskSkinOf,
-    tasksToday: tasksToday, track: track, claimTask: claimTask, TASKS: TASKS,
+    tasksToday: tasksToday, track: track, claimTask: claimTask, claimAllTasks: claimAllTasks, claimableCount: claimableCount, TASKS: TASKS,
     gachaRoll: gachaRoll, gachaFreeToday: gachaFreeToday, gachaCost: gachaCost, GACHA_COST: GACHA_COST,
     vipLv: vipLv, vipNeed: vipNeed, supremeClaimable: supremeClaimable,
     recharge: function (yuan) {

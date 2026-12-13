@@ -999,7 +999,7 @@
 <script src="sound.js?v=20260906"></script>
 <script src="mobile.js?v=20260906"></script>
 <script src="voice.js?v=20261212b"></script>
-<script src="skins.js?v=20261212d"></script>
+<script src="skins.js?v=20261212e"></script>
 <script src="shared.js?v=20261212d"></script>
 <script>
   // ===== 分类筛选 + 搜索 + 主题背景切换 =====
@@ -1529,6 +1529,7 @@
       setTimeout(function(){
         var r=REW[Math.floor(Math.random()*REW.length)];
         opened++;localStorage.setItem('aox_lucky',opened);
+        Site.taskTrack('box');   // 👕 每日任务·开宝箱
         cdUntil=Date.now()+60000;localStorage.setItem('aox_lucky_cd',cdUntil);
         clearInterval(cdTimer);cdTimer=setInterval(function(){info();if(Date.now()>=cdUntil)clearInterval(cdTimer);},1000);
         info();

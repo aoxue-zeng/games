@@ -137,7 +137,10 @@
     </div>
 
     <div class="tasks" id="tasksPanel">
-      <h3>🎯 每日任务（赚钻石）</h3>
+      <h3 style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px">
+        <span>🎯 每日任务（赚钻石）</span>
+        <button class="mc-btn gold" id="btnClaimAll" style="font-size:10px;padding:8px 12px;position:relative">🎁 一键领取<span id="claimBadge" style="position:absolute;top:-8px;right:-8px;background:#e53935;color:#fff;border:2px solid #000;border-radius:50%;font-size:10px;padding:1px 5px;display:none">0</span></button>
+      </h3>
       <div id="taskList"></div>
     </div>
 
@@ -191,7 +194,7 @@
 <script src="sound.js"></script>
 <script src="mobile.js"></script>
 <script src="voice.js?v=20261212b"></script>
-<script src="skins.js?v=20261212d"></script>
+<script src="skins.js?v=20261212e"></script>
 <script src="shared.js?v=20261212d"></script>
 <script>
 (function () {
@@ -403,6 +406,12 @@
         if (S.claimTask(this.getAttribute('data-task'))) { SFX.coin(); refreshHero(); renderTasks(); }
       });
     }
+    // 一键领取按钮: 显示可领数量角标
+    var canN = S.claimableCount();
+    var badge = document.getElementById('claimBadge');
+    badge.textContent = canN;
+    badge.style.display = canN > 0 ? '' : 'none';
+    document.getElementById('btnClaimAll').style.opacity = canN > 0 ? '' : '.55';
   }
 
   /* ---------- 充值 ---------- */
@@ -461,6 +470,13 @@
   });
   $('btnGacha').addEventListener('click', doGacha);
   $('btnRecharge').addEventListener('click', function () { SFX.click(); openMask('payMask'); });
+  $('btnClaimAll').addEventListener('click', function () {
+    var res = S.claimAllTasks();
+    if (!res) { toast('还没有可领取的任务，快去完成吧！'); return; }
+    SFX.levelUp();
+    toast('🎁 一键领取 ' + res.count + ' 个任务，+' + res.total + ' 💎！');
+    refreshHero(); renderTasks(); resetList();
+  });
   $('btnUnequip').addEventListener('click', function () { S.Reg.unequip(); refreshHero(); resetList(); });
   $('btnLucky').addEventListener('click', function () {
     var id = (Math.random() * 1000000) | 0;
