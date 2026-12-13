@@ -61,7 +61,8 @@ function draw(){
 }
 document.addEventListener('keydown',function(e){var k=e.key.toLowerCase();if(k==='arrowup'||k==='w')move(0,-1);if(k==='arrowdown'||k==='s')move(0,1);if(k==='arrowleft'||k==='a')move(-1,0);if(k==='arrowright'||k==='d')move(1,0);if(['arrowup','arrowdown','arrowleft','arrowright'].indexOf(k)>=0)e.preventDefault();});
 document.getElementById('newBtn').addEventListener('click',function(){AOXSound.ensure();SFX.click();init(1);if(AOXMobile.isTouch)AOXMobile.virtualKeys({dpad:true});});
-init(1);
+function loop(){draw();requestAnimationFrame(loop);}
+init(1);loop();
 if(window.AOXMobile&&AOXMobile.isTouch)AOXMobile.virtualKeys({dpad:true});
 })();
 </script></body></html>
