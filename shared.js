@@ -823,7 +823,7 @@
       var dia = 0; try { dia = JSON.parse(localStorage.getItem('aox_diamonds') || '0') | 0; } catch (e) { dia = 0; } // 👕 钻石余额(自包含)
       h.innerHTML = petHtml +
         '<div style="background:#0d1b2acc;border:2px solid #000;box-shadow:0 3px 0 #000;padding:6px 12px;color:#fff;font-size:13px">🍫 <b style="color:#ffd700">' + e + '</b></div>' +
-        '<div id="hudDia" title="钻石 · 点击进入皮肤商店" style="background:#0d1b2acc;border:2px solid #000;box-shadow:0 3px 0 #000;padding:6px 12px;color:#fff;font-size:13px;cursor:pointer">💎 <b id="hudDiaN" style="color:#4dd0e1">' + dia + '</b></div>' +
+        '<div id="hudDia" title="钻石 · 点击进入皮肤商店" style="background:#0d1b2acc;border:2px solid #000;box-shadow:0 3px 0 #000;padding:6px 12px;color:#fff;font-size:13px;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:manipulation">💎 <b id="hudDiaN" style="color:#4dd0e1">' + dia + '</b></div>' +
         '<div id="hudExp" title="点击查看经验详情" style="background:#0d1b2acc;border:2px solid #000;box-shadow:0 3px 0 #000;padding:5px 12px;color:#fff;font-size:13px;cursor:pointer;text-align:center">⭐ <b style="color:#ffd700">Lv.' + xp.lv + '</b>' +
         '<div style="width:52px;height:5px;background:#000;margin:3px auto 1px;border:1px solid #000"><div style="height:100%;width:' + Math.min(100, Math.round(xp.rem / xp.need * 100)) + '%;background:linear-gradient(90deg,#42a5f5,#ffd700)"></div></div></div>' +
         '<div id="hudAch" title="成就殿堂" style="background:#0d1b2acc;border:2px solid #000;box-shadow:0 3px 0 #000;padding:8px 12px;color:#fff;font-size:13px;cursor:pointer;text-align:center">🏆 <b style="color:#ffd700">' + achG + '</b><span style="color:#78909c">/' + achN + '</span></div>';
