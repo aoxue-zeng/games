@@ -836,7 +836,11 @@
         hd.addEventListener('pointerdown', function () {
           _lpFired = false;
           clearTimeout(_lpT);
-          _lpT = setTimeout(function () { _lpFired = true; location.href = 'skits.html'; }, 1200);
+          _lpT = setTimeout(function () {
+            _lpFired = true;
+            try { sessionStorage.setItem('aox_skits_from', location.pathname.split('/').pop() || 'games.html'); } catch (e) { }
+            location.href = 'skits.html';
+          }, 1200);
         });
         hd.addEventListener('pointerup', function () { clearTimeout(_lpT); });
         hd.addEventListener('pointerleave', function () { clearTimeout(_lpT); });

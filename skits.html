@@ -47,7 +47,7 @@
 <div class="floating-blocks"></div>
 <div class="topbar">
   <div class="tb-left">
-    <button class="logo" onclick="if(history.length>1)history.back();else location.href='index.html'" style="cursor:pointer;border:none;background:none;color:inherit;font:inherit">← 返回</button>
+    <button id="btnBack" style="cursor:pointer;border:none;background:none;color:var(--mc-gold);font-family:'Press Start 2P',monospace;font-size:12px;padding:6px">← 返回</button>
     <span class="logo">🎭 秘密剧场</span>
   </div>
   <nav><a href="index.html">🏠</a><a href="games.html">🎮</a><a href="study.html">📚</a></nav>
@@ -78,7 +78,7 @@
 <script src="sound.js"></script>
 <script src="mobile.js"></script>
 <script src="skins.js?v=20261212f"></script>
-<script src="shared.js?v=20261212e"></script>
+<script src="shared.js?v=20261212f"></script>
 <script>
 (function () {
   "use strict";
@@ -256,7 +256,23 @@
   }
 
   /* ---------- 事件 ---------- */
-  $('thStage').addEventListener('click', function () { if ($('theaterMask').classList.contains('open')) showLine(); });
+  $('btnBack').addEventListener('click', function () {
+    // 确定性返回: 长按进入时记录的来源页, 不依赖 history 栈
+    var from = null;
+    try { from = sessionStorage.getItem('aox_skits_from'); } catch (e) { }
+    if (window.SFX) SFX.click();
+    location.href = from || 'index.html';
+  });
+  $('thStage').addEventListener('click', function () {
+    if (!$('theaterMask').classList.contains('open')) return;
+    // 全部幕播完后: 第一次点 → 显示完结卡; 完结卡已显示再点 → 关闭放映厅回列表
+    if (curIdx >= cur.lines.length) {
+      if (document.querySelector('.done-card')) { closeTheater(); return; }
+      finishSkit();
+      return;
+    }
+    showLine();
+  });
   $('thClose').addEventListener('click', function (e) { e.stopPropagation(); closeTheater(); });
   $('thAuto').addEventListener('click', function (e) { e.stopPropagation(); toggleAuto(); });
   $('theaterMask').addEventListener('click', function (e) { if (e.target === this) closeTheater(); });
