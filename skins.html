@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>👕 皮肤商店 - AoXuan 游戏世界</title>
+<link rel="stylesheet" href="style.css?v=20261212c">
+<style>
+  body{padding-top:70px;min-height:100vh}
+  .wrap{max-width:1100px;margin:0 auto;padding:18px}
+  /* 顶栏复用 .topbar */
+  .hero{display:flex;gap:14px;align-items:center;flex-wrap:wrap;background:var(--mc-night);border:4px solid #000;box-shadow:inset -3px -3px 0 rgba(0,0,0,.4),inset 3px 3px 0 rgba(255,255,255,.12);padding:14px 18px;margin-bottom:14px}
+  .hero .dia{font-family:'Press Start 2P';color:var(--mc-diamond);font-size:18px}
+  .hero .dia b{color:#fff;font-size:22px}
+  .hero .vip{font-family:'Press Start 2P';color:var(--mc-gold);font-size:12px;border:2px solid #000;background:#3a2a00;padding:6px 10px}
+  .hero .own{font-family:'Press Start 2P';color:#9e9e9e;font-size:11px}
+  .hero .grow{flex:1}
+  .toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
+  .tabs{display:flex;gap:6px;flex-wrap:wrap}
+  .tab{font-family:'Press Start 2P';font-size:11px;padding:9px 12px;background:var(--mc-panel);border:3px solid #000;cursor:pointer;color:#333;box-shadow:inset -3px -3px 0 rgba(0,0,0,.25),inset 3px 3px 0 rgba(255,255,255,.6)}
+  .tab.on{background:var(--mc-grass);color:#fff}
+  .jump{display:flex;gap:6px;margin-left:auto}
+  .jump input{width:120px;font-family:'Press Start 2P';font-size:11px;padding:9px 8px;border:3px solid #000;background:#1a1a1a;color:#fff;outline:none}
+  /* 扭蛋机 */
+  .gacha{display:flex;gap:16px;align-items:center;background:linear-gradient(135deg,#2a1a4a,#1a0a2a);border:4px solid #000;box-shadow:inset -3px -3px 0 rgba(0,0,0,.4),inset 3px 3px 0 rgba(255,255,255,.15);padding:16px 18px;margin-bottom:14px}
+  .gacha .machine{font-size:52px;animation:machineShake 2.4s infinite}
+  @keyframes machineShake{0%,88%,100%{transform:rotate(0)}92%{transform:rotate(-6deg)}96%{transform:rotate(6deg)}}
+  .gacha h3{font-family:'Press Start 2P';color:var(--mc-gold);font-size:14px;margin:0 0 8px}
+  .gacha p{color:#ccc;font-size:12px;margin:0 0 10px}
+  /* 任务 */
+  .tasks{background:var(--mc-night);border:4px solid #000;padding:14px 18px;margin-bottom:14px}
+  .tasks h3{font-family:'Press Start 2P';color:var(--mc-diamond);font-size:13px;margin:0 0 12px}
+  .task-row{display:flex;align-items:center;gap:12px;padding:7px 0;border-bottom:2px dashed #333;flex-wrap:wrap}
+  .task-row:last-child{border-bottom:none}
+  .task-name{color:#eee;font-size:14px;min-width:170px}
+  .task-prog{font-family:'Press Start 2P';font-size:10px;color:var(--mc-gold)}
+  .task-rew{color:var(--mc-diamond);font-size:13px;font-family:'Press Start 2P';font-size:10px}
+  .task-row .mc-btn{font-size:9px;padding:7px 10px}
+  .task-row .mc-btn:disabled{opacity:.45;cursor:not-allowed}
+  /* 网格 */
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+  .scard{background:var(--mc-panel);border:4px solid #000;box-shadow:inset -3px -3px 0 rgba(0,0,0,.3),inset 3px 3px 0 rgba(255,255,255,.65);cursor:pointer;position:relative;overflow:hidden}
+  .scard:hover{transform:translate(-3px,-3px);box-shadow:6px 6px 0 rgba(0,0,0,.4)}
+  .scard .thumb{height:92px;display:flex;align-items:center;justify-content:center;font-size:44px;border-bottom:4px solid #000;position:relative;overflow:hidden}
+  .scard .thumb .mini{position:absolute;font-size:10px;opacity:.7;animation:minifall 3s linear infinite}
+  @keyframes minifall{from{transform:translateY(90px)}to{transform:translateY(-14px)}}
+  .scard .tierchip{position:absolute;top:6px;left:6px;font-family:'Press Start 2P';font-size:8px;color:#fff;padding:3px 5px;border:2px solid #000;text-shadow:1px 1px 0 #000;z-index:2}
+  .scard .sid{position:absolute;top:6px;right:6px;font-family:'Press Start 2P';font-size:8px;color:rgba(255,255,255,.85);text-shadow:1px 1px 0 #000;z-index:2}
+  .scard .info{padding:8px}
+  .scard .info h4{font-size:13px;margin:0 0 6px;color:#222;font-weight:bold}
+  .scard .info .row{display:flex;justify-content:space-between;align-items:center;font-size:11px;color:#555}
+  .scard .state{font-family:'Press Start 2P';font-size:8px;padding:4px 6px;border:2px solid #000}
+  .state.owned{background:#4caf50;color:#fff}
+  .state.equip{background:var(--mc-gold);color:#000}
+  .state.price{background:#1a1a1a;color:var(--mc-diamond)}
+  .state.vip{background:#ff3d71;color:#fff}
+  .state.lock{background:#555;color:#ddd}
+  .more{display:block;margin:16px auto;font-size:11px}
+  /* 弹窗 */
+  .mask{position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:3000;display:none;align-items:center;justify-content:center;padding:16px}
+  .mask.open{display:flex}
+  .panel{background:var(--mc-night);border:4px solid #000;box-shadow:inset -3px -3px 0 rgba(0,0,0,.4),inset 3px 3px 0 rgba(255,255,255,.12),0 0 0 3px var(--mc-gold);max-width:520px;width:100%;max-height:88vh;overflow:auto;padding:22px;position:relative}
+  .panel .close{position:absolute;top:10px;right:12px;cursor:pointer;color:#fff;font-size:18px}
+  .dprev{height:140px;display:flex;align-items:center;justify-content:center;font-size:72px;border:3px solid #000;margin-bottom:12px;position:relative;overflow:hidden}
+  .dprev .mini{position:absolute;font-size:12px;opacity:.8;animation:minifall 2.6s linear infinite}
+  .dname{font-family:'Press Start 2P';font-size:15px;color:#fff;text-align:center;margin-bottom:8px}
+  .drow{display:flex;gap:8px;justify-content:center;margin-bottom:12px;flex-wrap:wrap}
+  .dtag{font-family:'Press Start 2P';font-size:9px;padding:5px 8px;border:2px solid #000;color:#fff}
+  .ddesc{color:#ccc;font-size:13px;line-height:1.7;margin-bottom:14px;text-align:center}
+  .dbtns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+  /* 充值 */
+  .pay-band{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+  .pay-item{background:var(--mc-panel);border:3px solid #000;box-shadow:inset -3px -3px 0 rgba(0,0,0,.3),inset 3px 3px 0 rgba(255,255,255,.6);padding:12px;width:96px;text-align:center;cursor:pointer}
+  .pay-item:hover{transform:translate(-2px,-2px)}
+  .pay-item .rmb{font-family:'Press Start 2P';font-size:13px;color:#c00}
+  .pay-item .dia{font-size:11px;color:#0277bd;font-weight:bold;margin-top:5px}
+  .pay-item .tag{font-size:10px;color:#fff;background:#e53935;border-radius:3px;padding:1px 4px;margin-top:4px;display:inline-block}
+  .disclaim{background:#4a2a00;border:3px dashed var(--mc-gold);color:var(--mc-gold);font-size:12px;line-height:1.6;padding:10px;margin-bottom:14px;text-align:center}
+  .vipbar{color:#ccc;font-size:12px;margin:10px 0;text-align:center}
+  .vipbar b{color:var(--mc-gold)}
+  /* 抽卡结果 */
+  #gachaResult .reveal{font-size:90px;text-align:center;animation:revealPop .5s cubic-bezier(.34,1.56,.64,1)}
+  @keyframes revealPop{from{transform:scale(0) rotate(-180deg)}to{transform:scale(1)}}
+  .flash{animation:flashBg 1s}
+  @keyframes flashBg{0%,100%{filter:none}50%{filter:brightness(2.2)}}
+  .empty{color:#888;text-align:center;padding:40px 0;font-size:14px}
+  @media(max-width:600px){.grid{grid-template-columns:repeat(auto-fill,minmax(130px,1fr))}.hero .dia{font-size:14px}}
+</style>
+</head>
+<body>
+  <div class="floating-blocks"></div>
+  <div class="topbar">
+    <div class="tb-left">
+      <a href="index.html" class="back-portal">🏠</a>
+      <span class="logo">👕 皮肤商店</span>
+    </div>
+    <nav>
+      <a href="index.html">🏠 主页</a>
+      <a href="games.html">🎮 游戏大厅</a>
+      <a href="study.html">📚 学习中心</a>
+      <a href="achievements.html">🏆 成就</a>
+    </nav>
+  </div>
+
+  <div class="wrap">
+    <div class="hero">
+      <span class="dia">💎 <b id="diaBal">0</b></span>
+      <span class="vip" id="vipBadge">VIP 0</span>
+      <span class="own" id="ownCount">已拥有 0 款</span>
+      <span class="grow"></span>
+      <button class="mc-btn gold" id="btnRecharge">💰 充值中心</button>
+      <button class="mc-btn" id="btnUnequip" style="display:none">🚫 卸下皮肤</button>
+    </div>
+
+    <div class="toolbar">
+      <div class="tabs">
+        <button class="tab on" data-tab="all">全部</button>
+        <button class="tab" data-tab="owned">已拥有</button>
+        <button class="tab" data-tab="afford">💎可购买</button>
+        <button class="tab" data-tab="task">🎯 任务限定</button>
+        <button class="tab" data-tab="supreme">👑 至尊·充值</button>
+      </div>
+      <div class="jump">
+        <input type="text" id="jumpId" placeholder="编号0~999999" inputmode="numeric">
+        <button class="mc-btn green" id="btnJump">直达</button>
+        <button class="mc-btn gold" id="btnLucky">🎰 换个手气</button>
+      </div>
+    </div>
+
+    <div class="gacha">
+      <div class="machine">🎰</div>
+      <div class="grow" style="flex:1">
+        <h3>扭蛋机 · 100💎/抽</h3>
+        <p>每日首抽免费！普通60% · 稀有25% · 史诗10% · 传说4% · 超级幸运1%(升传说+100💎补偿)</p>
+      </div>
+      <button class="mc-btn green" id="btnGacha">🎲 抽一次</button>
+    </div>
+
+    <div class="tasks" id="tasksPanel">
+      <h3>🎯 每日任务（赚钻石）</h3>
+      <div id="taskList"></div>
+    </div>
+
+    <div class="grid" id="skinGrid"></div>
+    <div class="empty" id="emptyTip" style="display:none">这个分类下暂时没有皮肤～</div>
+    <button class="mc-btn more" id="btnMore">↓ 加载更多</button>
+  </div>
+
+  <!-- 详情弹窗 -->
+  <div class="mask" id="detailMask">
+    <div class="panel" id="detailPanel">
+      <span class="close" data-close="detailMask">✕</span>
+      <div class="dprev" id="dPrev"></div>
+      <div class="dname" id="dName"></div>
+      <div class="drow" id="dTags"></div>
+      <div class="ddesc" id="dDesc"></div>
+      <div class="dbtns" id="dBtns"></div>
+    </div>
+  </div>
+
+  <!-- 扭蛋结果 -->
+  <div class="mask" id="gachaMask">
+    <div class="panel flash" id="gachaResult" style="max-width:380px;text-align:center">
+      <span class="close" data-close="gachaMask">✕</span>
+      <div class="reveal" id="gEmoji">🎮</div>
+      <div class="dname" id="gName"></div>
+      <div class="drow" id="gTags"></div>
+      <div class="ddesc" id="gDesc"></div>
+      <div class="dbtns"><button class="mc-btn green" data-close="gachaMask">收下！</button></div>
+    </div>
+  </div>
+
+  <!-- 充值中心 -->
+  <div class="mask" id="payMask">
+    <div class="panel">
+      <span class="close" data-close="payMask">✕</span>
+      <div class="dname">💰 充值中心</div>
+      <div class="disclaim">⚠️ 本站是个人娱乐作品，<b>不收真钱</b>！点下面按钮只是玩个"假装支付"的梗，<b>虚拟钻石免费送</b>。家长规定：每天最多"充"3次～</div>
+      <div class="vipbar">累计"充值"：<b id="payTotal">¥0</b> · VIP 等级：<b id="payVip">0</b>（VIP1≥¥6 解锁至尊Ⅰ区 · VIP2≥¥98 解锁至尊Ⅱ区 · VIP3≥¥648 解锁至尊Ⅲ区）</div>
+      <div class="pay-band">
+        <div class="pay-item" data-pay="6"><div class="rmb">¥6</div><div class="dia">600💎</div><div class="tag">首充</div></div>
+        <div class="pay-item" data-pay="30"><div class="rmb">¥30</div><div class="dia">3000💎</div></div>
+        <div class="pay-item" data-pay="98"><div class="rmb">¥98</div><div class="dia">9800💎</div><div class="tag">超值</div></div>
+        <div class="pay-item" data-pay="328"><div class="rmb">¥328</div><div class="dia">32800💎</div></div>
+        <div class="pay-item" data-pay="648"><div class="rmb">¥648</div><div class="dia">64800💎</div><div class="tag">至尊</div></div>
+      </div>
+      <div class="dbtns" style="margin-top:14px"><button class="mc-btn" data-close="payMask">我先逛逛</button></div>
+    </div>
+  </div>
+
+<script src="sound.js"></script>
+<script src="mobile.js"></script>
+<script src="voice.js?v=20261212b"></script>
+<script src="skins.js?v=20261212c"></script>
+<script src="shared.js?v=20261212c"></script>
+<script>
+(function () {
+  "use strict";
+  var G = SkinGen, S = SkinSys, Bank = SkinBank;
+  var PAGE = 60;
+  var curTab = 'all', cursor = 0, ownSet = {};
+  var $ = function (id) { return document.getElementById(id); };
+  var PRICE = { common: 50, rare: 200, epic: 800, legend: 3000, supreme: 0 };
+
+  function toast(msg) { if (window.toast) toast(msg); else SFX && SFX.click(); }
+  // 皮肤"皮肤折扣"技能生效后的实付价
+  function discPrice(base) { return Math.max(1, Math.round(base * (1 - (S.perk('discount') || 0) / 100))); }
+
+  function loadOwned() {
+    ownSet = {};
+    try { var m = JSON.parse(localStorage.getItem('aox_skins') || '{}'); for (var k in m) ownSet[k] = true; } catch (e) {}
+  }
+  function refreshHero() {
+    $('diaBal').textContent = Bank.get();
+    $('vipBadge').textContent = 'VIP ' + S.vipLv();
+    $('ownCount').textContent = '已拥有 ' + S.Reg.count() + ' 款 / 1,000,000';
+    $('btnUnequip').style.display = S.Reg.equipped() == null ? 'none' : '';
+    var t = S.rechargeTotal();
+    $('payTotal').textContent = '¥' + t;
+    $('payVip').textContent = S.vipLv();
+  }
+
+  /* ---------- 卡片渲染 ---------- */
+  function card(sk, stateInfo) {
+    var d = document.createElement('div');
+    d.className = 'scard';
+    var minis = '';
+    for (var i = 0; i < 5; i++) minis += '<span class="mini" style="left:' + (8 + i * 19) + '%;animation-delay:' + (i * 0.55) + 's">' + sk.emoji + '</span>';
+    d.innerHTML =
+      '<div class="thumb" style="background:linear-gradient(135deg,' + sk.palette[0] + ',' + sk.palette[1] + ')">' + minis +
+      '<span style="filter:drop-shadow(2px 2px 0 rgba(0,0,0,.4))">' + sk.emoji + '</span></div>' +
+      '<span class="tierchip" style="background:' + sk.chip + '">' + sk.tierName + '</span>' +
+      '<span class="sid">#' + sk.id + '</span>' +
+      '<div class="info"><h4>' + sk.name + '</h4>' +
+      '<div class="row"><span>' + sk.effectName + '</span><span class="state ' + stateInfo.cls + '">' + stateInfo.txt + '</span></div></div>';
+    d.addEventListener('click', function () { openDetail(sk.id); });
+    return d;
+  }
+  function stateOf(id) {
+    if (S.Reg.equipped() == id) return { cls: 'equip', txt: '已装备' };
+    if (ownSet[id]) return { cls: 'owned', txt: '已拥有' };
+    if (id >= 990000) {
+      var ok = S.supremeClaimable(id);
+      return ok ? { cls: 'vip', txt: '👑可领取' } : { cls: 'lock', txt: '需充值' };
+    }
+    var ts = S.taskSkinOf(id);
+    if (ts) return ts.ok() ? { cls: 'owned', txt: '🎯可领取' } : { cls: 'lock', txt: '🎯任务' };
+    return discPrice(PRICE[G.tierOf(id)]) <= Bank.get() ? { cls: 'owned', txt: '💎可买' } : { cls: 'price', txt: discPrice(PRICE[G.tierOf(id)]) + '💎' };
+  }
+
+  /* ---------- 列表游标 ---------- */
+  var filling = false;   // 首屏自动补满进行中
+  function resetList() {
+    cursor = 0;
+    filling = false;
+    $('skinGrid').innerHTML = '';
+    loadMore();
+  }
+  function loadMore() {
+    var added = 0, frag = document.createDocumentFragment();
+    var t = Date.now();
+    var budget = 1200;   // 慢设备渲染预算
+    if (curTab === 'owned') {
+      var ids = Object.keys(ownSet).map(Number).sort(function (a, b) { return a - b; });
+      var slice = ids.slice(cursor, cursor + PAGE);
+      slice.forEach(function (id) { frag.appendChild(card(G.get(id), stateOf(id))); added++; });
+      cursor += slice.length;
+    } else if (curTab === 'all' || curTab === 'afford') {
+      while (added < PAGE && cursor < 990000 && Date.now() - t < budget) {
+        var id = cursor++;
+        var cheapTier = G.tierOf(id);
+        if (curTab === 'afford' && (ownSet[id] || PRICE[cheapTier] > Bank.get())) continue;
+        frag.appendChild(card(G.get(id), stateOf(id)));
+        added++;
+      }
+    } else if (curTab === 'task') {
+      var list = S.TASK_SKINS.map(function (x) { return x.id; }).sort(function (a, b) { return a - b; });
+      var slice2 = list.slice(cursor, cursor + PAGE);
+      slice2.forEach(function (id) { frag.appendChild(card(G.get(id), stateOf(id))); added++; });
+      cursor += slice2.length;
+    } else if (curTab === 'supreme') {
+      while (added < PAGE && cursor < 1000000) {
+        var id2 = 990000 + cursor++;
+        frag.appendChild(card(G.get(id2), stateOf(id2)));
+        added++;
+      }
+    }
+    $('skinGrid').appendChild(frag);
+    var exhausted = (curTab === 'owned' && cursor >= Object.keys(ownSet).length)
+                 || (curTab === 'task' && cursor >= S.TASK_SKINS.length)
+                 || ((curTab === 'all' || curTab === 'afford') && cursor >= 990000)
+                 || (curTab === 'supreme' && cursor >= 10000);
+    $('btnMore').style.display = exhausted ? 'none' : '';
+    $('emptyTip').style.display = added === 0 && $('skinGrid').children.length === 0 ? '' : 'none';
+    // 慢设备兜底: 首屏不足 PAGE 张时逐帧续渲染补满(冷启动主线程繁忙时预算会被截断)
+    if (!exhausted && $('skinGrid').children.length < PAGE) {
+      filling = true;
+      var tabAtCall = curTab;
+      setTimeout(function () {
+        if (!filling || curTab !== tabAtCall) return;
+        loadMore();
+      }, 80);
+    } else {
+      filling = false;
+    }
+  }
+
+  /* ---------- 详情 ---------- */
+  function openDetail(id) {
+    var sk = G.get(id);
+    var minis = '';
+    for (var i = 0; i < 8; i++) minis += '<span class="mini" style="left:' + (4 + i * 12) + '%;animation-delay:' + (i * 0.4) + 's">' + sk.emoji + '</span>';
+    $('dPrev').style.background = 'linear-gradient(135deg,' + sk.palette[0] + ',' + sk.palette[1] + ')';
+    $('dPrev').innerHTML = minis + '<span style="filter:drop-shadow(3px 3px 0 rgba(0,0,0,.4))">' + sk.emoji + '</span>';
+    $('dName').textContent = sk.name;
+    $('dTags').innerHTML =
+      '<span class="dtag" style="background:' + sk.chip + '">' + sk.tierName + '</span>' +
+      '<span class="dtag" style="background:#333">#' + sk.id + '</span>' +
+      '<span class="dtag" style="background:#00838f">' + sk.effectName + '</span>';
+    var how = '';
+    var btns = '';
+    var equipped = S.Reg.equipped() == id;
+    var owned = !!ownSet[id];
+    if (sk.supreme) {
+      var band = id < 994000 ? '至尊Ⅰ区(VIP1·累计¥6)' : id < 998000 ? '至尊Ⅱ区(VIP2·累计¥98)' : '至尊Ⅲ区(VIP3·累计¥648)';
+      how = '👑 至尊专享 · ' + band + '<br>特效：' + sk.effectDesc + '<br>技能：' + sk.perk.desc;
+      if (equipped) btns = '<span class="dtag" style="background:var(--mc-gold);color:#000">正在穿戴中</span>';
+      else if (owned) btns = '<button class="mc-btn green" id="btnAct">👕 穿上它</button>';
+      else if (S.supremeClaimable(id)) btns = '<button class="mc-btn gold" id="btnAct">👑 领取（VIP已达）</button>';
+      else btns = '<button class="mc-btn gold" id="btnPay">💰 去充值解锁</button>';
+    } else if (S.taskSkinOf(id)) {
+      var ts = S.taskSkinOf(id);
+      how = '🎯 任务限定 · 条件：' + ts.cond + '<br>特效：' + sk.effectDesc + '<br>技能：' + sk.perk.desc;
+      if (equipped) btns = '<span class="dtag" style="background:var(--mc-gold);color:#000">正在穿戴中</span>';
+      else if (owned) btns = '<button class="mc-btn green" id="btnAct">👕 穿上它</button>';
+      else if (ts.ok()) btns = '<button class="mc-btn gold" id="btnAct">🎯 领取（条件已达成）</button>';
+      else btns = '<span class="dtag" style="background:#555">🔒 条件未达成</span>';
+    } else {
+      var payP = discPrice(sk.price);
+      how = '💰 价格：' + payP + ' 💎（做每日任务赚钻石）<br>特效：' + sk.effectDesc + '<br>技能：' + sk.perk.desc;
+      if (equipped) btns = '<span class="dtag" style="background:var(--mc-gold);color:#000">正在穿戴中</span>';
+      else if (owned) btns = '<button class="mc-btn green" id="btnAct">👕 穿上它</button>';
+      else btns = '<button class="mc-btn green" id="btnAct">🛒 购买（' + payP + '💎）</button>';
+    }
+    $('dDesc').innerHTML = how;
+    $('dBtns').innerHTML = btns;
+    $('detailMask').classList.add('open');
+    var act = $('btnAct');
+    if (act) act.addEventListener('click', function () {
+      SFX.coin();
+        if (!ownSet[id]) {
+          var ok = false;
+          if (sk.supreme) ok = S.Reg.grant(id, '👑 至尊领取');
+          else if (S.taskSkinOf(id)) ok = S.Reg.grant(id, '🎯 任务领取');
+          else ok = Bank.spend(discPrice(sk.price), '购买皮肤') && S.Reg.grant(id, '购入');
+          if (!ok) return;
+        }
+      S.Reg.equip(id);
+      loadOwned(); refreshHero(); resetList(); renderTasks();
+      closeMask('detailMask');
+    });
+    var pay = $('btnPay');
+    if (pay) pay.addEventListener('click', function () { closeMask('detailMask'); openMask('payMask'); });
+  }
+
+  /* ---------- 扭蛋 ---------- */
+  function doGacha() {
+    var res = S.gachaRoll();
+    if (!res) return;
+    SFX.levelUp();
+    loadOwned();
+    var sk = res.sk;
+    $('gEmoji').textContent = sk.emoji;
+    $('gName').textContent = sk.name + (res.dup ? '（重复→折算40💎）' : '') + (res.jackpot ? ' ⚡超级幸运！' : '');
+    $('gTags').innerHTML = '<span class="dtag" style="background:' + sk.chip + '">' + sk.tierName + '</span><span class="dtag" style="background:#00838f">' + sk.effectName + '</span><span class="dtag" style="background:#333">#' + sk.id + '</span>';
+    $('gDesc').innerHTML = '特效：' + sk.effectDesc + '<br>技能：' + sk.perk.desc;
+    var gm = $('gachaMask');
+    gm.classList.remove('open'); void gm.offsetWidth; gm.classList.add('open');
+    refreshHero(); resetList(); renderTasks();
+  }
+
+  /* ---------- 每日任务 ---------- */
+  function renderTasks() {
+    var t = S.tasksToday();
+    var html = '';
+    S.TASKS.forEach(function (def) {
+      var c = t.c[def.id] | 0, done = c >= def.target, claimed = !!t.claim[def.id];
+      html += '<div class="task-row">' +
+        '<span class="task-name">' + def.name + '</span>' +
+        '<span class="task-prog">' + Math.min(c, def.target) + '/' + def.target + '</span>' +
+        '<span class="task-rew">+' + def.reward + '💎</span>' +
+        '<button class="mc-btn green" data-task="' + def.id + '" ' + (claimed ? 'disabled' : (done ? '' : 'disabled')) + '>' + (claimed ? '✅ 已领取' : (done ? '🪙 领取' : '进行中')) + '</button></div>';
+    });
+    $('taskList').innerHTML = html;
+    var btns = $('taskList').querySelectorAll('button[data-task]');
+    for (var i = 0; i < btns.length; i++) {
+      btns[i].addEventListener('click', function () {
+        if (S.claimTask(this.getAttribute('data-task'))) { SFX.coin(); refreshHero(); renderTasks(); }
+      });
+    }
+  }
+
+  /* ---------- 充值 ---------- */
+  function bindPay() {
+    var items = document.querySelectorAll('.pay-item');
+    for (var i = 0; i < items.length; i++) {
+      items[i].addEventListener('click', function () {
+        var y = +this.getAttribute('data-pay');
+        this.textContent = '⏳ 支付中...';
+        var self = this;
+        setTimeout(function () {
+          S.recharge(y);
+          SFX.unlock();
+          self.innerHTML = '<div class="rmb">¥' + y + '</div><div class="dia">' + (y * 100) + '💎</div><div class="tag">已到账</div>';
+          refreshHero(); resetList(); renderTasks();
+          toast('😄 "支付成功"（开玩笑的）！VIP ' + S.vipLv() + '，快去至尊区领皮肤！');
+        }, 700);
+      });
+    }
+  }
+
+  /* ---------- 弹窗/工具 ---------- */
+  function openMask(id) { $(id).classList.add('open'); }
+  function closeMask(id) { $(id).classList.remove('open'); }
+  var closes = document.querySelectorAll('[data-close]');
+  for (var c = 0; c < closes.length; c++) closes[c].addEventListener('click', function () { closeMask(this.getAttribute('data-close')); });
+  var masks = document.querySelectorAll('.mask');
+  for (var m = 0; m < masks.length; m++) masks[m].addEventListener('click', function (e) { if (e.target === this) this.classList.remove('open'); });
+
+  /* ---------- 事件绑定 ---------- */
+  var tabs = document.querySelectorAll('.tab');
+  for (var i = 0; i < tabs.length; i++) tabs[i].addEventListener('click', function () {
+    for (var j = 0; j < tabs.length; j++) tabs[j].classList.remove('on');
+    this.classList.add('on');
+    curTab = this.getAttribute('data-tab');
+    SFX.click();
+    resetList();
+  });
+  $('btnMore').addEventListener('click', function () { SFX.click(); loadMore(); });
+  $('btnJump').addEventListener('click', function () {
+    var v = Math.floor(+$('jumpId').value || 0);
+    if (!isFinite(v)) { toast('请输入 0~999999 的编号'); return; }
+    SFX.click();
+    openDetail(((v % 1000000) + 1000000) % 1000000);
+  });
+  $('btnGacha').addEventListener('click', doGacha);
+  $('btnRecharge').addEventListener('click', function () { SFX.click(); openMask('payMask'); });
+  $('btnUnequip').addEventListener('click', function () { S.Reg.unequip(); refreshHero(); resetList(); });
+  $('btnLucky').addEventListener('click', function () {
+    var id = (Math.random() * 1000000) | 0;
+    $('jumpId').value = id;
+    SFX.select();
+    openDetail(id);
+  });
+
+  /* ---------- 启动 ---------- */
+  loadOwned();
+  refreshHero();
+  renderTasks();
+  bindPay();
+  $('btnGacha').textContent = S.gachaFreeToday() ? '🎲 每日免费一抽' : '🎲 抽一次(' + S.gachaCost() + '💎)';
+  resetList();
+})();
+</script>
+</body>
+</html>

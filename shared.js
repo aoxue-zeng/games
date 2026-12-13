@@ -156,8 +156,17 @@
     window._toastTimer = setTimeout(function () { t.classList.remove('show'); }, 2500);
   };
 
-  if (document.readyState !== 'loading') { spawnFloatingBlocks(); initSoundToggle(); initTouchDetect(); initMobileMenu(); initLikes(); }
-  else document.addEventListener('DOMContentLoaded', function(){ spawnFloatingBlocks(); initSoundToggle(); initTouchDetect(); initMobileMenu(); initLikes(); });
+  if (document.readyState !== 'loading') { spawnFloatingBlocks(); initSoundToggle(); initTouchDetect(); initMobileMenu(); initLikes(); applySkinIfAny(); }
+  else document.addEventListener('DOMContentLoaded', function(){ spawnFloatingBlocks(); initSoundToggle(); initTouchDetect(); initMobileMenu(); initLikes(); applySkinIfAny(); });
+
+  /* 👕 皮肤系统: 方块生成后应用已装备皮肤(skins.js 提供, 未加载则跳过) */
+  function applySkinIfAny() {
+    if (!(window.SkinSys && SkinSys.Reg && SkinSys.Reg.equipped && SkinSys.Reg.equipped() != null)) return;
+    SkinSys.applySkin();
+    setTimeout(function () {          // 兜底: 部分页面方块为延迟生成
+      if (window.SkinSys && SkinSys.Reg.equipped() != null) SkinSys.applySkin();
+    }, 400);
+  }
 
   function initMobileMenu() {
     var nav = document.querySelector('.topbar nav');
@@ -401,6 +410,9 @@
     fab.className = 'ai-fab';
     fab.innerHTML = '🤖';
     fab.title = '智能助手';
+    if (window.SkinSys && SkinSys.Reg && SkinSys.Reg.equipped && SkinSys.Reg.equipped() != null) {
+      try { fab.innerHTML = SkinSys.get(SkinSys.Reg.equipped()).emoji; fab.dataset.skinSet = '1'; } catch (e) { }
+    }
     document.body.appendChild(fab);
 
     var panel = document.createElement('div');
@@ -740,6 +752,8 @@
       if (!Site.spend(1)) return; // 能量不足会弹补给窗
       var f = location.pathname.split('/').pop() || 'index.html';
       Site.playIncr(f);
+      Site.taskTrack('play');   // 👕 每日任务·玩局数
+      if (window.SkinSys) { try { SkinSys.track('play'); } catch (e) { } }
       var ai = Site.aiRoll();
       var m = document.createElement('div'); m.id = 'siteReport';
       m.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,.82);z-index:9998;display:flex;align-items:center;justify-content:center';
@@ -764,8 +778,20 @@
       var db = document.getElementById('rpDuo');
       if (db) db.onclick = function () { duo = true; db.textContent = '✅ 双人已就位'; db.disabled = true; db.style.opacity = .7; if (window.SFX) SFX.select(); };
     },
-    winGame: function (scoreTxt) { Site.gain(3, scoreTxt ? '(' + scoreTxt + ')' : '通关奖励'); },
+    winGame: function (scoreTxt) { Site.gain(3, scoreTxt ? '(' + scoreTxt + ')' : '通关奖励'); Site.taskTrack('win'); },
     loseGame: function () { Site.gain(1, '安慰奖，再来！'); },
+    /* 👕 皮肤·每日任务计数(自包含实现, 与 skins.js 共享 aox_tasks_<日期> 格式) */
+    taskTrack: function (id, n) {
+      try {
+        var d = new Date();
+        var ds = d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
+        var k = 'aox_tasks_' + ds;
+        var t = JSON.parse(localStorage.getItem(k) || 'null');
+        if (!t || t.day !== ds) t = { day: ds, c: {}, claim: {} };
+        t.c[id] = (t.c[id] | 0) + (n || 1);
+        localStorage.setItem(k, JSON.stringify(t));
+      } catch (e) { }
+    },
     aiScore: function (myScore, fmt) { // 与敌AI比分数，返回 true=赢过AI
       var last = window.__siteLastAI; if (!last || !last.enemy) return null;
       var aiS = Math.round(myScore * (2 - last.enemy.skill)); // skill高→AI分低门槛高
@@ -795,13 +821,17 @@
       var xp = Site.expLv();
       var achN = 0; try { achN = Site.ACH.length; } catch (e) { achN = 0; }
       var achG = 0; try { achG = Site.achGot(); } catch (e) { achG = 0; }
+      var dia = 0; try { dia = JSON.parse(localStorage.getItem('aox_diamonds') || '0') | 0; } catch (e) { dia = 0; } // 👕 钻石余额(自包含)
       h.innerHTML = petHtml +
         '<div style="background:#0d1b2acc;border:2px solid #000;box-shadow:0 3px 0 #000;padding:6px 12px;color:#fff;font-size:13px">🍫 <b style="color:#ffd700">' + e + '</b></div>' +
+        '<div id="hudDia" title="钻石 · 点击进入皮肤商店" style="background:#0d1b2acc;border:2px solid #000;box-shadow:0 3px 0 #000;padding:6px 12px;color:#fff;font-size:13px;cursor:pointer">💎 <b id="hudDiaN" style="color:#4dd0e1">' + dia + '</b></div>' +
         '<div id="hudExp" title="点击查看经验详情" style="background:#0d1b2acc;border:2px solid #000;box-shadow:0 3px 0 #000;padding:5px 12px;color:#fff;font-size:13px;cursor:pointer;text-align:center">⭐ <b style="color:#ffd700">Lv.' + xp.lv + '</b>' +
         '<div style="width:52px;height:5px;background:#000;margin:3px auto 1px;border:1px solid #000"><div style="height:100%;width:' + Math.min(100, Math.round(xp.rem / xp.need * 100)) + '%;background:linear-gradient(90deg,#42a5f5,#ffd700)"></div></div></div>' +
         '<div id="hudAch" title="成就殿堂" style="background:#0d1b2acc;border:2px solid #000;box-shadow:0 3px 0 #000;padding:8px 12px;color:#fff;font-size:13px;cursor:pointer;text-align:center">🏆 <b style="color:#ffd700">' + achG + '</b><span style="color:#78909c">/' + achN + '</span></div>';
       var he = document.getElementById('hudExp');
       if (he) he.onclick = function () { Site.expModal(); };
+      var hd = document.getElementById('hudDia');
+      if (hd) hd.onclick = function () { location.href = 'skins.html'; };
       var ha = document.getElementById('hudAch');
       if (ha) ha.onclick = function () { Site.achModal(); };
       var hp = document.getElementById('hudPet');
@@ -851,6 +881,7 @@
   };
   Site.gainExp = function (n, key, msg) {
     n = n || Site.EXP_PER_AWARD; key = key || '_misc';
+    if (window.SkinSys) { try { n = Math.max(1, Math.round(n * (1 + SkinSys.perk('exp') / 100))); } catch (e) { } } // 👕 皮肤经验加成
     var now = Date.now();
     var log = sget('aox_exp_log', {});
     var rec = log[key] || { cnt: 0, ts: 0 };
