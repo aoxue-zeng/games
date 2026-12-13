@@ -54,6 +54,25 @@
     border-radius:4px;
   }
   .shovel-btn.active { box-shadow: inset 2px 2px 0 0 #b5651d, 0 0 12px var(--mc-gold); border-color:var(--mc-gold); }
+  /* ===== 选关/选卡/结算 覆盖层 ===== */
+  .pvz-ov { position:fixed; inset:0; background:rgba(0,0,0,0.82); z-index:600; display:none; align-items:center; justify-content:center; padding:14px; }
+  .pvz-box { background:var(--mc-night); border:4px solid #000; box-shadow:0 0 0 3px var(--mc-gold), 0 0 50px #000; max-width:900px; width:100%; max-height:92vh; overflow:auto; padding:22px; color:#fff; }
+  .pvz-title { font-family:'Press Start 2P',monospace; font-size:15px; color:var(--mc-gold); text-align:center; margin-bottom:16px; }
+  .pvz-title.win { color:#4caf50; } .pvz-title.lose { color:#e53935; }
+  .pvz-sub { font-size:14px; color:#9ab; margin:8px 0; }
+  .pvz-btns { display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin-top:16px; }
+  .lvl-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(160px,1fr)); gap:10px; }
+  .lvl-card { background:#1b2a44; border:3px solid #000; box-shadow:inset 2px 2px 0 0 #2a3f5f; padding:10px; cursor:pointer; text-align:center; transition:transform .05s; }
+  .lvl-card:hover { transform:translate(-2px,-2px); }
+  .lvl-card.locked { opacity:.45; filter:grayscale(.8); cursor:not-allowed; }
+  .lvl-card.locked:hover { transform:none; }
+  .lvl-card.cleared { border-color:#4caf50; }
+  .lvl-card .ln { font-family:'Press Start 2P',monospace; font-size:9px; color:var(--mc-gold); }
+  .lvl-card .li { font-size:13px; margin:5px 0; }
+  .lvl-card .lr { font-size:16px; }
+  .seed-slots { display:flex; gap:6px; flex-wrap:wrap; justify-content:center; }
+  .seed-slot { width:56px; height:66px; border:3px dashed #456; background:#12213a; display:flex; align-items:center; justify-content:center; font-size:26px; }
+  .seed-pool { display:flex; gap:6px; flex-wrap:wrap; justify-content:center; max-height:300px; overflow:auto; padding:4px; background:#0d1b2a; border:2px solid #22304a; }
 </style>
 </head>
 <body>
@@ -79,7 +98,7 @@
 
 <div class="container center">
   <h1 class="title-3d" style="font-size:32px;">🌻 植物大战僵尸</h1>
-  <p class="subtitle">种植物守卫家园，挡住 30 波僵尸大军！</p>
+  <p class="subtitle">冒险模式 14 关 · 通关解锁新植物 · 通关后开启无尽模式！</p>
 
   <div style="margin-top:18px; display:flex; gap:16px; align-items:center; justify-content:center; flex-wrap:wrap;">
     <div class="sun-counter"><span class="sun-icon">☀️</span><span id="sunCount">500</span></div>
@@ -94,14 +113,16 @@
   </div>
 
   <p style="color:#fff;text-shadow:2px 2px 0 #000;font-size:15px;margin-top:12px;">
-    点击阳光收集 ☀️ · 选植物卡片再点草地种植 · 铲子可移除植物 · 挡住 30 波获胜
+    点击阳光收集 ☀️ · 选卡后点草地种植 · 铲子可移除 · 僵尸进屋前有小推车最后防线 🚜
   </p>
 
   <div style="margin-top:14px; display:flex; gap:14px; justify-content:center; flex-wrap:wrap;">
-    <button class="mc-btn green" id="startBtn">▶ 开始游戏</button>
+    <button class="mc-btn green" id="startBtn">▶ 开始冒险</button>
     <a href="games.html" class="mc-btn">← 返回大厅</a>
   </div>
 </div>
+
+<div id="pvzOv" class="pvz-ov"><div class="pvz-box" id="pvzOvBox"></div></div>
 
 <div class="ground" style="position:fixed; bottom:0; left:0; right:0; z-index:0;"></div>
 
@@ -119,7 +140,7 @@
   var CELL_W = 88, CELL_H = 84;
   var LAWN_X = 108, LAWN_Y = 40;
 
-  // ===== 植物定义（19 种）=====
+  // ===== 植物定义（19 种）—— unlock = 第几关起可在选卡中使用 =====
   var PLANTS = {
     sunflower:   { name:'向日葵', icon:'🌻', cost:25,  hp:80,  recharge:4,  unlock:1,
       desc:'产阳光' },
@@ -129,9 +150,9 @@
       desc:'高血量阻挡', wall:true },
     potato:      { name:'土豆地雷', icon:'🥔', cost:15,  hp:60,  recharge:8,  unlock:2,
       desc:'埋伏爆炸', potato:true },
-    snowpea:     { name:'寒冰射手', icon:'❄️', cost:75,  hp:100, recharge:5,  unlock:3,
+    snowpea:     { name:'寒冰射手', icon:'❄️', cost:75,  hp:100, recharge:5,  unlock:4,
       desc:'减速僵尸', fireRate:85,  damage:25, shooter:true, bulletType:'ice' },
-    cherry:      { name:'樱桃炸弹', icon:'🍒', cost:75,  hp:1,   recharge:20, unlock:4,
+    cherry:      { name:'樱桃炸弹', icon:'🍒', cost:75,  hp:1,   recharge:20, unlock:3,
       desc:'3x3范围爆炸', bomb:true },
     squash:      { name:'窝瓜', icon:'🥒', cost:25,  hp:1,   recharge:10, unlock:5,
       desc:'压扁僵尸', squash:true },
@@ -145,26 +166,52 @@
       desc:'超级肉盾', wall:true, tall:true },
     spikeweed:   { name:'地刺', icon:'🌵', cost:50,  hp:1,   recharge:6,  unlock:10,
       desc:'扎脚减速', spike:true },
+    jalapeno:    { name:'辣椒炸弹', icon:'🌶️', cost:125, hp:1,   recharge:25, unlock:11,
+      desc:'清整行僵尸', jalapeno:true },
+    cactus:      { name:'仙人掌', icon:'🌵', cost:125, hp:100, recharge:5,  unlock:12,
+      desc:'打地面+气球', fireRate:85, damage:25, shooter:true, bulletType:'spike', antiAir:true },
+    cabbage:     { name:'卷心菜投手', icon:'🥬', cost:100, hp:100, recharge:5,  unlock:13,
+      desc:'抛射越盾', fireRate:100, damage:35, shooter:true, bulletType:'cabbage', lob:true },
     iceshooter:  { name:'冰豌豆', icon:'🧊', cost:100, hp:100, recharge:5,  unlock:13,
       desc:'冰冻减速', fireRate:85,  damage:25, shooter:true, bulletType:'ice' },
-    jalapeno:    { name:'辣椒炸弹', icon:'🌶️', cost:125, hp:1,   recharge:25, unlock:12,
-      desc:'清整行僵尸', jalapeno:true },
-    cabbage:     { name:'卷心菜投手', icon:'🥬', cost:100, hp:100, recharge:5,  unlock:14,
-      desc:'抛射越盾', fireRate:100, damage:35, shooter:true, bulletType:'cabbage', lob:true },
-    cactus:      { name:'仙人掌', icon:'🌵', cost:125, hp:100, recharge:5,  unlock:11,
-      desc:'打地面+气球', fireRate:85, damage:25, shooter:true, bulletType:'spike', antiAir:true },
-    garlic:      { name:'大蒜', icon:'🧄', cost:50,  hp:200, recharge:8,  unlock:17,
-      desc:'让僵尸换行', garlic:true },
-    firepea:     { name:'火爆射手', icon:'🔥', cost:75,  hp:100, recharge:5,  unlock:18,
+    firepea:     { name:'火爆射手', icon:'🔥', cost:75,  hp:100, recharge:5,  unlock:14,
       desc:'火焰溅射', fireRate:85,  damage:30, shooter:true, bulletType:'fire', splash:50 },
-    gatling:     { name:'机枪豌豆', icon:'🔫', cost:200, hp:100, recharge:8,  unlock:20,
+    garlic:      { name:'大蒜', icon:'🧄', cost:50,  hp:200, recharge:8,  unlock:14,
+      desc:'让僵尸换行', garlic:true },
+    gatling:     { name:'机枪豌豆', icon:'🔫', cost:200, hp:100, recharge:8,  unlock:15,
       desc:'四连发', fireRate:85,  damage:25, shooter:true, bulletType:'pea', bulletCount:4 },
-    threepeater: { name:'三线射手', icon:'🎯', cost:150, hp:100, recharge:6,  unlock:22,
+    threepeater: { name:'三线射手', icon:'🎯', cost:150, hp:100, recharge:6,  unlock:15,
       desc:'三行齐射', fireRate:105, damage:25, shooter:true, bulletType:'pea', multiRow:true }
   };
   var CARD_ORDER = ['sunflower','peashooter','wallnut','potato','snowpea','cherry','squash','chomper',
     'doublepea','torchwood','tallnut','spikeweed','iceshooter','jalapeno','cabbage','cactus',
     'garlic','firepea','gatling','threepeater'];
+
+  // ===== 冒险模式关卡（14 关，通关奖励新植物，正版式推进）=====
+  var LEVELS = [
+    { name:'白天前院 1-1',  waves:6,  startSun:250, types:['normal'],                                              reward:['potato'] },
+    { name:'白天前院 1-2',  waves:7,  startSun:200, types:['normal','cone'],                                       reward:['cherry'] },
+    { name:'白天前院 1-3',  waves:8,  startSun:200, types:['cone','normal'],                                       reward:['snowpea'] },
+    { name:'白天前院 1-4',  waves:9,  startSun:175, types:['normal','cone','bucket'],                              reward:['squash'] },
+    { name:'夜晚前院 2-1',  waves:10, startSun:175, types:['cone','bucket'],                                       reward:['chomper'] },
+    { name:'夜晚前院 2-2',  waves:11, startSun:150, types:['bucket','newspaper'],                                  reward:['doublepea'] },
+    { name:'夜晚前院 2-3',  waves:12, startSun:150, types:['bucket','newspaper','imp'],                            reward:['torchwood'] },
+    { name:'泳池边 3-1',    waves:13, startSun:175, types:['imp','bucket','newspaper'],                            reward:['tallnut'] },
+    { name:'泳池边 3-2',    waves:14, startSun:150, types:['bucket','football'],                                   reward:['spikeweed'] },
+    { name:'雾夜 4-1',      waves:15, startSun:150, types:['football','newspaper','imp'],                          reward:['jalapeno'] },
+    { name:'雾夜 4-2',      waves:16, startSun:150, types:['football','balloon','bucket'],                         reward:['cactus'] },
+    { name:'屋顶 5-1',      waves:17, startSun:150, types:['football','balloon','gargantuar'],                     reward:['cabbage','iceshooter'] },
+    { name:'屋顶 5-2',      waves:18, startSun:150, types:['gargantuar','football','balloon','newspaper'],         reward:['firepea','garlic'] },
+    { name:'屋顶决战 5-3',  waves:20, startSun:150, types:['gargantuar','football','bucket','balloon','imp','newspaper'], reward:['gatling','threepeater'] }
+  ];
+
+  // ===== 进度存档 =====
+  var PROGRESS = { unlocked:1, cleared:{}, endless:false };
+  try {
+    var _pv = JSON.parse(localStorage.getItem('pvz_adv_v1') || 'null');
+    if (_pv) PROGRESS = _pv;
+  } catch (e) {}
+  function saveProgress() { try { localStorage.setItem('pvz_adv_v1', JSON.stringify(PROGRESS)); } catch (e) {} }
 
   // ===== 僵尸定义（8 种）=====
   var ZOMBIES = {
@@ -179,23 +226,27 @@
   };
 
   var state, grid, plants, zombies, bullets, suns, particles, selectedCard, shovelMode, mouse;
+  var session = { levelIdx:-1, seeds:[], endless:false };   // 当前会话: 冒险关卡/无尽
+  var mowers = [true, true, true, true, true];              // 小推车(每行一辆最后防线)
+  var mowerAnims = [];                                      // 出动的推车动画
 
   function init(){
     state = { running:false, over:false, won:false, sun:500, wave:0, totalWaves:30,
-              waveProgress:0, zombiesInWave:0, zombiesSpawned:0,
+              waveProgress:0, zombiesInWave:0, zombiesSpawned:0, plan:null, levelName:'冒险模式',
               spawnTick:0, sunDropTick:0, flagWave:false, msg:'', waveActive:false,
               betweenTimer:0 };
     grid = [];
     for(var r=0;r<ROWS;r++){ grid.push(new Array(COLS).fill(null)); }
     plants=[]; zombies=[]; bullets=[]; suns=[]; particles=[];
+    mowers=[true,true,true,true,true]; mowerAnims=[];
     selectedCard=null; shovelMode=false; mouse={x:0,y:0};
     CARD_ORDER.forEach(function(k){ PLANTS[k]._cd=0; });
-    buildCards(); updateHud();
+    updateHud();
   }
 
-  function buildCards(){
+  function buildCards(seeds){
     var bar = document.getElementById('cardBar'); bar.innerHTML='';
-    CARD_ORDER.forEach(function(key){
+    seeds.forEach(function(key){
       var p = PLANTS[key];
       var card = document.createElement('div');
       card.className='plant-card'; card.dataset.key=key;
@@ -209,7 +260,6 @@
     if(!state.running||state.over) return;
     AOXSound.ensure();
     var p = PLANTS[key];
-    if(state.wave+1 < p.unlock){ SFX.error(); toast(p.name+' 第 '+p.unlock+' 波解锁'); return; }
     if(state.sun < p.cost){ SFX.error(); toast('阳光不够！'); return; }
     if(p._cd && p._cd>0){ SFX.error(); toast(p.name+' 冷却中'); return; }
     SFX.select();
@@ -219,19 +269,11 @@
   }
 
   function updateCardUI(){
-    document.querySelectorAll('.plant-card').forEach(function(c){
+    document.querySelectorAll('#cardBar .plant-card').forEach(function(c){
       var key=c.dataset.key; var p=PLANTS[key];
-      var unlocked = state.wave+1 >= p.unlock;
-      var disabled = !unlocked || state.sun < p.cost || (p._cd && p._cd>0);
-      c.classList.toggle('locked', !unlocked);
-      c.classList.toggle('disabled', unlocked && (state.sun < p.cost || (p._cd && p._cd>0)));
+      var disabled = state.sun < p.cost || (p._cd && p._cd>0);
+      c.classList.toggle('disabled', disabled);
       c.classList.toggle('selected', key===selectedCard);
-      // 锁定标签
-      var lock=c.querySelector('.lock-tag');
-      if(!unlocked){
-        if(!lock){ lock=document.createElement('div'); lock.className='lock-tag'; c.appendChild(lock); }
-        lock.innerHTML='🔒'+p.unlock+'波';
-      } else if(lock){ lock.remove(); }
       // 冷却遮罩
       var ov = c.querySelector('.cd-overlay');
       if(p._cd && p._cd>0){
@@ -244,7 +286,7 @@
   function updateHud(){
     document.getElementById('sunCount').textContent = state.sun;
     document.getElementById('waveFill').style.width = Math.min(100, state.waveProgress)+'%';
-    document.getElementById('waveLabel').textContent = '第 '+(state.wave+1)+' / '+state.totalWaves+' 波';
+    document.getElementById('waveLabel').textContent = state.levelName+' · 第 '+(state.wave+1)+'/'+state.totalWaves+' 波';
   }
 
   // ===== 阳光 =====
@@ -278,10 +320,26 @@
     updateHud(); updateCardUI();
   }
 
-  // ===== 波次（30 波）=====
-  // 每波：类型池 + 数量 + 旗波标记；血量倍率由 waveHpMult 计算
-  function waveHpMult(wave){ return 1 + wave*0.045; } // 第0波1.0，第29波约2.3
-  var WAVE_PLAN = [
+  // ===== 波次 =====
+  // 冒险: 每关由 buildPlan 生成; 无尽: ENDLESS_PLAN 原 30 波
+  function waveHpMult(wave){
+    if(session.endless) return 1 + wave*0.045;
+    return 0.78 + session.levelIdx*0.12 + wave*0.035;
+  }
+  function buildPlan(i){
+    var L = LEVELS[i], plan = [];
+    for(var w=0;w<L.waves;w++){
+      var count = Math.min(4 + Math.round(w*0.9) + i, 26);
+      var flag = ((w+1)%5===0) || w===L.waves-1;
+      // 僵尸种类随波次渐进登场
+      var types = L.types.filter(function(t, idx){ return (w+1) >= 1 + idx*1.5; });
+      if(!types.length) types = [L.types[0]];
+      if(flag) count = Math.round(count*1.4);
+      plan.push({count:count, types:types, flag:flag, final:w===L.waves-1});
+    }
+    return plan;
+  }
+  var ENDLESS_PLAN = [
     {count:4,  types:['normal']},
     {count:5,  types:['normal','normal','cone']},
     {count:6,  types:['normal','cone']},
@@ -314,23 +372,18 @@
   ];
 
   function startWave(){
-    if(state.wave>=WAVE_PLAN.length){ winGame(); return; }
-    var plan = WAVE_PLAN[state.wave];
+    if(state.wave>=state.plan.length){ winGame(); return; }
+    var plan = state.plan[state.wave];
     state.zombiesInWave = plan.count;
     state.zombiesSpawned = 0;
     state.flagWave = !!plan.flag;
     state.waveActive = true;
-    // 解锁通知
-    CARD_ORDER.forEach(function(k){
-      var p=PLANTS[k];
-      if(p.unlock===state.wave+1){ SFX.unlock(); toast('🔓 解锁 '+p.name+'！'); }
-    });
-    if(plan.flag){ SFX.roar(); toast('⚠ 第 '+(state.wave+1)+' 波 · 大波僵尸来袭！'); }
-    else toast('第 '+(state.wave+1)+' 波开始！');
+    if(plan.flag){ SFX.roar(); toast('⚠ '+(session.endless?'':''+state.levelName+' · ')+'第 '+(state.wave+1)+' 波 · 大波僵尸来袭！'); }
+    else toast((session.endless?'':''+state.levelName+' · ')+'第 '+(state.wave+1)+' 波开始！');
   }
 
   function spawnZombie(){
-    var plan = WAVE_PLAN[state.wave];
+    var plan = state.plan[state.wave];
     var t = plan.types[Math.floor(Math.random()*plan.types.length)];
     var z = ZOMBIES[t];
     var mult = waveHpMult(state.wave);
@@ -594,7 +647,10 @@
       // 飞行僵尸只被仙人掌/投手攻击，直接前进
       if(zm.flying){
         zm.x -= zm.speed * (zm.slow>0?0.5:1);
-        if(zm.x < LAWN_X-10){ loseGame(); return; }
+        if(zm.x < LAWN_X-10){
+          if(mowers[zm.r]){ mowers[zm.r]=false; mowerAnims.push({r:zm.r, x:LAWN_X-30}); SFX.roar(); toast('🚜 小推车出击！'); }
+          else if(!mowerAnims.some(function(m){return m.r===zm.r;})){ loseGame(); return; }
+        }
         if(zm.hp<=0){ spawnParticles(zm.x, zm.y, zm.color, 14); SFX.hit(); zombies.splice(z,1); }
         continue;
       }
@@ -617,11 +673,29 @@
         zm.eating=false;
         zm.x -= zm.speed * (zm.slow>0?0.5:1);
       }
-      if(zm.x < LAWN_X-10){ loseGame(); return; }
+      if(zm.x < LAWN_X-10){
+        if(mowers[zm.r]){
+          mowers[zm.r]=false; mowerAnims.push({r:zm.r, x:LAWN_X-30});
+          SFX.roar(); spawnParticles(zm.x, zm.y, '#8bc34a', 12); toast('🚜 小推车出击！');
+        } else if(!mowerAnims.some(function(m){return m.r===zm.r;})){
+          loseGame(); return;
+        }
+      }
       if(zm.hp<=0){
         spawnParticles(zm.x, zm.y, zm.color, 14); SFX.hit();
         zombies.splice(z,1);
       }
+    }
+
+    // 小推车出动动画（碾过同行僵尸）
+    for(var ma=mowerAnims.length-1;ma>=0;ma--){
+      var mm=mowerAnims[ma];
+      mm.x += 11;
+      for(var mz=zombies.length-1;mz>=0;mz--){
+        var zmm=zombies[mz];
+        if(zmm.r===mm.r && Math.abs(zmm.x-mm.x)<40){ damageZombie(zmm, 9999); spawnParticles(zmm.x, zmm.y, '#8bc34a', 10); }
+      }
+      if(mm.x > W+40) mowerAnims.splice(ma,1);
     }
 
     // 阳光（落地后自动收取）
@@ -660,8 +734,166 @@
       particles.push({x:x,y:y,vx:Math.cos(a)*s,vy:Math.sin(a)*s-2,life:30,color:color,size:2+Math.random()*3}); }
   }
 
-  function winGame(){ state.won=true; state.over=true; state.running=false; AOXSound.stopBGM(); SFX.win(); toast('🎉 守卫成功！击退 30 波僵尸！'); }
-  function loseGame(){ state.over=true; state.running=false; AOXSound.stopBGM(); SFX.lose(); toast('💀 僵尸吃掉了你的脑子！'); }
+  function winGame(){
+    state.won=true; state.over=true; state.running=false; AOXSound.stopBGM(); SFX.win();
+    if(session.endless){ toast('♾ 无尽模式通关！30 波僵尸全军覆没！'); }
+    else {
+      var i=session.levelIdx;
+      PROGRESS.cleared[i]=true;
+      PROGRESS.unlocked=Math.max(PROGRESS.unlocked, Math.min(LEVELS.length, i+2));
+      if(i>=LEVELS.length-1) PROGRESS.endless=true;
+      saveProgress();
+      toast('🎉 '+state.levelName+' 通关！');
+    }
+    showResult(true);
+  }
+  function loseGame(){
+    if(state.over) return;
+    state.over=true; state.running=false; AOXSound.stopBGM(); SFX.lose();
+    toast('💀 僵尸吃掉了你的脑子！');
+    showResult(false);
+  }
+
+  // ===== 结算/选关/选卡 覆盖层 =====
+  function showResult(won){
+    var box=document.getElementById('pvzOvBox');
+    var html='';
+    if(won && !session.endless){
+      var i=session.levelIdx, L=LEVELS[i];
+      var rew=(L.reward||[]).map(function(k){ return PLANTS[k].icon+' '+PLANTS[k].name; }).join('、');
+      html='<div class="pvz-title win">🎉 第 '+(i+1)+' 关通关！</div>'+
+        '<p class="pvz-sub">奖励新植物：<b style="color:#ffd700">'+rew+'</b>（下一关可用）</p>';
+      var btns='';
+      if(i+1<LEVELS.length) btns+='<button class="mc-btn green" data-act="next">▶ 下一关</button>';
+      btns+='<button class="mc-btn gold" data-act="replay">🔁 再玩一次</button><button class="mc-btn" data-act="select">📚 返回选关</button>';
+      html+='<div class="pvz-btns">'+btns+'</div>';
+    } else if(won){
+      html='<div class="pvz-title win">♾ 无尽模式通关！</div><p class="pvz-sub">30 波僵尸全军覆没，你是真正的植物大师！</p>'+
+        '<div class="pvz-btns"><button class="mc-btn gold" data-act="replay">🔁 再来一次</button><button class="mc-btn" data-act="select">📚 返回选关</button></div>';
+    } else {
+      html='<div class="pvz-title lose">💀 脑子被吃掉了</div>'+
+        '<p class="pvz-sub">坚持到了第 '+(state.wave+1)+' 波'+(session.endless?'':'（'+state.levelName+'）')+'</p>'+
+        '<div class="pvz-btns"><button class="mc-btn green" data-act="replay">🔁 再试一次</button><button class="mc-btn" data-act="select">📚 返回选关</button></div>';
+    }
+    box.innerHTML=html;
+    document.getElementById('pvzOv').style.display='flex';
+    box.querySelectorAll('[data-act]').forEach(function(b){
+      b.addEventListener('click', function(){
+        var act=b.getAttribute('data-act');
+        document.getElementById('pvzOv').style.display='none';
+        if(act==='replay'){ beginLevel(session.levelIdx, session.seeds, session.endless); }
+        else if(act==='next'){ beginLevel(session.levelIdx+1, defaultSeeds(session.levelIdx+1), false); }
+        else { showLevelSelect(); }
+      });
+    });
+  }
+
+  function defaultSeeds(i){
+    var endless=(i===-1), num=i+1;
+    var pool=CARD_ORDER.filter(function(k){ return endless || PLANTS[k].unlock<=num; });
+    if(!pool.length) pool=CARD_ORDER.slice();
+    var pick=['sunflower','peashooter','wallnut'].filter(function(k){ return pool.indexOf(k)>=0; });
+    for(var j=0;j<pool.length && pick.length<8;j++){ if(pick.indexOf(pool[j])<0) pick.push(pool[j]); }
+    return pick;
+  }
+
+  function showLevelSelect(){
+    var box=document.getElementById('pvzOvBox');
+    var html='<div class="pvz-title">📚 冒险模式 · 选择关卡</div><div class="lvl-grid">';
+    LEVELS.forEach(function(L,i){
+      var locked=(i+1)>PROGRESS.unlocked, cleared=!!PROGRESS.cleared[i];
+      var rew=(L.reward||[]).map(function(k){ return PLANTS[k].icon; }).join('');
+      html+='<div class="lvl-card'+(locked?' locked':'')+(cleared?' cleared':'')+'" data-lvl="'+i+'">'+
+        '<div class="ln">第 '+(i+1)+' 关'+(cleared?' ★':'')+(locked?' 🔒':'')+'</div>'+
+        '<div class="li">'+L.name+' · '+L.waves+'波</div>'+
+        '<div class="lr">奖励 '+rew+'</div></div>';
+    });
+    html+='<div class="lvl-card'+(PROGRESS.endless?'':' locked')+'" data-endless="1">'+
+      '<div class="ln">♾ 无尽模式'+(PROGRESS.endless?'':' 🔒')+'</div>'+
+      '<div class="li">30 波 · 全植物</div><div class="lr">通关第14关解锁</div></div>';
+    html+='</div><p class="pvz-sub" style="text-align:center">⭐=已通关 · 通关解锁新植物，进度自动保存</p>';
+    box.innerHTML=html;
+    document.getElementById('pvzOv').style.display='flex';
+    box.querySelectorAll('[data-lvl]').forEach(function(c){
+      c.addEventListener('click', function(){
+        var i=+c.getAttribute('data-lvl');
+        if((i+1)>PROGRESS.unlocked){ SFX.error(); toast('🔒 先通关第 '+PROGRESS.unlocked+' 关'); return; }
+        showSeedSelect(i);
+      });
+    });
+    var en=box.querySelector('[data-endless]');
+    en.addEventListener('click', function(){
+      if(!PROGRESS.endless){ SFX.error(); toast('🔒 通关第 14 关解锁无尽模式'); return; }
+      showSeedSelect(-1);
+    });
+  }
+
+  function showSeedSelect(i){
+    var endless=(i===-1), num=i+1;
+    var pool=CARD_ORDER.filter(function(k){ return endless || PLANTS[k].unlock<=num; });
+    var saved=null;
+    try { saved=JSON.parse(localStorage.getItem('pvz_seeds_'+i)||'null'); } catch(e){}
+    var cur=(saved&&saved.length)? saved.filter(function(k){ return pool.indexOf(k)>=0; }) : defaultSeeds(i);
+    cur=cur.slice(0,8);
+    if(!cur.length) cur=defaultSeeds(i);
+    var box=document.getElementById('pvzOvBox');
+    box.innerHTML='<div class="pvz-title">🃏 '+(endless?'♾ 无尽模式':'第 '+(i+1)+' 关 '+LEVELS[i].name)+' · 选卡</div>'+
+      '<p class="pvz-sub" style="text-align:center">最多带 8 张 · 点下方植物加入/移除出战卡</p>'+
+      '<div class="seed-slots" id="seedSlots"></div>'+
+      '<div class="seed-pool" id="seedPool" style="margin-top:10px"></div>'+
+      '<div class="pvz-btns"><button class="mc-btn" data-act="rec">✨ 推荐搭配</button>'+
+      '<button class="mc-btn green" data-act="go">▶ 开始战斗</button>'+
+      '<button class="mc-btn" data-act="back">← 返回选关</button></div>';
+    render();
+    document.getElementById('pvzOv').style.display='flex';
+    box.querySelectorAll('[data-act]').forEach(function(b){
+      b.addEventListener('click', function(){
+        var act=b.getAttribute('data-act');
+        if(act==='rec'){ cur=defaultSeeds(i); render(); SFX.select(); }
+        else if(act==='back'){ showLevelSelect(); }
+        else if(act==='go'){
+          if(cur.length===0){ toast('至少选 1 张卡！'); return; }
+          beginLevel(i, cur, endless);
+        }
+      });
+    });
+    function render(){
+      var slots='';
+      for(var k=0;k<8;k++){ slots+='<div class="seed-slot">'+(cur[k]?PLANTS[cur[k]].icon:'')+'</div>'; }
+      document.getElementById('seedSlots').innerHTML=slots;
+      var poolHtml='';
+      pool.forEach(function(k){
+        var sel=cur.indexOf(k)>=0;
+        poolHtml+='<div class="plant-card'+(sel?' selected':'')+'" data-k="'+k+'"><div class="icon">'+PLANTS[k].icon+'</div><div class="cost">'+PLANTS[k].name+'</div></div>';
+      });
+      document.getElementById('seedPool').innerHTML=poolHtml;
+      document.getElementById('seedPool').querySelectorAll('.plant-card').forEach(function(c){
+        c.addEventListener('click', function(){
+          var k=this.getAttribute('data-k'); SFX.click();
+          var idx=cur.indexOf(k);
+          if(idx>=0) cur.splice(idx,1);
+          else if(cur.length<8) cur.push(k);
+          else toast('最多带 8 张卡！');
+          try { localStorage.setItem('pvz_seeds_'+i, JSON.stringify(cur)); } catch(e){}
+          render();
+        });
+      });
+    }
+  }
+
+  function beginLevel(i, seeds, endless){
+    session={ levelIdx:i, seeds:seeds.slice(), endless:!!endless };
+    init();
+    state.plan = endless ? ENDLESS_PLAN : buildPlan(i);
+    state.totalWaves = state.plan.length;
+    state.levelName = endless ? '无尽模式' : LEVELS[i].name;
+    state.sun = endless ? 500 : LEVELS[i].startSun;
+    buildCards(seeds); updateCardUI(); updateHud();
+    document.getElementById('pvzOv').style.display='none';
+    state.running=true; state.betweenTimer=300;
+    AOXSound.ensure(); AOXSound.startBGM('game'); SFX.select();
+    toast(endless ? '♾ 无尽模式开始！全植物出击！' : '🌻 '+state.levelName+' 开始！先种向日葵！');
+  }
 
   // ===== 渲染 =====
   function roundRect(x,y,w,h,r){
@@ -979,6 +1211,20 @@
     for(var a=0;a<8;a++){ var ang=a/8*Math.PI*2+su.bob; ctx.fillStyle='#ffd700'; ctx.fillRect(x+Math.cos(ang)*17-2, y+Math.sin(ang)*17-2, 4,4); }
   }
 
+  function drawMower(x, y, moving){
+    ctx.save();
+    ctx.fillStyle='rgba(0,0,0,0.25)'; ctx.beginPath(); ctx.ellipse(x,y+14,16,4,0,0,7); ctx.fill();
+    ctx.fillStyle='#2e7d32'; roundRect(x-14,y-8,28,14,4); ctx.fill();
+    ctx.fillStyle='#43a047'; ctx.fillRect(x-12,y-6,24,5);
+    ctx.strokeStyle='#616161'; ctx.lineWidth=3;
+    ctx.beginPath(); ctx.moveTo(x-10,y-8); ctx.lineTo(x-18,y-24); ctx.stroke();
+    ctx.fillStyle = moving ? (Math.floor(Date.now()/60)%2?'#e53935':'#ff9800') : '#9e9e9e';
+    ctx.fillRect(x+12,y-2,10,8);
+    ctx.fillStyle='#212121'; ctx.beginPath(); ctx.arc(x-8,y+8,5,0,7); ctx.fill(); ctx.beginPath(); ctx.arc(x+6,y+8,5,0,7); ctx.fill();
+    ctx.fillStyle='#616161'; ctx.beginPath(); ctx.arc(x-8,y+8,2,0,7); ctx.fill(); ctx.beginPath(); ctx.arc(x+6,y+8,2,0,7); ctx.fill();
+    ctx.restore();
+  }
+
   function drawBullet(bu){
     // 拖尾
     ctx.fillStyle='rgba(255,255,255,0.3)';
@@ -1001,6 +1247,9 @@
     sky.addColorStop(0,'#7ec0ee'); sky.addColorStop(1,'#5fb53f');
     ctx.fillStyle=sky; ctx.fillRect(0,0,W,H);
     drawLawn();
+    // 待命/出动小推车
+    for(var mr=0;mr<ROWS;mr++){ if(mowers[mr]) drawMower(LAWN_X-26, LAWN_Y+mr*CELL_H+CELL_H/2, 0); }
+    mowerAnims.forEach(function(mm){ drawMower(mm.x, LAWN_Y+mm.r*CELL_H+CELL_H/2, 1); });
 
     // 按行排序绘制
     var allEntities=[];
@@ -1040,19 +1289,19 @@
       ctx.textAlign='center';
       if(state.won){
         ctx.fillStyle='#4caf50'; ctx.font='30px "Press Start 2P", monospace';
-        ctx.fillText('🎉 守卫成功！', W/2, H/2-20);
+        ctx.fillText('🎉 通关！', W/2, H/2-20);
         ctx.fillStyle='#ffd700'; ctx.font='14px "Press Start 2P", monospace';
-        ctx.fillText('击退了全部 30 波僵尸', W/2, H/2+15);
+        ctx.fillText(state.levelName+' 守卫成功', W/2, H/2+15);
       } else if(state.over){
         ctx.fillStyle='#e53935'; ctx.font='30px "Press Start 2P", monospace';
         ctx.fillText('游戏结束', W/2, H/2-20);
         ctx.fillStyle='#fff'; ctx.font='12px "Press Start 2P", monospace';
-        ctx.fillText('坚持到了第 '+(state.wave+1)+' 波', W/2, H/2+15);
+        ctx.fillText(state.levelName+' · 坚持到了第 '+(state.wave+1)+' 波', W/2, H/2+15);
       } else {
-        ctx.fillStyle='#ffd700'; ctx.font='24px "Press Start 2P", monospace';
-        ctx.fillText('准备就绪', W/2, H/2-10);
+        ctx.fillStyle='#ffd700'; ctx.font='22px "Press Start 2P", monospace';
+        ctx.fillText('🌻 植物大战僵尸', W/2, H/2-10);
         ctx.fillStyle='#fff'; ctx.font='12px "Press Start 2P", monospace';
-        ctx.fillText('点击开始按钮 · 30 波挑战', W/2, H/2+25);
+        ctx.fillText('点击「开始冒险」选择关卡 · 通关解锁新植物', W/2, H/2+25);
       }
     }
   }
@@ -1095,15 +1344,22 @@
   });
 
   function start(){
-    init(); state.running=true; state.betweenTimer=300;
-    AOXSound.ensure(); AOXSound.startBGM('game'); SFX.select();
-    toast('种向日葵产阳光，豌豆射手打僵尸！植物随波次解锁');
+    AOXSound.ensure();
+    showLevelSelect();
   }
 
   function loop(){ update(); draw(); requestAnimationFrame(loop); }
 
   document.getElementById('startBtn').addEventListener('click', start);
   init(); loop();
+  // 调试探针(无害): __pvz.state() 读内部状态, __pvz.win()/lose() 快进结算
+  window.__pvz = {
+    state: function(){ return state; },
+    progress: function(){ return PROGRESS; },
+    session: function(){ return session; },
+    win: function(){ winGame(); },
+    lose: function(){ loseGame(); }
+  };
 })();
 </script>
 </body>
