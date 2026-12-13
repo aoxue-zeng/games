@@ -843,6 +843,8 @@
           }, 1200);
         });
         hd.addEventListener('pointerup', function () { clearTimeout(_lpT); });
+        hd.addEventListener('pointercancel', function () { clearTimeout(_lpT); });   // 手机: 手势被系统打断(滚动/来电)时取消
+        hd.addEventListener('contextmenu', function (e) { e.preventDefault(); });     // 手机: 长按不弹系统菜单
         hd.addEventListener('pointerleave', function () { clearTimeout(_lpT); });
         hd.addEventListener('click', function () { if (!_lpFired) location.href = 'skins.html'; });
       }
