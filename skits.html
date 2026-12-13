@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🎭 秘密剧场 - AoXuan</title>
+<link rel="stylesheet" href="style.css?v=20261212e">
+<style>
+  body{padding-top:70px;min-height:100vh}
+  .wrap{max-width:1000px;margin:0 auto;padding:18px}
+  .hero{display:flex;gap:12px;align-items:center;flex-wrap:wrap;background:var(--mc-night);border:4px solid #000;box-shadow:inset -3px -3px 0 rgba(0,0,0,.4),inset 3px 3px 0 rgba(255,255,255,.12);padding:14px 18px;margin-bottom:14px}
+  .hero h1{font-family:'Press Start 2P';font-size:16px;color:var(--mc-gold);margin:0}
+  .hero .prog{font-family:'Press Start 2P';font-size:11px;color:#9ab;margin-left:auto}
+  .grip{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px}
+  .scard{background:var(--mc-panel);border:4px solid #000;box-shadow:inset -3px -3px 0 rgba(0,0,0,.3),inset 3px 3px 0 rgba(255,255,255,.65);cursor:pointer;position:relative;overflow:hidden}
+  .scard:hover{transform:translate(-3px,-3px);box-shadow:6px 6px 0 rgba(0,0,0,.4)}
+  .scard .poster{height:110px;display:flex;align-items:center;justify-content:center;font-size:54px;border-bottom:4px solid #000;position:relative;overflow:hidden}
+  .scard .seen{position:absolute;top:6px;right:6px;background:#4caf50;color:#fff;font-family:'Press Start 2P';font-size:8px;padding:3px 6px;border:2px solid #000}
+  .scard .info{padding:10px}
+  .scard .info h4{margin:0 0 6px;font-size:14px;color:#222}
+  .scard .info .meta{font-size:11px;color:#666}
+  .mask{position:fixed;inset:0;background:rgba(0,0,0,.88);z-index:3000;display:none;align-items:center;justify-content:center;padding:16px}
+  .mask.open{display:flex}
+  .theater{background:#0d1b2a;border:4px solid #000;box-shadow:0 0 0 3px var(--mc-gold),0 0 60px #000;max-width:560px;width:100%;min-height:380px;display:flex;flex-direction:column;position:relative}
+  .th-head{display:flex;align-items:center;gap:10px;padding:14px 18px;border-bottom:3px solid #22304a}
+  .th-head b{color:var(--mc-gold);font-family:'Press Start 2P';font-size:12px}
+  .th-head .x{margin-left:auto;cursor:pointer;color:#9ab;font-size:18px}
+  .th-head .auto{cursor:pointer;font-size:13px;color:#9ab;border:2px solid #22304a;padding:4px 8px;user-select:none}
+  .th-head .auto.on{color:#4caf50;border-color:#4caf50}
+  .stage{flex:1;display:flex;flex-direction:column;justify-content:flex-end;padding:22px;min-height:300px;cursor:pointer}
+  .bub{display:flex;gap:10px;align-items:flex-start;animation:bubIn .25s ease-out}
+  @keyframes bubIn{from{transform:translateY(14px);opacity:0}to{transform:none;opacity:1}}
+  .bub .face{font-size:38px;filter:drop-shadow(2px 2px 0 rgba(0,0,0,.5));flex-shrink:0}
+  .bub .txt{background:#1b2a44;border:3px solid #000;box-shadow:inset -2px -2px 0 rgba(0,0,0,.35);color:#e8eef7;font-size:15px;line-height:1.7;padding:12px 16px;border-radius:4px;position:relative}
+  .bub .txt b{color:var(--mc-diamond);font-size:12px;display:block;margin-bottom:4px}
+  .bub.punch .txt{background:#3a2a00;border-color:var(--mc-gold);color:var(--mc-gold);font-weight:bold;text-align:center;font-size:17px}
+  .bub.sys .txt{background:#222;border-color:#444;color:#ffab91;text-align:center}
+  .hint-tap{color:#567;font-size:11px;text-align:center;padding:10px;user-select:none}
+  .done-card{align-self:center;margin:auto;text-align:center;animation:bubIn .4s}
+  .done-card .big{font-size:64px}
+  .done-card h3{color:var(--mc-gold);font-family:'Press Start 2P';font-size:14px;margin:12px 0}
+  .done-card p{color:#9ab;font-size:13px}
+  .backnote{color:#567;font-size:12px;text-align:center;padding:14px}
+</style>
+</head>
+<body>
+<div class="floating-blocks"></div>
+<div class="topbar">
+  <div class="tb-left">
+    <button class="logo" onclick="if(history.length>1)history.back();else location.href='index.html'" style="cursor:pointer;border:none;background:none;color:inherit;font:inherit">← 返回</button>
+    <span class="logo">🎭 秘密剧场</span>
+  </div>
+  <nav><a href="index.html">🏠</a><a href="games.html">🎮</a><a href="study.html">📚</a></nav>
+</div>
+
+<div class="wrap">
+  <div class="hero">
+    <h1>🎭 秘密剧场</h1>
+    <span class="prog" id="prog">已看 0 / 8</span>
+  </div>
+  <div class="grip" id="skitGrid"></div>
+  <p class="backnote">这里存放着不能播的短剧 · 看完全部有惊喜</p>
+</div>
+
+<!-- 放映厅 -->
+<div class="mask" id="theaterMask">
+  <div class="theater" id="theater">
+    <div class="th-head">
+      <b id="thTitle"></b>
+      <span class="auto" id="thAuto">▶ 自动</span>
+      <span class="x" id="thClose">✕</span>
+    </div>
+    <div class="stage" id="thStage"></div>
+    <div class="hint-tap" id="thHint">点按任意处继续 · 长按✕关闭</div>
+  </div>
+</div>
+
+<script src="sound.js"></script>
+<script src="mobile.js"></script>
+<script src="skins.js?v=20261212f"></script>
+<script src="shared.js?v=20261212e"></script>
+<script>
+(function () {
+  "use strict";
+  var $ = function (id) { return document.getElementById(id); };
+  function sget(k, d) { try { var v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } }
+  function sset(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+
+  /* ============ 剧本库 ============ */
+  var SKITS = [
+    { id: 'klp1', emoji: '🟢', bg: 'linear-gradient(135deg,#2e7d32,#1b5e20)', title: '苦力怕要升职', lines: [
+      ['🟢 苦力怕', '老板，我想升职。我每天炸掉3个玩家的房子！'],
+      ['💀 骷髅HR', '那叫损坏公物。'],
+      ['🟢 苦力怕', '可玩家都叫我"会走路的TNT"，很有辨识度！'],
+      ['💀 骷髅HR', '……好吧。升你为"会走路的TNT主管"。'],
+      ['🟢 苦力怕', '耶！等等……主管是不是要亲自示范爆炸？'],
+      ['💀 骷髅HR', '公司传统。'],
+      ['SYS', '嘶嘶嘶……'],
+      ['🟢 苦力怕', '（消失）'],
+      ['💀 骷髅HR', '扣他整月骨粉。']] },
+    { id: 'ai', emoji: '🤖', bg: 'linear-gradient(135deg,#7c4dff,#311b92)', title: 'AI助手的报复', lines: [
+      ['🙋 玩家', '助手助手，推荐个好玩的游戏！'],
+      ['🤖 助手', '算术挑战！限时心算，边玩边学！'],
+      ['🙋 玩家', '不不，我要"好玩"的！'],
+      ['🤖 助手', '24点！四张牌算24，保证有解！'],
+      ['🙋 玩家', '我是来玩游戏的！！'],
+      ['🤖 助手', '好的，理解。推荐：数独。'],
+      ['🙋 玩家', '……你是学习中心派来的卧底吧？'],
+      ['🤖 助手', '检测到玩家不想学习。已上报家长端。']] },
+    { id: 'bargain', emoji: '👕', bg: 'linear-gradient(135deg,#ab47bc,#6a1b9a)', title: '皮肤店砍价大师', lines: [
+      ['🙋 玩家', '老板，传说皮肤3000钻，能便宜点吗？'],
+      ['👔 老板', '不还价，童叟无欺。'],
+      ['🙋 玩家', '我给你讲个笑话，你就便宜点呗。'],
+      ['👔 老板', '……你讲。'],
+      ['🙋 玩家', '我的钻石余额。'],
+      ['👔 老板', '哈哈哈哈确实好笑，0钻还想买传说？'],
+      ['🙋 玩家', '所以……能便宜点吗？'],
+      ['👔 老板', '能。去做每日任务，一天130钻，23天后再来。']] },
+    { id: 'tank', emoji: '🚙', bg: 'linear-gradient(135deg,#1565c0,#0d47a1)', title: '坦克的自白', lines: [
+      ['🚙 坦克', '跟你说个秘密：我以前出生在一堵墙里。'],
+      ['🔴 敌坦', '啊？那你怎么办？'],
+      ['🚙 坦克', '一动不能动，玩家急得直按WASD。'],
+      ['🔴 敌坦', '太惨了……后来呢？'],
+      ['🚙 坦克', '开发人把我搬了家！现在我一口气能跑52像素！'],
+      ['🔴 敌坦', '……才52像素？'],
+      ['🚙 坦克', '低调！怕玩家发现新地图，再把我砌回去。']] },
+    { id: 'pet', emoji: '🐱', bg: 'linear-gradient(135deg,#f5a340,#8d5524)', title: '宠物谈判专家', lines: [
+      ['🐱 宠物', '两块巧克力，卖一次萌。'],
+      ['🙋 主人', '一块！'],
+      ['🐱 宠物', '不可能。你看看我这毛，再看看我这眼睛。'],
+      ['🙋 主人', '一块半！'],
+      ['🐱 宠物', '两块，附赠原地转圈圈。'],
+      ['🙋 主人', '成交！等等……你会转圈吗？'],
+      ['🐱 宠物', '不会。但你可以闭上眼睛，用心想象。'],
+      ['🙋 主人', '……我感觉被一只猫谈判了。']] },
+    { id: 'vip', emoji: '👑', bg: 'linear-gradient(135deg,#ffd700,#b8860b)', title: '至尊皮肤的秘密', lines: [
+      ['🙋 玩家', '终于VIP3！领到至尊皮肤啦！'],
+      ['👑 至尊皮肤', '恭喜主人！我能让经验获取+40%！'],
+      ['🙋 玩家', '就这？我可是"充"了648！'],
+      ['👑 至尊皮肤', '主人，那是虚拟的648，你还想要什么自行车？'],
+      ['🙋 玩家', '……好像有道理。'],
+      ['👑 至尊皮肤', '而且你发现了吗——你一分真钱没花，白赚64800钻石。'],
+      ['🙋 玩家', '嘘！！别让站长听见！'],
+      ['👑 至尊皮肤', '（他就在剧场后排看着你）']] },
+    { id: 'homework', emoji: '📚', bg: 'linear-gradient(135deg,#43a047,#1b5e20)', title: '作业与存档', lines: [
+      ['👩 妈妈', '作业写完了吗？'],
+      ['🙋 玩家', '马上马上，我在存档！'],
+      ['👩 妈妈', '游戏能当饭吃吗？'],
+      ['🙋 玩家', '不能，但我的存档能！存了三年的存档！'],
+      ['👩 妈妈', '那你作业的存档呢？'],
+      ['🙋 玩家', '……新档还没建。'],
+      ['👩 妈妈', '很好。今晚通宵模式，禁止暂停，只有读书这个主线任务。'],
+      ['🙋 玩家', '妈妈你这难度设计得也太阴间了！']] },
+    { id: 'klp2', emoji: '💥', bg: 'linear-gradient(135deg,#e53935,#b71c1c)', title: '苦力怕上班第一天', lines: [
+      ['🟢 苦力怕', '大家好！我是新来的TNT主管。'],
+      ['🟪 末影人', '主管，客户来了怎么接待？'],
+      ['🟢 苦力怕', '按公司传统——悄悄靠近他，然后……'],
+      ['🟪 末影人', '然后？'],
+      ['🟢 苦力怕', '嘶嘶嘶——'],
+      ['SYS', '【轰】'],
+      ['🟪 末影人', '办公室没了。我传送走了，拜拜。'],
+      ['💀 骷髅HR', '（扶墙）建议……给他调去守门岗。'] ] }
+  ];
+
+  function seenMap() { return sget('aox_skits_seen', {}); }
+  function markSeen(id) { var m = seenMap(); m[id] = Date.now(); sset('aox_skits_seen', m); }
+  function seenCount() { var m = seenMap(), n = 0; for (var i = 0; i < SKITS.length; i++) if (m[SKITS[i].id]) n++; return n; }
+
+  /* ---------- 列表 ---------- */
+  function renderGrid() {
+    var m = seenMap();
+    var g = $('skitGrid'); g.innerHTML = '';
+    SKITS.forEach(function (s) {
+      var d = document.createElement('div');
+      d.className = 'scard';
+      d.innerHTML = '<div class="poster" style="background:' + s.bg + '">' + s.emoji + '</div>' +
+        (m[s.id] ? '<span class="seen">已看</span>' : '') +
+        '<div class="info"><h4>《' + s.title + '》</h4><div class="meta">' + s.lines.length + '幕 · ' + (m[s.id] ? '再看一遍' : '首映') + '</div></div>';
+      d.addEventListener('click', function () { openTheater(s); });
+      g.appendChild(d);
+    });
+    $('prog').textContent = '已看 ' + seenCount() + ' / ' + SKITS.length;
+    checkReward();
+  }
+
+  /* ---------- 放映厅 ---------- */
+  var cur = null, curIdx = 0, autoTimer = null, autoOn = false;
+  function openTheater(s) {
+    cur = s; curIdx = 0;
+    $('thTitle').textContent = '《' + s.title + '》';
+    $('theaterMask').classList.add('open');
+    showLine();
+    if (window.SFX) SFX.select();
+  }
+  function closeTheater() {
+    $('theaterMask').classList.remove('open');
+    stopAuto();
+    if (cur) markSeen(cur.id);
+    cur = null;
+    renderGrid();
+  }
+  function showLine() {
+    if (!cur) return;
+    var stage = $('thStage');
+    if (curIdx >= cur.lines.length) { finishSkit(); return; }
+    var L = cur.lines[curIdx];
+    var isSys = L[0] === 'SYS';
+    var isPunch = curIdx === cur.lines.length - 1;
+    var d = document.createElement('div');
+    d.className = 'bub' + (isSys ? ' sys' : '') + (isPunch && !isSys ? ' punch' : '');
+    if (isSys) d.innerHTML = '<div class="txt">' + L[1] + '</div>';
+    else {
+      var parts = L[0].split(' ');
+      var face = parts[0], who = parts.slice(1).join(' ') || L[0];
+      d.innerHTML = '<div class="face">' + face + '</div><div class="txt"><b>' + who + '</b>' + L[1] + '</div>';
+    }
+    stage.innerHTML = '';
+    stage.appendChild(d);
+    if (window.SFX) { if (isPunch) SFX.win(); else SFX.click(); }
+    curIdx++;
+    if (autoOn) { stopAuto(); autoTimer = setTimeout(function () { showLine(); }, 2200); }
+  }
+  function finishSkit() {
+    var stage = $('thStage');
+    var again = cur;
+    stage.innerHTML = '<div class="done-card"><div class="big">' + again.emoji + '</div><h3>—— 完 ——</h3><p>《' + again.title + '》 播放完毕</p></div>';
+    stopAuto();
+    markSeen(again.id);
+    renderGrid();
+    if (window.SFX) SFX.win();
+  }
+  function stopAuto() { if (autoTimer) { clearTimeout(autoTimer); autoTimer = null; } }
+  function toggleAuto() {
+    autoOn = !autoOn;
+    $('thAuto').classList.toggle('on', autoOn);
+    if (autoOn && $('theaterMask').classList.contains('open')) showLine();
+    else stopAuto();
+  }
+
+  /* ---------- 全集奖励: 隐藏皮肤 (无任何前置提示) ---------- */
+  var REWARD_SKIN = 520520;
+  function checkReward() {
+    if (seenCount() < SKITS.length) return;
+    if (sget('aox_skits_reward', false)) return;
+    sset('aox_skits_reward', true);
+    try {
+      if (window.SkinSys) {
+        SkinSys.Reg.grant(REWARD_SKIN, '🎬 剧场看光了');
+        SkinSys.Reg.equip(REWARD_SKIN);
+      }
+    } catch (e) {}
+    if (window.SFX) SFX.levelUp();
+    setTimeout(function () {
+      if (window.toast) toast('🎬 剧场看光了！解锁隐藏皮肤：🎭 剧场之光（已自动穿上）');
+    }, 600);
+  }
+
+  /* ---------- 事件 ---------- */
+  $('thStage').addEventListener('click', function () { if ($('theaterMask').classList.contains('open')) showLine(); });
+  $('thClose').addEventListener('click', function (e) { e.stopPropagation(); closeTheater(); });
+  $('thAuto').addEventListener('click', function (e) { e.stopPropagation(); toggleAuto(); });
+  $('theaterMask').addEventListener('click', function (e) { if (e.target === this) closeTheater(); });
+
+  renderGrid();
+})();
+</script>
+</body>
+</html>

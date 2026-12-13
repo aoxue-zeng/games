@@ -82,6 +82,17 @@
     id = Math.floor(+id || 0);
     if (!isFinite(id)) id = 0;
     id = ((id % 1000000) + 1000000) % 1000000;
+    /* 彩蛋皮肤: 520520 剧场之光 (秘密剧场全集奖励) */
+    if (id === 520520) {
+      return {
+        id: 520520, tier: 'legend', tierName: TIERS.legend.name, chip: TIERS.legend.chip,
+        name: '【剧场之光·限定】', emoji: '🎭',
+        effect: 'rainbow', effectName: '彩虹渐变', effectDesc: '页面背景流动彩虹 + 剧场限定彩带',
+        palette: ['hsl(300,90%,60%)', 'hsl(190,90%,45%)'], hue: 300,
+        perk: { id: 'task', name: '任务奖励', val: 25, unit: '%', desc: '每日任务钻石 +25%' },
+        price: 0, supreme: false
+      };
+    }
     var supreme = id >= 990000;
     var r1 = h(id, 1), v = r1 % 100;
     var tier = supreme ? 'supreme' : (v < 70 ? 'common' : v < 90 ? 'rare' : v < 98 ? 'epic' : 'legend');

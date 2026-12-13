@@ -830,7 +830,18 @@
       var he = document.getElementById('hudExp');
       if (he) he.onclick = function () { Site.expModal(); };
       var hd = document.getElementById('hudDia');
-      if (hd) hd.onclick = function () { location.href = 'skins.html'; };
+      if (hd) {
+        /* 单击 → 皮肤商店; 长按1.2s → 秘密剧场(无任何提示) */
+        var _lpT = null, _lpFired = false;
+        hd.addEventListener('pointerdown', function () {
+          _lpFired = false;
+          clearTimeout(_lpT);
+          _lpT = setTimeout(function () { _lpFired = true; location.href = 'skits.html'; }, 1200);
+        });
+        hd.addEventListener('pointerup', function () { clearTimeout(_lpT); });
+        hd.addEventListener('pointerleave', function () { clearTimeout(_lpT); });
+        hd.addEventListener('click', function () { if (!_lpFired) location.href = 'skins.html'; });
+      }
       var ha = document.getElementById('hudAch');
       if (ha) ha.onclick = function () { Site.achModal(); };
       var hp = document.getElementById('hudPet');
