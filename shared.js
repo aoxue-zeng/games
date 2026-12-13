@@ -752,8 +752,7 @@
       if (!Site.spend(1)) return; // 能量不足会弹补给窗
       var f = location.pathname.split('/').pop() || 'index.html';
       Site.playIncr(f);
-      Site.taskTrack('play');   // 👕 每日任务·玩局数
-      if (window.SkinSys) { try { SkinSys.track('play'); } catch (e) { } }
+      Site.taskTrack('play');   // 👕 每日任务·玩局数 (与 skins.js 共享同一存储键, 勿重复计数)
       var ai = Site.aiRoll();
       var m = document.createElement('div'); m.id = 'siteReport';
       m.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,.82);z-index:9998;display:flex;align-items:center;justify-content:center';

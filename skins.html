@@ -176,7 +176,7 @@
       <span class="close" data-close="payMask">✕</span>
       <div class="dname">💰 充值中心</div>
       <div class="disclaim">⚠️ 本站是个人娱乐作品，<b>不收真钱</b>！点下面按钮只是玩个"假装支付"的梗，<b>虚拟钻石免费送</b>。家长规定：每天最多"充"3次～</div>
-      <div class="vipbar">累计"充值"：<b id="payTotal">¥0</b> · VIP 等级：<b id="payVip">0</b>（VIP1≥¥6 解锁至尊Ⅰ区 · VIP2≥¥98 解锁至尊Ⅱ区 · VIP3≥¥648 解锁至尊Ⅲ区）</div>
+      <div class="vipbar">累计"充值"：<b id="payTotal">¥0</b> · VIP 等级：<b id="payVip">0</b> · 今日剩余次数：<b id="payLeft">3</b>/3<br>VIP1≥¥6 解锁至尊Ⅰ区 · VIP2≥¥98 解锁至尊Ⅱ区 · VIP3≥¥648 解锁至尊Ⅲ区</div>
       <div class="pay-band">
         <div class="pay-item" data-pay="6"><div class="rmb">¥6</div><div class="dia">600💎</div><div class="tag">首充</div></div>
         <div class="pay-item" data-pay="30"><div class="rmb">¥30</div><div class="dia">3000💎</div></div>
@@ -191,8 +191,8 @@
 <script src="sound.js"></script>
 <script src="mobile.js"></script>
 <script src="voice.js?v=20261212b"></script>
-<script src="skins.js?v=20261212c"></script>
-<script src="shared.js?v=20261212c"></script>
+<script src="skins.js?v=20261212d"></script>
+<script src="shared.js?v=20261212d"></script>
 <script>
 (function () {
   "use strict";
@@ -218,6 +218,7 @@
     var t = S.rechargeTotal();
     $('payTotal').textContent = '¥' + t;
     $('payVip').textContent = S.vipLv();
+    $('payLeft').textContent = Math.max(0, 3 - S.payCountToday());
   }
 
   /* ---------- 卡片渲染 ---------- */
@@ -364,11 +365,15 @@
   }
 
   /* ---------- 扭蛋 ---------- */
+  function refreshGachaBtn() {
+    $('btnGacha').textContent = S.gachaFreeToday() ? '🎲 每日免费一抽' : '🎲 抽一次(' + S.gachaCost() + '💎)';
+  }
   function doGacha() {
     var res = S.gachaRoll();
     if (!res) return;
     SFX.levelUp();
     loadOwned();
+    refreshGachaBtn();
     var sk = res.sk;
     $('gEmoji').textContent = sk.emoji;
     $('gName').textContent = sk.name + (res.dup ? '（重复→折算40💎）' : '') + (res.jackpot ? ' ⚡超级幸运！' : '');
@@ -406,17 +411,28 @@
     for (var i = 0; i < items.length; i++) {
       items[i].addEventListener('click', function () {
         var y = +this.getAttribute('data-pay');
+        if (S.payCountToday() >= 3) { toast('😅 今天已经"充"3次啦，家长规定的，明天再来'); return; }
+        if (this.dataset.busy) return;
+        this.dataset.busy = '1';
+        var yuan = y;
         this.textContent = '⏳ 支付中...';
         var self = this;
         setTimeout(function () {
-          S.recharge(y);
+          var ok = S.recharge(yuan);
+          delete self.dataset.busy;
+          if (!ok) { self.innerHTML = '<div class="rmb">¥' + yuan + '</div><div class="dia">' + (yuan * 100) + '💎</div>'; refreshHero(); renderPay(); toast('😅 今天已经"充"3次啦，明天再来'); return; }
           SFX.unlock();
-          self.innerHTML = '<div class="rmb">¥' + y + '</div><div class="dia">' + (y * 100) + '💎</div><div class="tag">已到账</div>';
-          refreshHero(); resetList(); renderTasks();
+          self.innerHTML = '<div class="rmb">¥' + yuan + '</div><div class="dia">' + (yuan * 100) + '💎</div><div class="tag">已到账</div>';
+          refreshHero(); resetList(); renderTasks(); renderPay();
           toast('😄 "支付成功"（开玩笑的）！VIP ' + S.vipLv() + '，快去至尊区领皮肤！');
         }, 700);
       });
     }
+  }
+  function renderPay() {
+    var left = 3 - S.payCountToday();
+    var el = document.getElementById('payLeft');
+    if (el) el.textContent = Math.max(0, left);
   }
 
   /* ---------- 弹窗/工具 ---------- */
@@ -458,7 +474,8 @@
   refreshHero();
   renderTasks();
   bindPay();
-  $('btnGacha').textContent = S.gachaFreeToday() ? '🎲 每日免费一抽' : '🎲 抽一次(' + S.gachaCost() + '💎)';
+  refreshGachaBtn();
+  renderPay();
   resetList();
 })();
 </script>

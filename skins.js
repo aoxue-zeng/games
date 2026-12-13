@@ -473,11 +473,17 @@
     vipLv: vipLv, vipNeed: vipNeed, supremeClaimable: supremeClaimable,
     recharge: function (yuan) {
       yuan = +yuan || 0;
+      var pk = 'aox_pay_' + dayStr();
+      var cnt = sget(pk, 0) | 0;
+      if (cnt >= 3) return false;   // 免责声明承诺的每日3次上限
+      sset(pk, cnt + 1);
+      track('pay');
       var t = sget('aox_recharge_total', 0);
       sset('aox_recharge_total', t + yuan);
-      track('pay');
       Bank.earn(yuan * 100, '虚拟充值 ¥' + yuan);
+      return true;
     },
+    payCountToday: function () { return sget('aox_pay_' + dayStr(), 0) | 0; },
     rechargeTotal: function () { return sget('aox_recharge_total', 0); },
     dayStr: dayStr
   };
