@@ -160,6 +160,8 @@ kbd{font:800 21px/30px 'Arial',sans-serif;min-width:40px;padding:1px 11px;backgr
 .slot-chip{font:800 20px 'VT323','Microsoft YaHei',monospace;letter-spacing:2px;color:#ffec8e;background:#221547;border:2px solid #4a3a78;padding:8px 16px;box-shadow:2px 2px 0 rgba(0,0,0,.4)}
 .slot-chip.me{border-color:#ffec8e;color:#fff;box-shadow:0 0 12px rgba(255,236,142,.35),2px 2px 0 rgba(0,0,0,.4)}
 .slot-chip.bot{border-style:dashed;color:#c9b8ff}
+#boot{position:fixed;inset:0;display:grid;place-items:center;background:#0e0820;color:#ffec8e;
+ font:800 26px 'PingFang SC','Microsoft YaHei',sans-serif;letter-spacing:4px;z-index:60;text-align:center;padding:20px}
 </style>
 </head>
 <body>
@@ -230,9 +232,10 @@ kbd{font:800 21px/30px 'Arial',sans-serif;min-width:40px;padding:1px 11px;backgr
     </div>
    </div>
    <div class="rule"></div>
-   <div class="hint" id="netHintLine">单挑：主机苍蓝对来客赤焰。乱斗：真人和 AI 各占一半，最后站立者获胜，三局两胜。<br>把 4 位房号告诉朋友即可开打，对战数据 P2P 直连。</div>
+   <div class="hint" id="netHintLine">单挑：主机苍蓝对来客赤焰。乱斗：真人和 AI 各占一半，最后站立者获胜，三局两胜。<br>跨网络联机需要 NAT 穿透，超时请尝试同一 Wi-Fi 或更换网络；对战数据 P2P 直连。</div>
   </section>
  </div>
+ <div id="boot">🥊 火柴人PK · 首次加载约 3MB，请稍候…</div>
 <div id="rotate">横屏游玩体验更佳</div></main>
 
 </div>
@@ -1274,6 +1277,14 @@ const NET = (() => {
   const PREFIX = 'aox-stickpk-';
   const ACTIONS = ['left', 'right', 'jump', 'guard', 'punch', 'kick', 'skill', 'dash'];
   const MAX_HUMANS = 4;
+  // 跨网络穿透:精简 STUN 组合(Cloudflare 在国内可达性最好)。
+  // 注意:不要在此加不可靠的 TURN 或 iceCandidatePoolSize——候选收集会被拖死。
+  const ICE = {
+    iceServers: [
+      { urls: 'stun:stun.cloudflare.com:3478' },
+      { urls: 'stun:stun.l.google.com:19302' },
+    ],
+  };
   let peer = null, role = '', code = '', stopped = false, lastSnap = null;
   let roomType = 'duel';
   let links = [];            // {conn, slot, inHeld, inTaps}
@@ -1294,7 +1305,7 @@ const NET = (() => {
     return s;
   }
   function cleanup() {
-    for (const l of links) try { l.conn.close(); } catch {}
+    for (const l of links) { try { l.conn.close(); } catch {} if (l.watchdog) clearTimeout(l.watchdog); }
     try { peer && peer.destroy(); } catch {}
     links = []; peer = null; lastSnap = null;
     outLast = ''; outTime = 0; mySlot = 0;
@@ -1316,6 +1327,7 @@ const NET = (() => {
   }
   function dropLink(l) {
     links = links.filter(x => x !== l);
+    if (l.watchdog) clearTimeout(l.watchdog);
     if (stopped) return;
     if (role === 'host' && roomType === 'melee' && links.length) {
       broadcastLobby();
@@ -1325,7 +1337,18 @@ const NET = (() => {
   }
   function wireLink(l) {
     const c = l.conn;
+    // 28 秒未打通即视为 NAT 穿透失败，给出明确提示。
+    l.watchdog = setTimeout(() => {
+      if (l.opened || stopped) return;
+      try { c.close(); } catch {}
+      dropLink(l);
+      if (role === 'host') emit('status', '对方网络无法穿透：建议同一 Wi-Fi 或换网络重试');
+      else emit('status', '联机超时：无法穿透对方网络（建议同一 Wi-Fi 或换网络重试）');
+      if (role === 'guest') emit('fail');
+    }, 28000);
     c.on('open', () => {
+      l.opened = true;
+      if (l.watchdog) clearTimeout(l.watchdog);
       if (role === 'host') {
         c.send({ t: 'slot', k: l.slot, rt: roomType });
         broadcastLobby();
@@ -1355,7 +1378,7 @@ const NET = (() => {
     code = (want || makeCode()).toUpperCase();
     if (!/^[A-Z0-9]{4}$/.test(code)) { emit('status', '房号需为 4 位字母数字'); emit('fail'); return; }
     emit('status', '正在创建' + (type === 'melee' ? '乱斗' : '') + '房间 ' + code + '…');
-    peer = new Peer(PREFIX + code);
+    peer = new Peer(PREFIX + code, { debug: 0, config: ICE });
     peer.on('open', () => {
       emit('status', type === 'melee'
         ? '乱斗房 ' + code + ' · 最多 4 人 · 等待玩家加入…'
@@ -1378,7 +1401,7 @@ const NET = (() => {
     cleanup(); stopped = false; role = 'guest'; roomType = 'duel'; code = (want || '').toUpperCase();
     if (!/^[A-Z0-9]{4}$/.test(code)) { emit('status', '请输入 4 位房号'); emit('fail'); return; }
     emit('status', '正在连接房间 ' + code + '…');
-    peer = new Peer();
+    peer = new Peer(null, { debug: 0, config: ICE });
     peer.on('open', () => {
       const c = peer.connect(PREFIX + code, { reliable: true });
       links = [{ conn: c, slot: 0, inHeld: {}, inTaps: new Set() }];
@@ -1857,6 +1880,7 @@ function gameLoop(now){
  requestAnimationFrame(gameLoop)
 }
 layout();home();
+const bootHint=document.getElementById('boot');if(bootHint)bootHint.remove();
 window.__pk={get state(){return state},get mode(){return mode},get wins(){return wins},NET};
 try{
  const nq=new URLSearchParams(location.search).get('net');
