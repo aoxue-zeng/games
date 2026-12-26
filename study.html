@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>AoXuan · 学习中心</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📚</text></svg>">
 <meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
 <link rel="stylesheet" href="style.css?v=20260906d">
 <style>
@@ -11,6 +12,28 @@
 .back-portal{font-family:'Press Start 2P',monospace;font-size:10px;color:#ffd700;background:#1f2a38;border:2px solid #000;box-shadow:inset -2px -2px 0 #16202c,inset 2px 2px 0 #2e4056;padding:7px 10px;text-decoration:none;text-shadow:1px 1px 0 #000;white-space:nowrap;transition:all .1s}
 .back-portal:hover{background:var(--mc-grass-dark);color:#fff;transform:translateY(-1px)}
 @media(max-width:700px){.tb-left{gap:8px}.back-portal{font-size:9px;padding:5px 7px}}
+
+/* ===== 月夜画风升级 ===== */
+body:not(.skin-rainbow):not(.skin-thunder),body:not(.skin-rainbow):not(.skin-thunder)[data-theme]{background:linear-gradient(180deg,#171243 0%,#241744 55%,#41267a 100%)}
+body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.7;
+  background-image:radial-gradient(2px 2px at 40px 60px,#fff,transparent),radial-gradient(2px 2px at 160px 30px,#ffe9c9,transparent),
+  radial-gradient(1px 1px at 260px 110px,#fff,transparent),radial-gradient(2px 2px at 360px 80px,#d9e6ff,transparent),
+  radial-gradient(1px 1px at 90px 200px,#fff,transparent),radial-gradient(2px 2px at 430px 190px,#ffe9c9,transparent),
+  radial-gradient(1px 1px at 310px 250px,#fff,transparent);
+  background-size:520px 340px;animation:skyTwinkle 3.4s ease-in-out infinite alternate}
+@keyframes skyTwinkle{from{opacity:.4}to{opacity:.85}}
+.cloud{background:#8f7cce;box-shadow:20px -20px 0 0 #8f7cce,60px -10px 0 0 #8f7cce,40px 0 0 5px #8f7cce;opacity:.5}
+.floating-blocks .float-block{opacity:.5;border-color:rgba(10,5,30,.45)}
+.ground{background:repeating-linear-gradient(90deg,#241744 0px,#241744 16px,#1d1136 16px,#1d1136 32px);border-top-color:#51407e;box-shadow:0 -6px 24px rgba(0,0,0,.45)}
+.hero-scene{background:linear-gradient(180deg,#0b0620 0%,#191046 30%,#3c2168 52%,#8a4d9e 66%,#e88ab0 76%,#f7b76a 81%,#2b1a4e 81%,#241640 100%)}
+.hero-sun{top:14%;right:13%;width:84px;height:84px;background:radial-gradient(circle at 38% 34%,#fff7e3,#ffe9c9 58%,#f6d3a4);
+  box-shadow:0 0 0 10px rgba(255,233,201,.12),0 0 0 24px rgba(255,233,201,.07),0 0 60px 10px rgba(255,208,150,.5);animation:studyMoonGlow 4s ease-in-out infinite alternate}
+@keyframes studyMoonGlow{from{box-shadow:0 0 0 10px rgba(255,233,201,.12),0 0 0 24px rgba(255,233,201,.07),0 0 46px 8px rgba(255,208,150,.45)}
+  to{box-shadow:0 0 0 14px rgba(255,233,201,.16),0 0 0 30px rgba(255,233,201,.09),0 0 70px 14px rgba(255,208,150,.6)}}
+.hero-cloud{background:#8f7cce;box-shadow:18px -14px 0 0 #8f7cce,36px -8px 0 0 #8f7cce,50px 0 0 0 #8f7cce,18px 8px 0 -2px #7a68b8,-14px 4px 0 0 #8f7cce;opacity:.5}
+.hero-mtn.m1,.hero-mtn.m3{border-bottom-color:#241640}
+.hero-mtn.m2,.hero-mtn.m4{border-bottom-color:#2c1b52}
+.hero-mtn .snow{border-bottom-color:#cbb3ff;opacity:.85}
 </style>
 </head>
 <body data-theme="全部">
@@ -100,7 +123,7 @@
     <p style="font-size:20px; line-height:1.6;">
       嗨！我是 <strong style="color:var(--mc-grass-dark);">AoXuan</strong>。这是一个用像素方块搭建的个人网站，
       灵感来自 <strong style="color:var(--mc-diamond);">Minecraft</strong>。
-      在这里你可以玩到我亲手做的 <strong style="color:var(--mc-gold);">189 个小游戏</strong> ——
+      在这里你可以玩到我亲手做的 <strong style="color:var(--mc-gold);">192 个小游戏</strong> ——
       涵盖马里奥、我的世界、动作射击、益智逻辑、经典街机、博弈竞猜、策略对战、体育运动、赛车竞速等 11 大分类，
       电脑手机平板都能玩。拿上你的键盘，开始挖掘吧！⛏️
     </p>
@@ -177,9 +200,9 @@
     <div class="filter-bar">
       <input type="text" id="gameSearch" class="search-box" placeholder="🔍 搜索游戏名..." autocomplete="off">
       <div class="cat-bar" id="catBar">
-        <button class="cat-btn active" data-cat="全部">全部 <span class="cat-cnt" id="cnt-全部">41</span></button>
+        <button class="cat-btn active" data-cat="全部">全部 <span class="cat-cnt" id="cnt-全部">42</span></button>
         <button class="cat-btn" data-cat="数学思维">🧮 数学思维 <span class="cat-cnt" id="cnt-数学思维">7</span></button>
-        <button class="cat-btn" data-cat="文字语言">🔤 文字语言 <span class="cat-cnt" id="cnt-文字语言">6</span></button>
+        <button class="cat-btn" data-cat="文字语言">🔤 文字语言 <span class="cat-cnt" id="cnt-文字语言">7</span></button>
         <button class="cat-btn" data-cat="记忆反应">🧠 记忆反应 <span class="cat-cnt" id="cnt-记忆反应">7</span></button>
         <button class="cat-btn" data-cat="逻辑推理">🧩 逻辑推理 <span class="cat-cnt" id="cnt-逻辑推理">12</span></button>
         <button class="cat-btn" data-cat="音乐节奏">🎵 音乐节奏 <span class="cat-cnt" id="cnt-音乐节奏">4</span></button>
@@ -187,9 +210,18 @@
         <button class="cat-btn" data-cat="创造编程">💡 创造编程 <span class="cat-cnt" id="cnt-创造编程">2</span></button>
       </div>
     </div>
-    <p class="center" id="filterInfo" style="color:#fff;text-shadow:2px 2px 0 #000;font-size:14px;margin:8px 0 0;">显示全部 41 个学习游戏</p>
+    <p class="center" id="filterInfo" style="color:#fff;text-shadow:2px 2px 0 #000;font-size:14px;margin:8px 0 0;">显示全部 42 个学习游戏</p>
 
     <div class="game-grid" id="gameGrid">
+      <a href="sword-song.html" class="game-card" data-cat="文字语言">
+        <span class="play-tag" style="background:linear-gradient(90deg,#4dd0e1,#00838f);">NEW·3D</span>
+        <div class="thumb" style="background:linear-gradient(135deg,#071c25,#0d4a5e 55%,#c9a25e);">🪷</div>
+        <div class="info">
+          <h3>青莲剑歌</h3>
+          <p>第一人称 3D 背诗大冒险！12 位诗人 56 关，选句/拼句/默写/语音背诵出剑斩妖，通关收诗解卷轴，46 诗 10 词。</p>
+        </div>
+      </a>
+
       <a href="math.html" class="game-card" data-cat="数学思维">
         <span class="play-tag" style="background:var(--mc-diamond);">NEW</span>
         <div class="thumb" style="background:linear-gradient(135deg,#ff9800,#e65100);">🧮</div>
@@ -471,6 +503,7 @@
 <script src="voice.js?v=20261212b"></script>
 <script src="skins.js?v=20261212f"></script>
 <script src="shared.js?v=20261212g"></script>
+<script src="wallpaper.js?v=20261225b"></script>
 <script>
   // ===== 分类筛选 + 搜索 + 主题背景切换 =====
   var currentCat = '全部';

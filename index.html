@@ -4,43 +4,185 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>AoXuan.World</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⛏️</text></svg>">
 <meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
 <link rel="stylesheet" href="style.css?v=20261115a">
 <style>
-  body{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100vh;overflow:hidden}
-  .portal-wrap{position:relative;z-index:2;text-align:center;padding:24px}
-  .portal-title{font-family:'Press Start 2P',monospace;font-size:clamp(22px,5vw,44px);color:#fff;
-    text-shadow:0 4px 0 #3d8b2a,0 8px 0 rgba(0,0,0,.35),0 0 30px rgba(255,255,255,.4);
-    -webkit-text-stroke:2px #1a1a1a;margin-bottom:14px}
-  .portal-sub{font-size:clamp(16px,2.5vw,22px);color:#fff;text-shadow:2px 2px 0 rgba(0,0,0,.45);margin-bottom:44px}
-  .portal-row{display:flex;gap:36px;justify-content:center;flex-wrap:wrap}
-  .portal{width:220px;max-width:72vw;padding:34px 18px 26px;cursor:pointer;text-decoration:none;user-select:none;
-    font-family:'Press Start 2P',monospace;font-size:15px;color:#fff;text-shadow:2px 2px 0 rgba(0,0,0,.5);
-    border:4px solid #1a1a1a;box-shadow:inset -6px -6px 0 0 rgba(0,0,0,.35),inset 6px 6px 0 0 rgba(255,255,255,.35),8px 8px 0 0 rgba(0,0,0,.4);
-    transition:transform .15s ease,filter .15s ease;display:flex;flex-direction:column;align-items:center;gap:18px}
-  .portal .icon{font-size:52px;line-height:1;filter:drop-shadow(3px 3px 0 rgba(0,0,0,.4))}
-  .portal:hover{transform:translateY(-6px) scale(1.03);filter:brightness(1.1)}
-  .portal:active{transform:translateY(2px)}
-  .portal-game{background:linear-gradient(160deg,#5fb53f,#3d8b2a 60%,#2e6d1f)}
-  .portal-study{background:linear-gradient(160deg,#42a5f5,#1e88e5 60%,#1565c0)}
-  .portal-skin{background:linear-gradient(160deg,#ab47bc,#8e24aa 60%,#6a1b9a)}
-  .portal-label{letter-spacing:2px}
-  .portal-hint{font-family:'VT323',monospace;font-size:16px;letter-spacing:0;opacity:.85}
-  .footer-credit{position:fixed;bottom:12px;left:0;right:0;text-align:center;z-index:2;
-    color:#fff;font-size:15px;text-shadow:1px 1px 0 rgba(0,0,0,.5);opacity:.8}
+/* ===== 月夜像素门户 · Night Pixel Portal ===== */
+body{background:#0b0620}
+body::after{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:radial-gradient(120% 60% at 50% 108%,rgba(255,150,110,.28),transparent 60%),
+             radial-gradient(80% 42% at 78% 96%,rgba(255,110,170,.20),transparent 65%)}
+.nsky{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;
+  background:linear-gradient(180deg,#070312 0%,#141038 30%,#2a1654 50%,#5b2d86 64%,#a34a9e 73%,#e070a0 79%,#f7a76a 83.5%,#17102e 84%)}
+/* 星空两层闪烁 */
+.nstars{position:absolute;inset:0 0 16% 0;background-repeat:repeat;background-size:520px 340px}
+.nstars.s1{background-image:
+  radial-gradient(2px 2px at 40px 60px,#fff,transparent),radial-gradient(2px 2px at 160px 30px,#ffe9c9,transparent),
+  radial-gradient(1px 1px at 260px 110px,#fff,transparent),radial-gradient(2px 2px at 360px 80px,#d9e6ff,transparent),
+  radial-gradient(1px 1px at 90px 200px,#fff,transparent),radial-gradient(2px 2px at 430px 190px,#ffe9c9,transparent),
+  radial-gradient(1px 1px at 310px 250px,#fff,transparent),radial-gradient(1px 1px at 480px 50px,#fff,transparent);
+  opacity:.8;animation:twinkle 3.2s ease-in-out infinite alternate}
+.nstars.s2{background-image:
+  radial-gradient(2px 2px at 60px 130px,#fff,transparent),radial-gradient(1px 1px at 210px 80px,#fff,transparent),
+  radial-gradient(2px 2px at 330px 160px,#ffd9ec,transparent),radial-gradient(1px 1px at 470px 220px,#fff,transparent),
+  radial-gradient(2px 2px at 130px 260px,#fff,transparent),radial-gradient(1px 1px at 400px 20px,#d9e6ff,transparent);
+  opacity:.5;animation:twinkle 4.6s ease-in-out infinite alternate-reverse}
+@keyframes twinkle{from{opacity:.35}to{opacity:.9}}
+/* 流星 */
+.shooting{position:absolute;top:9%;left:14%;width:110px;height:2px;opacity:0;
+  background:linear-gradient(90deg,rgba(255,255,255,0),#fff 55%,#fff);
+  filter:drop-shadow(0 0 6px #fff);transform:rotate(38deg);animation:shoot 9s linear infinite 2.4s}
+@keyframes shoot{0%{opacity:0;transform:translate(0,0) rotate(38deg)}1.5%{opacity:1}
+  7%{opacity:0;transform:translate(58vw,32vh) rotate(38deg)}100%{opacity:0;transform:translate(58vw,32vh) rotate(38deg)}}
+/* 月亮 */
+.nmoon{position:absolute;top:9%;right:12%;width:104px;height:104px;border-radius:50%;
+  background:radial-gradient(circle at 38% 34%,#fff7e3,#ffe9c9 58%,#f6d3a4);
+  box-shadow:0 0 0 12px rgba(255,233,201,.10),0 0 0 30px rgba(255,233,201,.06),0 0 70px 12px rgba(255,208,150,.45);
+  animation:moonFloat 6s ease-in-out infinite}
+.nmoon i{position:absolute;border-radius:50%;background:rgba(219,178,138,.55)}
+.nmoon i:nth-child(1){width:16px;height:16px;left:20%;top:30%}
+.nmoon i:nth-child(2){width:10px;height:10px;left:56%;top:52%}
+.nmoon i:nth-child(3){width:7px;height:7px;left:38%;top:64%}
+.nmoon i:nth-child(4){width:6px;height:6px;left:62%;top:24%}
+@keyframes moonFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+/* 极光薄纱 */
+.aurora{position:absolute;width:60%;height:26%;top:4%;left:-10%;filter:blur(26px);opacity:.20;mix-blend-mode:screen;
+  background:linear-gradient(100deg,transparent,#39d0ff 30%,#9d6bff 55%,transparent 85%);
+  animation:auroraDrift 14s ease-in-out infinite alternate}
+.aurora.a2{top:12%;left:34%;height:20%;opacity:.16;
+  background:linear-gradient(80deg,transparent,#ff6bb0 40%,#ffc46b 70%,transparent);
+  animation-duration:19s;animation-delay:-6s}
+@keyframes auroraDrift{from{transform:translateX(-40px) skewX(-4deg)}to{transform:translateX(60px) skewX(3deg)}}
+/* 像素云（复用站点云形，换成月夜深紫） */
+.ncloud{position:absolute;width:120px;height:40px;background:#8f7cce;opacity:.5;
+  box-shadow:20px -20px 0 0 #8f7cce,60px -10px 0 0 #8f7cce,40px 0 0 5px #8f7cce;animation:drift linear infinite}
+.ncloud.c1{top:20%;animation-duration:64s}
+.ncloud.c2{top:38%;left:-30%;animation-duration:88s;animation-delay:-30s;transform:scale(1.35);opacity:.28}
+.ncloud.c3{top:10%;left:-16%;animation-duration:76s;animation-delay:-50s;transform:scale(.8);opacity:.3}
+/* 远山两重剪影 */
+.nridge{position:absolute;left:0;right:0;pointer-events:none}
+.nridge.r1{height:150px;bottom:15.6%;background:#2a1b52;opacity:.75;
+  clip-path:polygon(0 100%,0 58%,5% 44%,11% 66%,17% 36%,24% 60%,31% 28%,38% 62%,45% 44%,53% 68%,60% 34%,68% 58%,76% 30%,84% 56%,91% 40%,100% 62%,100% 100%)}
+.nridge.r2{height:120px;bottom:16%;background:#171030;
+  clip-path:polygon(0 100%,0 62%,7% 40%,14% 70%,22% 46%,29% 74%,37% 34%,45% 66%,52% 48%,60% 76%,68% 44%,76% 68%,83% 38%,90% 62%,100% 50%,100% 100%)}
+/* 像素宝塔（JS 逐像素绘制） */
+.npagoda{position:absolute;left:5.5%;bottom:15%;width:132px;height:132px;image-rendering:pixelated;opacity:.96;
+  background:transparent;border:none;box-shadow:none;
+  filter:drop-shadow(0 0 14px rgba(255,215,106,.10))}
+/* 屋檐灯笼 */
+.nlantern{position:absolute;width:20px;height:26px;border:3px solid #7a2a12;border-radius:6px/9px;
+  background:linear-gradient(#ffb25e,#ff7a3c 70%,#e85f28);
+  box-shadow:0 0 16px 5px rgba(255,140,60,.5),inset 0 -4px 0 #d8581e;transform-origin:top center;
+  animation:lanternSway 3.4s ease-in-out infinite}
+.nlantern::before{content:'';position:absolute;top:-26px;left:50%;margin-left:-1px;width:2px;height:26px;background:#2c1e50}
+.nlantern::after{content:'';position:absolute;bottom:-7px;left:50%;margin-left:-2px;width:4px;height:8px;background:#ffd54a;border-radius:2px}
+.nlantern.l1{left:9%;top:17%}
+.nlantern.l2{left:12.4%;top:24%;transform:scale(.82);animation-duration:4.1s;animation-delay:-1.6s}
+@keyframes lanternSway{0%,100%{transform:rotate(7deg)}50%{transform:rotate(-7deg)}}
+/* 石阶露台地面 */
+.nterra{position:absolute;left:0;right:0;bottom:0;height:16%;
+  background:
+    linear-gradient(180deg,rgba(255,170,120,.20),rgba(120,70,160,.12) 30%,transparent 60%),
+    repeating-linear-gradient(90deg,#1b1233 0 48px,#221740 48px 96px),
+    linear-gradient(#241744,#17102e);
+  border-top:4px solid #51407e;box-shadow:0 -10px 34px rgba(0,0,0,.5)}
+.nterra::after{content:'';position:absolute;top:4px;left:0;right:0;height:6px;
+  background:repeating-linear-gradient(90deg,rgba(255,190,140,.5) 0 10px,transparent 10px 24px);opacity:.5}
+/* 落樱花瓣（JS 生成，外层飘落 / 内层摇摆） */
+.petal{position:absolute;top:-4vh;animation:petalFall var(--d) linear infinite;animation-delay:var(--delay);opacity:.85;z-index:1}
+.petal i{display:block;width:10px;height:10px;background:var(--c);
+  clip-path:polygon(0 0,100% 0,100% 62%,50% 100%,0 62%);animation:petalSway var(--s) ease-in-out infinite alternate}
+@keyframes petalFall{0%{transform:translateY(0) rotate(0)}100%{transform:translateY(112vh) rotate(520deg)}}
+@keyframes petalSway{from{transform:translateX(-14px) rotate(-24deg)}to{transform:translateX(14px) rotate(24deg)}}
+/* ===== 门户主体 ===== */
+.portal-wrap{position:relative;z-index:2;text-align:center;padding:24px}
+.portal-title{font-family:'Press Start 2P',monospace;font-size:clamp(22px,5vw,44px);color:#ffd54a;
+  text-shadow:0 4px 0 #b8860b,0 8px 0 #6d5210,0 12px 0 rgba(0,0,0,.45),0 0 34px rgba(255,213,74,.35);
+  animation:titleBob 3s ease-in-out infinite;margin-bottom:14px}
+.portal-title .spark{display:inline-block;animation:sparkSpin 2.6s steps(8) infinite}
+@keyframes sparkSpin{0%{transform:rotate(0) scale(1)}50%{transform:rotate(180deg) scale(1.25)}100%{transform:rotate(360deg) scale(1)}}
+.portal-sub{font-size:clamp(16px,2.5vw,22px);color:#ffe9f2;text-shadow:2px 2px 0 rgba(10,5,30,.75);margin-bottom:8px}
+.portal-rule{width:min(300px,60vw);height:5px;margin:0 auto 40px;background:#2c1e50;border:2px solid #0a0620;
+  box-shadow:0 0 0 2px #4a3a78;position:relative;overflow:hidden}
+.portal-rule::after{content:'';position:absolute;inset:0;width:40%;
+  background:linear-gradient(90deg,#ff5e9d,#ffd54a,#4dd0e1);animation:ruleGlow 2.8s ease-in-out infinite}
+@keyframes ruleGlow{0%{transform:translateX(-110%)}100%{transform:translateX(280%)}}
+.portal-row{display:flex;gap:40px;justify-content:center;flex-wrap:wrap}
+.portal{position:relative;width:230px;max-width:74vw;padding:36px 18px 26px;cursor:pointer;text-decoration:none;user-select:none;
+  font-family:'Press Start 2P',monospace;font-size:15px;color:#fff;text-shadow:2px 2px 0 rgba(0,0,0,.55);
+  background:linear-gradient(180deg,#1e1442,#160f33 60%,#120b28);border:4px solid #0a0620;
+  box-shadow:inset 3px 3px 0 0 #3a2a70,inset -3px -3px 0 0 #0a0620,8px 8px 0 0 rgba(0,0,0,.5);
+  display:flex;flex-direction:column;align-items:center;gap:18px;
+  transition:transform .18s cubic-bezier(.2,.9,.3,1.4),box-shadow .18s;
+  animation:portalIn .6s cubic-bezier(.2,.9,.3,1.3) backwards}
+.portal:nth-child(1){animation-delay:.08s}.portal:nth-child(2){animation-delay:.2s}.portal:nth-child(3){animation-delay:.32s}
+@keyframes portalIn{from{opacity:0;transform:translateY(34px) scale(.9)}to{opacity:1;transform:none}}
+.portal::after{content:'';position:absolute;inset:0;background:linear-gradient(115deg,transparent 32%,rgba(255,255,255,.20) 48%,transparent 62%);
+  transform:translateX(-140%) skewX(-12deg);pointer-events:none}
+.portal:hover::after{animation:cardSheen .8s ease}
+@keyframes cardSheen{from{transform:translateX(-140%) skewX(-12deg)}to{transform:translateX(140%) skewX(-12deg)}}
+.portal .icon{font-size:54px;line-height:1;filter:drop-shadow(3px 4px 0 rgba(0,0,0,.45));animation:iconBob 2.6s ease-in-out infinite}
+@keyframes iconBob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-7px) rotate(2deg)}}
+.portal:hover{transform:translateY(-8px) rotate(-1deg) scale(1.04)}
+.portal:active{transform:translateY(0) scale(.98)}
+.portal-label{letter-spacing:2px}
+.portal-hint{font-family:'VT323',monospace;font-size:17px;letter-spacing:0;opacity:.9}
+.portal-game{box-shadow:inset 3px 3px 0 0 #3a2a70,inset -3px -3px 0 0 #0a0620,8px 8px 0 0 rgba(0,0,0,.5),0 0 22px rgba(95,181,63,.28)}
+.portal-game:hover{box-shadow:inset 3px 3px 0 0 #3a2a70,inset -3px -3px 0 0 #0a0620,8px 10px 0 0 rgba(0,0,0,.5),0 0 30px rgba(95,181,63,.55)}
+.portal-study:hover{box-shadow:inset 3px 3px 0 0 #3a2a70,inset -3px -3px 0 0 #0a0620,8px 10px 0 0 rgba(0,0,0,.5),0 0 30px rgba(66,165,245,.55)}
+.portal-skin:hover{box-shadow:inset 3px 3px 0 0 #3a2a70,inset -3px -3px 0 0 #0a0620,8px 10px 0 0 rgba(0,0,0,.5),0 0 30px rgba(171,71,188,.55)}
+.portal-badge{position:absolute;top:-13px;right:-11px;z-index:3;
+  font-family:'Press Start 2P',monospace;font-size:9px;color:#3a2000;background:linear-gradient(180deg,#ffe27a,#ffb02e);
+  border:3px solid #0a0620;padding:6px 9px;box-shadow:0 4px 0 #b3541e;transform:rotate(6deg);
+  animation:badgeWiggle 1.7s ease-in-out infinite}
+@keyframes badgeWiggle{0%,100%{transform:rotate(3deg) translateY(0)}50%{transform:rotate(9deg) translateY(-3px)}}
+.footer-credit{position:fixed;bottom:12px;left:0;right:0;text-align:center;z-index:2;
+  color:#cfc4f2;font-size:15px;text-shadow:1px 1px 0 rgba(0,0,0,.6);opacity:.85}
+/* 漂浮方块（夜间更亮更透） */
+.floating-blocks .float-block{opacity:.5;border-color:rgba(10,5,30,.45)}
+@media (max-width:700px){
+  .nmoon{width:72px;height:72px;right:8%}
+  .npagoda{width:88px;height:88px;left:3%}
+  .nlantern.l1{left:5%}.nlantern.l2{left:8.4%}
+  .portal-row{gap:24px}
+  .nridge.r1{bottom:14%}
+}
+@media (prefers-reduced-motion:reduce){
+  .nstars,.shooting,.nmoon,.aurora,.ncloud,.nlantern,.petal,.petal i,.portal,.portal .icon,.portal-badge,.portal-title,.portal-rule::after{animation:none}
+}
 </style>
 </head>
 <body>
+<div class="nsky">
+  <div class="nstars s1"></div>
+  <div class="nstars s2"></div>
+  <div class="aurora a1"></div>
+  <div class="aurora a2"></div>
+  <div class="nmoon"><i></i><i></i><i></i><i></i></div>
+  <div class="shooting"></div>
+  <div class="ncloud c1"></div>
+  <div class="ncloud c2"></div>
+  <div class="ncloud c3"></div>
+  <div class="nridge r1"></div>
+  <div class="nridge r2"></div>
+  <canvas class="npagoda" width="26" height="26" title="月下宝塔"></canvas>
+  <div class="nlantern l1"></div>
+  <div class="nlantern l2"></div>
+  <div class="nterra"></div>
+</div>
 <div class="floating-blocks"></div>
 
 <div class="portal-wrap">
-  <h1 class="portal-title">AoXuan.World</h1>
+  <h1 class="portal-title"><span class="spark">✦</span> AoXuan.World</h1>
   <p class="portal-sub">⛏ 欢迎来到我的像素世界，请选择入口</p>
+  <div class="portal-rule"></div>
   <div class="portal-row">
     <a class="portal portal-game" href="games.html">
+      <span class="portal-badge">NEW·格斗</span>
       <span class="icon">🎮</span>
       <span class="portal-label">游戏</span>
-      <span class="portal-hint">189 个小游戏 · 点击进入</span>
+      <span class="portal-hint">192 个小游戏 · 点击进入</span>
     </a>
     <a class="portal portal-study" href="study.html">
       <span class="icon">📚</span>
@@ -55,42 +197,83 @@
   </div>
 </div>
 
-<div class="footer-credit">© AoXuan · Powered by Pixels</div>
+<div class="footer-credit">© AoXuan · Powered by Pixels · 月夜版 ✦</div>
 
 <script>
-// 漂浮像素方块 + 云朵（与大厅同款氛围，独立实现，不依赖 shared.js）
+// 夜空场景：漂浮像素方块 + 落樱 + 像素宝塔（独立实现，不依赖 shared.js）
 (function () {
   var container = document.querySelector('.floating-blocks');
-  if (!container) return;
-  var skins = [
-    'repeating-linear-gradient(90deg,#5fb53f 0,#5fb53f 8px,#3d8b2a 8px,#3d8b2a 16px)',
-    'repeating-linear-gradient(90deg,#8b5a2b 0,#8b5a2b 8px,#6b4220 8px,#6b4220 16px)',
-    'repeating-linear-gradient(90deg,#7f7f7f 0,#7f7f7f 8px,#555 8px,#555 16px)',
-    'repeating-linear-gradient(90deg,#4dd0e1 0,#4dd0e1 8px,#00838f 8px,#00838f 16px)',
-    'repeating-linear-gradient(90deg,#ffd700 0,#ffd700 8px,#b8860b 8px,#b8860b 16px)',
-    'repeating-linear-gradient(90deg,#e53935 0,#e53935 8px,#b71c1c 8px,#b71c1c 16px)'
-  ];
-  for (var i = 0; i < 14; i++) {
-    var b = document.createElement('div');
-    b.className = 'float-block';
-    b.style.background = skins[Math.floor(Math.random() * skins.length)];
-    b.style.left = Math.random() * 100 + '%';
-    b.style.width = b.style.height = (24 + Math.random() * 32) + 'px';
-    var dur = 12 + Math.random() * 16;
-    b.style.animationDuration = dur + 's';
-    b.style.animationDelay = (-Math.random() * dur) + 's';
-    container.appendChild(b);
+  if (container) {
+    var skins = [
+      'repeating-linear-gradient(90deg,#6fe14f 0,#6fe14f 8px,#3d8b2a 8px,#3d8b2a 16px)',
+      'repeating-linear-gradient(90deg,#5ce0f5 0,#5ce0f5 8px,#00838f 8px,#00838f 16px)',
+      'repeating-linear-gradient(90deg,#ffe14d 0,#ffe14d 8px,#c9970f 8px,#c9970f 16px)',
+      'repeating-linear-gradient(90deg,#ff6b81 0,#ff6b81 8px,#b71c1c 8px,#b71c1c 16px)',
+      'repeating-linear-gradient(90deg,#c792ff 0,#c792ff 8px,#6a1b9a 8px,#6a1b9a 16px)',
+      'repeating-linear-gradient(90deg,#ffb25e 0,#ffb25e 8px,#e8541e 8px,#e8541e 16px)'
+    ];
+    for (var i = 0; i < 14; i++) {
+      var b = document.createElement('div');
+      b.className = 'float-block';
+      b.style.background = skins[Math.floor(Math.random() * skins.length)];
+      b.style.left = Math.random() * 100 + '%';
+      b.style.width = b.style.height = (24 + Math.random() * 32) + 'px';
+      var dur = 12 + Math.random() * 16;
+      b.style.animationDuration = dur + 's';
+      b.style.animationDelay = (-Math.random() * dur) + 's';
+      container.appendChild(b);
+    }
+    for (var c = 0; c < 4; c++) {
+      var cloud = document.createElement('div');
+      cloud.className = 'cloud';
+      cloud.style.top = (5 + Math.random() * 40) + '%';
+      cloud.style.animationDuration = (30 + Math.random() * 30) + 's';
+      cloud.style.animationDelay = (-Math.random() * 40) + 's';
+      container.appendChild(cloud);
+    }
   }
-  for (var c = 0; c < 4; c++) {
-    var cloud = document.createElement('div');
-    cloud.className = 'cloud';
-    cloud.style.top = (5 + Math.random() * 40) + '%';
-    cloud.style.animationDuration = (30 + Math.random() * 30) + 's';
-    cloud.style.animationDelay = (-Math.random() * 40) + 's';
-    container.appendChild(cloud);
+  // 落樱花瓣
+  var sky = document.querySelector('.nsky');
+  if (sky) {
+    var colors = ['#ff9ecb', '#ffc2e0', '#ff8abf', '#ffe0ef'];
+    for (var p = 0; p < 14; p++) {
+      var petal = document.createElement('div');
+      petal.className = 'petal';
+      petal.style.left = (Math.random() * 100) + '%';
+      petal.style.setProperty('--c', colors[p % colors.length]);
+      var d = 9 + Math.random() * 9;
+      petal.style.setProperty('--d', d + 's');
+      petal.style.setProperty('--delay', (-Math.random() * d) + 's');
+      petal.style.setProperty('--s', (1.6 + Math.random() * 1.6) + 's');
+      var inner = document.createElement('i');
+      petal.appendChild(inner);
+      sky.appendChild(petal);
+    }
+  }
+  // 像素宝塔剪影（26×26 网格逐像素绘制）
+  var pc = document.querySelector('.npagoda');
+  if (pc) {
+    var g = pc.getContext('2d');
+    function px(x, y, w, h, col) { g.fillStyle = col; g.fillRect(x, y, w, h); }
+    var R = '#221547', B = '#191038', G = '#ffd76a';
+    px(12, 0, 2, 3, R);                    // 塔尖
+    px(5, 3, 2, 1, R); px(19, 3, 2, 1, R); // 飞檐翘角
+    px(4, 4, 18, 1, R); px(5, 5, 16, 1, R);
+    px(9, 6, 8, 5, B);                     // 一层塔身
+    px(11, 7, 4, 3, G);                    // 金窗
+    px(7, 10, 2, 1, R); px(17, 10, 2, 1, R);
+    px(6, 11, 14, 1, R); px(7, 12, 12, 1, R);
+    px(10, 13, 6, 4, B);                   // 二层塔身
+    px(11, 14, 1, 2, G); px(14, 14, 1, 2, G);
+    px(9, 16, 2, 1, R); px(15, 16, 2, 1, R);
+    px(8, 17, 10, 1, R); px(9, 18, 8, 1, R);
+    px(11, 19, 4, 4, B);                   // 三层塔身
+    px(12, 20, 2, 2, G);
+    px(6, 23, 14, 1, R); px(5, 24, 16, 1, R); // 台基
   }
 })();
 </script>
 <script src="skins.js?v=20261212f"></script>
+<script src="wallpaper.js?v=20261225b"></script>
 </body>
 </html>
