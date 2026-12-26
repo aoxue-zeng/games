@@ -160,8 +160,6 @@ kbd{font:800 21px/30px 'Arial',sans-serif;min-width:40px;padding:1px 11px;backgr
 .slot-chip{font:800 20px 'VT323','Microsoft YaHei',monospace;letter-spacing:2px;color:#ffec8e;background:#221547;border:2px solid #4a3a78;padding:8px 16px;box-shadow:2px 2px 0 rgba(0,0,0,.4)}
 .slot-chip.me{border-color:#ffec8e;color:#fff;box-shadow:0 0 12px rgba(255,236,142,.35),2px 2px 0 rgba(0,0,0,.4)}
 .slot-chip.bot{border-style:dashed;color:#c9b8ff}
-#boot{position:fixed;inset:0;display:grid;place-items:center;background:#0e0820;color:#ffec8e;
- font:800 26px 'PingFang SC','Microsoft YaHei',sans-serif;letter-spacing:4px;z-index:60;text-align:center;padding:20px}
 </style>
 </head>
 <body>
@@ -235,7 +233,6 @@ kbd{font:800 21px/30px 'Arial',sans-serif;min-width:40px;padding:1px 11px;backgr
    <div class="hint" id="netHintLine">单挑：主机苍蓝对来客赤焰。乱斗：真人和 AI 各占一半，最后站立者获胜，三局两胜。<br>跨网络联机需要 NAT 穿透，超时请尝试同一 Wi-Fi 或更换网络；对战数据 P2P 直连。</div>
   </section>
  </div>
- <div id="boot">🥊 火柴人PK · 首次加载约 3MB，请稍候…</div>
 <div id="rotate">横屏游玩体验更佳</div></main>
 
 </div>
@@ -1880,7 +1877,6 @@ function gameLoop(now){
  requestAnimationFrame(gameLoop)
 }
 layout();home();
-const bootHint=document.getElementById('boot');if(bootHint)bootHint.remove();
 window.__pk={get state(){return state},get mode(){return mode},get wins(){return wins},NET};
 try{
  const nq=new URLSearchParams(location.search).get('net');
