@@ -1284,6 +1284,11 @@ const NET = (() => {
   };
   let peer = null, role = '', code = '', stopped = false, lastSnap = null;
   let roomType = 'duel';
+  // 信令通道:默认公共云;pk-relay 局域网服务(/pk)或 URL ?lan=1 时改走本机信令。
+  // 公共云网络错误时自动回退一次。
+  let lan = /[?&]lan=1/.test(location.search);
+  const lanTried = { v: false };
+  const FALLBACK = new Set(['network', 'socket-error', 'socket-closed', 'server-error', 'ssl-unavailable']);
   let links = [];            // {conn, slot, inHeld, inTaps}
   let mySlot = 0, lobbyHumans = 1;
   let outLast = '', outTime = 0;
@@ -1370,12 +1375,23 @@ const NET = (() => {
     c.on('close', () => dropLink(l));
     c.on('error', () => dropLink(l));
   }
+  function opts() {
+    const o = { debug: 0, config: ICE };
+    if (lan && location.hostname) {
+      o.host = location.hostname;
+      // pk-relay 页面 41736 + 注入的信令端口 41737(官方 PeerServer 默认路径 '/')
+      o.port = Number(window.PK_SIGNAL_PORT || new URLSearchParams(location.search).get('sig')) || 41737;
+      o.path = '/';
+      o.secure = location.protocol === 'https:';
+    }
+    return o;
+  }
   function host(want, type = 'duel') {
     cleanup(); stopped = false; role = 'host'; roomType = type;
     code = (want || makeCode()).toUpperCase();
     if (!/^[A-Z0-9]{4}$/.test(code)) { emit('status', '房号需为 4 位字母数字'); emit('fail'); return; }
     emit('status', '正在创建' + (type === 'melee' ? '乱斗' : '') + '房间 ' + code + '…');
-    peer = new Peer(PREFIX + code, { debug: 0, config: ICE });
+    peer = new Peer(PREFIX + code, opts());
     peer.on('open', () => {
       emit('status', type === 'melee'
         ? '乱斗房 ' + code + ' · 最多 4 人 · 等待玩家加入…'
@@ -1390,6 +1406,11 @@ const NET = (() => {
     });
     peer.on('error', e => {
       if (e.type === 'unavailable-id' && !want) return host('', type);
+      if (FALLBACK.has(e.type) && !lan && !lanTried.v && location.hostname) {
+        lanTried.v = true; lan = true;
+        emit('status', '公共信令不可达，改用本机信令…');
+        return host(code, type);
+      }
       emit('status', '创建失败:' + (e.type === 'unavailable-id' ? '房号被占用，换一个再试' : e.type));
       emit('fail');
     });
@@ -1398,13 +1419,18 @@ const NET = (() => {
     cleanup(); stopped = false; role = 'guest'; roomType = 'duel'; code = (want || '').toUpperCase();
     if (!/^[A-Z0-9]{4}$/.test(code)) { emit('status', '请输入 4 位房号'); emit('fail'); return; }
     emit('status', '正在连接房间 ' + code + '…');
-    peer = new Peer(null, { debug: 0, config: ICE });
+    peer = new Peer(null, opts());
     peer.on('open', () => {
       const c = peer.connect(PREFIX + code, { reliable: true });
       links = [{ conn: c, slot: 0, inHeld: {}, inTaps: new Set() }];
       wireLink(links[0]);
     });
     peer.on('error', e => {
+      if (FALLBACK.has(e.type) && !lan && !lanTried.v && location.hostname) {
+        lanTried.v = true; lan = true;
+        emit('status', '公共信令不可达，改用本机信令…');
+        return join(want);
+      }
       emit('status', '连接失败:' + (e.type === 'peer-unavailable' ? '房间不存在或已关闭' : e.type));
       emit('fail');
     });
@@ -1439,6 +1465,7 @@ const NET = (() => {
     get stopped() { return stopped; },
     get roomType() { return roomType; },
     get mySlot() { return mySlot; },
+    get lanMode() { return lan; },
     get humans() { return role === 'host' ? links.length + 1 : lobbyHumans; },
   };
 })();
